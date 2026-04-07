@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EduVidya Pro - Parent Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700;800;900&amp;family=Work+Sans:wght@400;500;600&amp;family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Devanagari:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-container-high": "#e7e8e9",
+              "surface-container-lowest": "#ffffff",
+              "on-surface-variant": "#44474f",
+              "background": "#f8f9fa",
+              "tertiary-fixed-dim": "#fcb87d",
+              "inverse-primary": "#acc7ff",
+              "error-container": "#ffdad6",
+              "tertiary": "#3c1e00",
+              "secondary-container": "#fe932c",
+              "primary-container": "#1b3a6b",
+              "tertiary-container": "#5b3000",
+              "on-tertiary-fixed-variant": "#693c0a",
+              "on-primary-fixed": "#001a40",
+              "surface-dim": "#d9dadb",
+              "surface-variant": "#e1e3e4",
+              "surface-container-highest": "#e1e3e4",
+              "surface-container": "#edeeef",
+              "primary": "#002452",
+              "error": "#ba1a1a",
+              "inverse-on-surface": "#f0f1f2",
+              "on-secondary-container": "#663500",
+              "secondary-fixed": "#ffdcc3",
+              "on-primary-container": "#89a5dd",
+              "on-error": "#ffffff",
+              "outline": "#747780",
+              "primary-fixed": "#d7e2ff",
+              "on-background": "#191c1d",
+              "on-surface": "#191c1d",
+              "surface-bright": "#f8f9fa",
+              "inverse-surface": "#2e3132",
+              "surface-container-low": "#f3f4f5",
+              "surface": "#f8f9fa",
+              "on-error-container": "#93000a",
+              "on-primary-fixed-variant": "#294678",
+              "secondary": "#904d00",
+              "on-tertiary": "#ffffff",
+              "on-tertiary-fixed": "#2e1500",
+              "secondary-fixed-dim": "#ffb77d",
+              "on-secondary": "#ffffff",
+              "on-secondary-fixed-variant": "#6e3900",
+              "primary-fixed-dim": "#acc7ff",
+              "on-tertiary-container": "#d7985f",
+              "on-primary": "#ffffff",
+              "surface-tint": "#425e91",
+              "outline-variant": "#c4c6d0",
+              "tertiary-fixed": "#ffdcc1",
+              "on-secondary-fixed": "#2f1500"
+            },
+            fontFamily: {
+              "headline": ["Public Sans"],
+              "body": ["Work Sans"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .glass-card {
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(12px);
+      }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface font-body text-on-surface">
+<!-- Top Navigation -->
+<header class="bg-[#F8F9FA] dark:bg-slate-900 sticky docked full-width top-0 z-50 flex justify-between items-center w-full px-6 py-4 max-w-full">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-primary-container overflow-hidden ring-2 ring-primary-container/20">
+<img alt="User Profile Photo" class="w-full h-full object-cover" data-alt="Close-up portrait of a professional father in a business casual shirt smiling in a modern office environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCrDlz5Q2aueOLq6pRrrPBkDPi-ZMsCImwwjkgCO3FAVaochhkKItlYwiGO1GiXIIXfhrXWwaUADuwxvjjDcXlroODMa-fJLJoHpzT6eyVMjO8DP5REBZ4YQfUVqXNibA7suSXZ_fxYWkMHpAmc8r1pglOYbD6AX0q7cUHhO1t_n972PwZady0fC8wLJI_tYn5yGUnYX8WUWeWEh_hESzpynFM6DcTuNRPewp_J6x9HhWRMRtE9ZCbjQMfouNoE6feklSOXYoLloxU"/>
+</div>
+<h1 class="font-headline font-bold text-2xl tracking-tight text-[#1B3A6B] dark:text-blue-400">EduVidya Pro</h1>
+</div>
+<div class="flex items-center gap-3">
+<button class="bg-surface-container-low hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors px-4 py-2 rounded-lg text-[#1B3A6B] font-bold text-sm">
+                मराठी
+            </button>
+<button class="material-symbols-outlined text-slate-600 dark:text-slate-400 p-2 hover:bg-slate-100 rounded-full transition-colors">notifications</button>
+</div>
+</header>
+<main class="max-w-7xl mx-auto px-6 pt-8 pb-32">
+<!-- Student Selector & Quick Greeting -->
+<section class="mb-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div>
+<p class="font-label text-sm text-secondary font-semibold uppercase tracking-widest mb-1">Parental Control</p>
+<h2 class="font-headline font-black text-4xl text-primary tracking-tight">Namaste, Rajesh</h2>
+<p class="text-on-surface-variant mt-1">Here is how your children are progressing this week.</p>
+</div>
+<!-- Bento-style Student Switcher -->
+<div class="bg-surface-container-low p-1.5 rounded-full flex items-center gap-1 self-start md:self-auto">
+<button class="flex items-center gap-2 px-5 py-2.5 bg-surface-container-lowest shadow-sm rounded-full text-primary font-bold transition-all active:scale-95">
+<div class="w-6 h-6 rounded-full bg-secondary-container/20 text-secondary flex items-center justify-center overflow-hidden">
+<img alt="Student 1" class="w-full h-full object-cover" data-alt="Young Indian schoolboy with a friendly smile wearing a white polo shirt" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBNCjO_jm-TRj_oEFy3MRxs5UQwWts3mAuFOzTUawYMItAdfEEbV5znmCIghjntm9-PGAQaCFl2t2b1agRwe4kU42bSv2pRNgIMsXIGclAuPPQPHuZ0L51As0uDNm4FFlyNat9eGG5xOKFiGCEj9qgbQzgOyQyFYAtrNgw0uFjdwzQjU3cKmGkJ2f7QYrPvmhxbjVd3LSNLWd2Vg5j4oq5b5Up3-7d-ZwpeJxDlfNS2vQBD1NMEQqUpcaq3gIY29WqbxazhMpieQaw"/>
+</div>
+<span>Aarav</span>
+</button>
+<button class="flex items-center gap-2 px-5 py-2.5 hover:bg-surface-container-high transition-all rounded-full text-on-surface-variant font-medium">
+<div class="w-6 h-6 rounded-full bg-slate-300 overflow-hidden">
+<img alt="Student 2" class="w-full h-full object-cover" data-alt="Young girl with braided hair and a bright smile outdoors" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDIb3JyPfXz9Zce3eIyBmNhAX84hMCRPoZSCD-4svH1JP3SDS2dRby1a1mB6aoRmv9Co791GcyMnMpOIgKGp5TIqMezYuifFwnTtfP2RKy041QiSoCiFNd7BE8gvgWg2beyxuy9su1BswPVRTf_ZoXv47iV_nnm0M450w9TbgeabQRF5TfJBfQS7N4onuslK5HEUU00T6qDFgetEoXKIR4MbW9X7qwzmrbRFGxKgY0BD_eZX_9irgDS4lu_fNPOGk_N5exZlw3BIOg"/>
+</div>
+<span>Ishani</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">add_circle</span>
+</button>
+</div>
+</section>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+<!-- Learning Overview (Bento Large) -->
+<div class="md:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-6">
+<!-- Stat Card: Study Hours -->
+<div class="sm:col-span-1 bg-surface-container-lowest p-6 rounded-xl border border-outline-variant/20 flex flex-col justify-between">
+<div>
+<span class="material-symbols-outlined text-secondary bg-secondary/10 p-2 rounded-lg mb-4">schedule</span>
+<h3 class="font-label text-xs font-bold text-on-surface-variant uppercase tracking-wider">Weekly Study</h3>
+</div>
+<div class="mt-4">
+<span class="text-4xl font-black text-primary font-headline">12.5</span>
+<span class="text-sm font-medium text-on-surface-variant ml-1">Hours</span>
+<div class="mt-2 flex items-center gap-1 text-xs font-bold text-green-600">
+<span class="material-symbols-outlined text-xs">trending_up</span>
+<span>15% vs last week</span>
+</div>
+</div>
+</div>
+<!-- Stat Card: XP Gained -->
+<div class="sm:col-span-1 bg-surface-container-lowest p-6 rounded-xl border border-outline-variant/20 flex flex-col justify-between">
+<div>
+<span class="material-symbols-outlined text-primary bg-primary/10 p-2 rounded-lg mb-4">military_tech</span>
+<h3 class="font-label text-xs font-bold text-on-surface-variant uppercase tracking-wider">Total XP Gained</h3>
+</div>
+<div class="mt-4">
+<span class="text-4xl font-black text-primary font-headline">2,450</span>
+<div class="h-1.5 w-full bg-primary/10 rounded-full mt-3">
+<div class="h-1.5 bg-secondary rounded-full" style="width: 75%"></div>
+</div>
+</div>
+</div>
+<!-- Stat Card: Lessons -->
+<div class="sm:col-span-1 bg-surface-container-lowest p-6 rounded-xl border border-outline-variant/20 flex flex-col justify-between">
+<div>
+<span class="material-symbols-outlined text-tertiary bg-tertiary/10 p-2 rounded-lg mb-4">book_2</span>
+<h3 class="font-label text-xs font-bold text-on-surface-variant uppercase tracking-wider">Lessons Done</h3>
+</div>
+<div class="mt-4">
+<span class="text-4xl font-black text-primary font-headline">08</span>
+<span class="text-sm font-medium text-on-surface-variant ml-1">Completed</span>
+<p class="text-[10px] text-on-surface-variant mt-2 font-medium uppercase tracking-tighter">Next: Physics Quiz</p>
+</div>
+</div>
+<!-- Session History (Large Column) -->
+<div class="sm:col-span-3 bg-surface-container-low rounded-xl p-8">
+<div class="flex items-center justify-between mb-6">
+<h3 class="font-headline font-bold text-xl text-primary">Recent Session History</h3>
+<button class="text-sm font-bold text-secondary flex items-center gap-1">
+                            View All <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+<div class="space-y-4">
+<!-- Session Row 1 -->
+<div class="flex items-center justify-between bg-surface-container-lowest p-4 rounded-xl shadow-sm border border-outline-variant/10">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-primary-container/10 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">functions</span>
+</div>
+<div>
+<h4 class="font-bold text-primary">Mathematics: Calculus 101</h4>
+<p class="text-xs text-on-surface-variant">Yesterday, 4:00 PM • With Dr. Mehra</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden sm:block text-right">
+<div class="flex items-center gap-1 text-secondary">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-xs font-bold">Excellent</span>
+</div>
+</div>
+<button class="px-4 py-2 bg-surface-container-low text-primary text-xs font-bold rounded-lg hover:bg-primary hover:text-white transition-all">Feedback Link</button>
+</div>
+</div>
+<!-- Session Row 2 -->
+<div class="flex items-center justify-between bg-surface-container-lowest p-4 rounded-xl shadow-sm border border-outline-variant/10">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-tertiary-container/10 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary">science</span>
+</div>
+<div>
+<h4 class="font-bold text-primary">Chemistry: Organic Basics</h4>
+<p class="text-xs text-on-surface-variant">22 Oct, 5:30 PM • With Prof. Gupta</p>
+</div>
+</div>
+<button class="px-4 py-2 bg-surface-container-low text-primary text-xs font-bold rounded-lg hover:bg-primary hover:text-white transition-all">Feedback Link</button>
+</div>
+<!-- Session Row 3 -->
+<div class="flex items-center justify-between bg-surface-container-lowest p-4 rounded-xl shadow-sm border border-outline-variant/10">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-secondary-container/10 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary">translate</span>
+</div>
+<div>
+<h4 class="font-bold text-primary">English: Grammar Workshop</h4>
+<p class="text-xs text-on-surface-variant">20 Oct, 3:00 PM • With Ms. Deshpande</p>
+</div>
+</div>
+<button class="px-4 py-2 bg-surface-container-low text-primary text-xs font-bold rounded-lg hover:bg-primary hover:text-white transition-all">Feedback Link</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Side Actions (Bento Narrow) -->
+<div class="md:col-span-4 space-y-6">
+<!-- Reporting Actions -->
+<div class="bg-gradient-to-br from-primary to-primary-container text-white p-8 rounded-xl shadow-lg relative overflow-hidden">
+<div class="relative z-10">
+<h3 class="font-headline font-bold text-xl mb-2">Weekly Progress</h3>
+<p class="text-primary-fixed-dim text-sm mb-6">A detailed performance report for Aarav is now ready.</p>
+<div class="space-y-3">
+<button class="w-full flex items-center justify-center gap-2 bg-secondary text-white font-bold py-3 rounded-md active:scale-95 transition-transform">
+<span class="material-symbols-outlined">download</span>
+                                Download Weekly Report as PDF
+                            </button>
+<button class="w-full flex items-center justify-center gap-2 bg-[#25D366] text-white font-bold py-3 rounded-md active:scale-95 transition-transform">
+<span class="material-symbols-outlined">share</span>
+                                Share to WhatsApp
+                            </button>
+</div>
+</div>
+<!-- Decorative Element -->
+<div class="absolute -right-10 -bottom-10 opacity-10">
+<span class="material-symbols-outlined text-[120px]">assignment</span>
+</div>
+</div>
+<!-- Spending Tracker -->
+<div class="bg-surface-container-lowest border border-outline-variant/20 p-6 rounded-xl">
+<div class="flex items-center justify-between mb-4">
+<h3 class="font-label text-sm font-bold text-primary uppercase tracking-wider">Spending Tracker</h3>
+<span class="material-symbols-outlined text-on-surface-variant">payments</span>
+</div>
+<div class="mb-4">
+<div class="flex items-baseline gap-1">
+<span class="text-3xl font-black text-primary">₹14,500</span>
+<span class="text-sm text-on-surface-variant font-medium">/ ₹20,000 budget</span>
+</div>
+<div class="h-2 w-full bg-surface-container-low rounded-full mt-4 overflow-hidden">
+<div class="h-full bg-secondary" style="width: 72.5%"></div>
+</div>
+</div>
+<div class="flex justify-between text-xs font-bold text-on-surface-variant">
+<span>Spent: 72%</span>
+<span>Remaining: ₹5,500</span>
+</div>
+</div>
+<!-- Subscription Status -->
+<div class="bg-surface-container-lowest border border-outline-variant/20 p-6 rounded-xl">
+<div class="flex items-center gap-4 mb-4">
+<div class="w-10 h-10 rounded-full bg-secondary/10 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+<div>
+<h3 class="text-primary font-bold">Standard Plan</h3>
+<p class="text-xs text-on-surface-variant">Active Subscription</p>
+</div>
+</div>
+<div class="p-4 bg-surface-container-low rounded-lg">
+<div class="flex justify-between text-sm mb-1">
+<span class="text-on-surface-variant">Next Renewal</span>
+<span class="font-bold text-primary">15 Nov 2024</span>
+</div>
+<div class="flex justify-between text-sm">
+<span class="text-on-surface-variant">Monthly Fee</span>
+<span class="font-bold text-primary">₹4,999</span>
+</div>
+</div>
+<button class="w-full mt-4 text-secondary font-bold text-sm hover:underline">Manage Billing Details</button>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-3 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-t border-slate-200/20 dark:border-slate-700/20 shadow-[0px_-8px_24px_rgba(25,28,29,0.06)] rounded-t-3xl">
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-5 py-2 hover:text-[#1B3A6B] dark:hover:text-blue-300" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-['Inter'] text-[11px] font-medium uppercase tracking-wider mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-5 py-2 hover:text-[#1B3A6B] dark:hover:text-blue-300" href="#">
+<span class="material-symbols-outlined" data-icon="school">school</span>
+<span class="font-['Inter'] text-[11px] font-medium uppercase tracking-wider mt-1">Tutors</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-5 py-2 hover:text-[#1B3A6B] dark:hover:text-blue-300" href="#">
+<span class="material-symbols-outlined" data-icon="smart_toy">smart_toy</span>
+<span class="font-['Inter'] text-[11px] font-medium uppercase tracking-wider mt-1">VidyaBot</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-[#FE932C]/10 dark:bg-orange-500/10 text-[#904D00] dark:text-orange-300 rounded-2xl px-5 py-2 scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="person" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="font-['Inter'] text-[11px] font-medium uppercase tracking-wider mt-1">Profile</span>
+</a>
+</nav>
+<!-- FAB (Suppressed on Dashboard as per rules if not primary action, but adding search as subtle aid) -->
+</body></html>

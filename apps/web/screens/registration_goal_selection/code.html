@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Goal Selection | Digital Gurukul Registration</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700;900&amp;family=Work+Sans:wght@400;500&amp;family=Inter:wght@400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-dim": "#d9dadb",
+              "surface-container-high": "#e7e8e9",
+              "secondary-fixed": "#ffdcc3",
+              "on-secondary": "#ffffff",
+              "surface-tint": "#425e91",
+              "on-tertiary-fixed-variant": "#693c0a",
+              "tertiary": "#3c1e00",
+              "primary-fixed": "#d7e2ff",
+              "on-primary-container": "#89a5dd",
+              "primary-container": "#1b3a6b",
+              "on-error-container": "#93000a",
+              "surface-container-low": "#f3f4f5",
+              "secondary": "#904d00",
+              "outline": "#747780",
+              "on-tertiary-fixed": "#2e1500",
+              "on-primary-fixed-variant": "#294678",
+              "on-secondary-fixed": "#2f1500",
+              "on-primary": "#ffffff",
+              "primary": "#002452",
+              "on-error": "#ffffff",
+              "on-background": "#191c1d",
+              "surface-container-lowest": "#ffffff",
+              "on-secondary-fixed-variant": "#6e3900",
+              "tertiary-container": "#5b3000",
+              "surface-variant": "#e1e3e4",
+              "secondary-fixed-dim": "#ffb77d",
+              "secondary-container": "#fe932c",
+              "surface-bright": "#f8f9fa",
+              "tertiary-fixed": "#ffdcc1",
+              "error": "#ba1a1a",
+              "surface": "#f8f9fa",
+              "inverse-surface": "#2e3132",
+              "outline-variant": "#c4c6d0",
+              "background": "#f8f9fa",
+              "surface-container": "#edeeef",
+              "inverse-primary": "#acc7ff",
+              "primary-fixed-dim": "#acc7ff",
+              "on-primary-fixed": "#001a40",
+              "inverse-on-surface": "#f0f1f2",
+              "on-surface-variant": "#44474f",
+              "error-container": "#ffdad6",
+              "surface-container-highest": "#e1e3e4",
+              "on-tertiary-container": "#d7985f",
+              "tertiary-fixed-dim": "#fcb87d",
+              "on-surface": "#191c1d",
+              "on-tertiary": "#ffffff",
+              "on-secondary-container": "#663500"
+            },
+            fontFamily: {
+              "headline": ["Public Sans"],
+              "body": ["Work Sans"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        display: inline-block;
+        line-height: 1;
+      }
+      .glass-effect {
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+      }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface">
+<!-- TopNavBar from Shared Components -->
+<nav class="bg-[#F8F9FA] dark:bg-slate-950 flex justify-between items-center w-full px-6 py-4 fixed top-0 z-50">
+<div class="text-xl font-bold text-[#1B3A6B] dark:text-blue-200 font-headline">Digital Gurukul</div>
+<div class="hidden md:flex items-center gap-8">
+<span class="text-slate-400 font-label text-sm">Step 3 of 3</span>
+<div class="w-32 h-1.5 bg-surface-container rounded-full overflow-hidden">
+<div class="w-full h-full bg-secondary"></div>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-[#1B3A6B] dark:text-blue-400 hover:bg-[#F3F4F5] p-2 rounded-full transition-colors" data-icon="help">help</button>
+<button class="material-symbols-outlined text-[#1B3A6B] dark:text-blue-400 hover:bg-[#F3F4F5] p-2 rounded-full transition-colors" data-icon="account_circle">account_circle</button>
+</div>
+</nav>
+<div class="flex pt-16 min-h-screen">
+<!-- SideNavBar (Registration Context) -->
+<aside class="hidden md:flex flex-col p-4 space-y-2 bg-[#F3F4F5] dark:bg-slate-900 h-[calc(100vh-64px)] w-64 border-r border-slate-200 dark:border-slate-800">
+<div class="px-2 py-4 mb-4">
+<h2 class="text-[#1B3A6B] font-headline font-black text-lg">Registration</h2>
+<p class="text-slate-500 text-xs font-label uppercase tracking-widest">Step 3 of 4</p>
+</div>
+<div class="flex items-center gap-3 p-3 text-slate-600 dark:text-slate-400 font-label text-sm hover:bg-slate-200 rounded-lg transition-all">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span>Personal Info</span>
+</div>
+<div class="flex items-center gap-3 p-3 text-slate-600 dark:text-slate-400 font-label text-sm hover:bg-slate-200 rounded-lg transition-all">
+<span class="material-symbols-outlined" data-icon="school">school</span>
+<span>Academic History</span>
+</div>
+<div class="flex items-center gap-3 p-3 bg-white dark:bg-slate-800 text-[#904D00] dark:text-orange-400 font-bold rounded-lg shadow-sm font-label text-sm">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+<span>Documents</span>
+</div>
+<div class="flex items-center gap-3 p-3 text-slate-600 dark:text-slate-400 font-label text-sm hover:bg-slate-200 rounded-lg transition-all">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span>Payment</span>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 p-6 md:p-12 overflow-y-auto pb-24">
+<header class="max-w-4xl mb-12">
+<h1 class="text-4xl md:text-5xl font-headline font-black text-primary mb-4 leading-tight">Define Your Academic Path</h1>
+<p class="text-lg text-on-surface-variant max-w-2xl">Select your primary learning objective. This choice will customize your entire digital campus experience.</p>
+</header>
+<!-- AI VidyaBot Prompt -->
+<section class="max-w-4xl mb-10 bg-primary-container rounded-xl p-6 flex items-center gap-6 relative overflow-hidden group">
+<div class="absolute right-0 top-0 w-32 h-full opacity-10">
+<span class="material-symbols-outlined text-9xl text-white transform rotate-12" data-icon="smart_toy">smart_toy</span>
+</div>
+<div class="h-16 w-16 bg-surface-container-lowest rounded-full flex items-center justify-center shrink-0 shadow-lg border-2 border-secondary">
+<span class="material-symbols-outlined text-secondary text-3xl" data-icon="bolt" style="font-variation-settings: 'FILL' 1;">bolt</span>
+</div>
+<div>
+<h3 class="text-white font-headline font-bold text-lg mb-1">AI Personalization Enabled</h3>
+<p class="text-on-primary-container font-label text-sm">VidyaBot will personalize your learning path based on these goals, recommending mentors and curated modules for your specific exam.</p>
+</div>
+</section>
+<!-- Goal Selection Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-6 gap-6 max-w-5xl">
+<!-- JEE Main -->
+<div class="md:col-span-3 bg-surface-container-lowest border border-outline-variant/20 rounded-xl p-8 hover:shadow-xl transition-all group cursor-pointer border-b-4 border-b-secondary">
+<div class="flex justify-between items-start mb-6">
+<div class="h-12 w-12 bg-primary/5 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-2xl" data-icon="precision_manufacturing">precision_manufacturing</span>
+</div>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-secondary" data-icon="radio_button_unchecked">radio_button_unchecked</span>
+</div>
+<h2 class="text-2xl font-headline font-bold text-primary mb-2">JEE Main</h2>
+<p class="text-on-surface-variant text-sm leading-relaxed mb-6">Focused preparation for engineering entrance exams. Includes intensive Mathematics, Physics, and Chemistry modules.</p>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 bg-surface-container rounded-full text-[10px] font-bold uppercase tracking-wider text-primary">Engineering</span>
+<span class="px-3 py-1 bg-surface-container rounded-full text-[10px] font-bold uppercase tracking-wider text-primary">PCM Focus</span>
+</div>
+</div>
+<!-- NEET -->
+<div class="md:col-span-3 bg-surface-container-lowest border border-outline-variant/20 rounded-xl p-8 hover:shadow-xl transition-all group cursor-pointer">
+<div class="flex justify-between items-start mb-6">
+<div class="h-12 w-12 bg-primary/5 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-2xl" data-icon="health_and_safety">health_and_safety</span>
+</div>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-secondary" data-icon="radio_button_unchecked">radio_button_unchecked</span>
+</div>
+<h2 class="text-2xl font-headline font-bold text-primary mb-2">NEET</h2>
+<p class="text-on-surface-variant text-sm leading-relaxed mb-6">Tailored curriculum for medical aspirants. Deep dives into Biology with visual anatomy guides and mock simulations.</p>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 bg-surface-container rounded-full text-[10px] font-bold uppercase tracking-wider text-primary">Medical</span>
+<span class="px-3 py-1 bg-surface-container rounded-full text-[10px] font-bold uppercase tracking-wider text-primary">PCB Focus</span>
+</div>
+</div>
+<!-- MPSC -->
+<div class="md:col-span-2 bg-surface-container-lowest border border-outline-variant/20 rounded-xl p-6 hover:shadow-xl transition-all group cursor-pointer">
+<div class="flex justify-between items-start mb-4">
+<div class="h-10 w-10 bg-primary/5 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-xl" data-icon="account_balance">account_balance</span>
+</div>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-secondary" data-icon="radio_button_unchecked">radio_button_unchecked</span>
+</div>
+<h2 class="text-xl font-headline font-bold text-primary mb-2">MPSC</h2>
+<p class="text-on-surface-variant text-xs leading-relaxed">State civil service specialized prep with local history and administration focus.</p>
+</div>
+<!-- UPSC -->
+<div class="md:col-span-2 bg-surface-container-lowest border border-outline-variant/20 rounded-xl p-6 hover:shadow-xl transition-all group cursor-pointer">
+<div class="flex justify-between items-start mb-4">
+<div class="h-10 w-10 bg-primary/5 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-xl" data-icon="policy">policy</span>
+</div>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-secondary" data-icon="radio_button_unchecked">radio_button_unchecked</span>
+</div>
+<h2 class="text-xl font-headline font-bold text-primary mb-2">UPSC</h2>
+<p class="text-on-surface-variant text-xs leading-relaxed">National administrative prep with comprehensive current affairs and ethics training.</p>
+</div>
+<!-- School Exams -->
+<div class="md:col-span-2 bg-surface-container-lowest border border-outline-variant/20 rounded-xl p-6 hover:shadow-xl transition-all group cursor-pointer">
+<div class="flex justify-between items-start mb-4">
+<div class="h-10 w-10 bg-primary/5 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-xl" data-icon="menu_book">menu_book</span>
+</div>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-secondary" data-icon="radio_button_unchecked">radio_button_unchecked</span>
+</div>
+<h2 class="text-xl font-headline font-bold text-primary mb-2">School Exams Only</h2>
+<p class="text-on-surface-variant text-xs leading-relaxed">Board-focused preparation (CBSE/ICSE/SSC) for standard grade improvement.</p>
+</div>
+</div>
+<!-- Descriptive Image Section -->
+<section class="mt-16 max-w-5xl rounded-2xl overflow-hidden h-64 relative">
+<img alt="Students collaborating" class="w-full h-full object-cover" data-alt="Group of diverse, focused students collaborating in a modern, bright library with sun streaming through large windows, scholarly atmosphere" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC8XamPC6CI15T4gsD6GYeYLPtedxuuIEhybEoUb2iIerOlNMhJqpgWEj4HUTCfcW5vT3OLd_jFJjLI4E9gaLabW4o_LQAFRjilAHNXy_Sv4wY6X5yn1uU2hbw1D9o0bORers5nAOO4d7KW2VhyeQKrQEcpGpzCFtumEb6hBFtT7yTMzz3lkdRQolDJ1tC1hjJ8HOSVcKx4t1mlj6fWsXVKYsuuaXChNLrU-9kt0ZTprdi4b1Ncr5PgRklVWtOqWxJ8HqlMGatViGY"/>
+<div class="absolute inset-0 bg-gradient-to-r from-primary/80 to-transparent flex items-center px-12">
+<div class="max-w-md">
+<p class="text-white/90 italic font-headline text-lg">"The future of learning is personalized. Join 50,000+ students achieving their dreams through Digital Gurukul."</p>
+</div>
+</div>
+</section>
+</main>
+</div>
+<!-- BottomNavBar from Shared Components -->
+<footer class="fixed bottom-0 left-0 w-full flex justify-between items-center px-8 py-4 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md shadow-[0px_-4px_12px_rgba(25,28,29,0.04)] z-50 border-t border-slate-200 dark:border-slate-800">
+<button class="flex items-center justify-center text-[#1B3A6B] border border-slate-200 px-6 py-2 rounded-md hover:opacity-90 active:scale-95 transition-all font-label text-xs font-medium">
+<span class="material-symbols-outlined mr-2 text-sm" data-icon="arrow_back">arrow_back</span>
+            Back
+        </button>
+<button class="flex items-center justify-center bg-[#904D00] text-white rounded-md px-6 py-2 hover:opacity-90 active:scale-95 transition-all font-label text-xs font-medium shadow-md">
+            Complete Registration
+            <span class="material-symbols-outlined ml-2 text-sm" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</footer>
+</body></html>

@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EduVidya Pro | Rewards Store</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700;900&amp;family=Work+Sans:wght@400;500&amp;family=Inter:wght@400;600&amp;family=Noto+Sans+Devanagari:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "surface-bright": "#f8f9fa",
+                "outline": "#747780",
+                "on-background": "#191c1d",
+                "on-secondary-fixed": "#2f1500",
+                "error": "#ba1a1a",
+                "on-tertiary-fixed-variant": "#693c0a",
+                "primary-container": "#1b3a6b",
+                "on-surface-variant": "#44474f",
+                "tertiary-container": "#5b3000",
+                "primary-fixed": "#d7e2ff",
+                "on-surface": "#191c1d",
+                "secondary": "#904d00",
+                "outline-variant": "#c4c6d0",
+                "inverse-primary": "#acc7ff",
+                "inverse-surface": "#2e3132",
+                "surface-container-high": "#e7e8e9",
+                "tertiary-fixed": "#ffdcc1",
+                "tertiary": "#3c1e00",
+                "surface-tint": "#425e91",
+                "on-secondary-container": "#663500",
+                "on-primary-fixed": "#001a40",
+                "inverse-on-surface": "#f0f1f2",
+                "on-error-container": "#93000a",
+                "surface-container-low": "#f3f4f5",
+                "secondary-fixed-dim": "#ffb77d",
+                "secondary-container": "#fe932c",
+                "surface-container": "#edeeef",
+                "on-secondary-fixed-variant": "#6e3900",
+                "tertiary-fixed-dim": "#fcb87d",
+                "on-primary": "#ffffff",
+                "secondary-fixed": "#ffdcc3",
+                "surface-container-lowest": "#ffffff",
+                "surface": "#f8f9fa",
+                "surface-dim": "#d9dadb",
+                "on-error-container": "#93000a",
+                "surface-container-highest": "#e1e3e4",
+                "on-error": "#ffffff",
+                "on-secondary": "#ffffff",
+                "primary-fixed-dim": "#acc7ff",
+                "on-tertiary": "#ffffff",
+                "on-primary-container": "#89a5dd",
+                "on-tertiary-fixed": "#2e1500",
+                "on-primary-fixed-variant": "#294678",
+                "background": "#f8f9fa",
+                "surface-variant": "#e1e3e4",
+                "primary": "#002452"
+              },
+              fontFamily: {
+                "headline": ["Public Sans"],
+                "body": ["Work Sans"],
+                "label": ["Inter"],
+                "devanagari": ["Noto Sans Devanagari"]
+              },
+              borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+            },
+          },
+        }
+      </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-nav-link { border-bottom: 2px solid #904D00; color: #904D00; padding-bottom: 4px; }
+        .glass-header { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface">
+<!-- TopNavBar (Shared Component) -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-6 py-3 w-full bg-white/85 dark:bg-slate-950/85 backdrop-blur-md shadow-[0px_8px_24px_rgba(25,28,29,0.06)]">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold text-[#1B3A6B] dark:text-blue-500 font-headline">The Digital Gurukul</span>
+<nav class="hidden md:flex gap-6 font-headline font-semibold text-sm">
+<a class="text-slate-600 hover:text-[#904D00] transition-colors" href="#">Dashboard</a>
+<a class="text-[#904D00] border-b-2 border-[#904D00] pb-1" href="#">Rewards</a>
+<a class="text-slate-600 hover:text-[#904D00] transition-colors" href="#">XP History</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden md:flex items-center bg-surface-container-low px-3 py-1.5 rounded-full border border-outline-variant/20">
+<span class="material-symbols-outlined text-sm text-outline mr-2">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-48" placeholder="Search rewards..." type="text"/>
+</div>
+<span class="material-symbols-outlined text-slate-600 cursor-pointer">notifications</span>
+<span class="material-symbols-outlined text-slate-600 cursor-pointer">settings</span>
+<div class="w-8 h-8 rounded-full overflow-hidden">
+<img alt="Student Profile Avatar" data-alt="Student Profile Avatar closeup portrait of a focused young man in a library setting with soft lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBeWx4xwUu9ebVrVlQPxHdW_u27itbkF0FBL9RNjFZQVwe3Mf7KxztI3lErRDl_feiVBHqRZ9KkjbfA2wvrc1Kx8QwAIkhT8sBq88xqcPBF2zEYdIk4TmTegP1o3IendSPHlc1ewq_NARu9uwcFc-oOwKBHkz6s05Ico1wgeIRpEGXz0cThyak0x0u__gGPnpla0FsAAicH7CUUELwe-1sA76-cU59CYDdhTqZW01_7WGGrKaf2xD7yjZoEr7AGbElEnf28e4wXPX0"/>
+</div>
+</div>
+</header>
+<!-- SideNavBar (Shared Component) -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-[#F8F9FA] dark:bg-slate-950 border-r border-slate-200/20 dark:border-slate-800/20 flex flex-col h-full pt-20 pb-6 hidden md:flex">
+<div class="px-6 mb-8 flex items-center gap-3">
+<div class="w-10 h-10 bg-primary-container rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary-container" style="font-variation-settings: 'FILL' 1;">school</span>
+</div>
+<div>
+<p class="font-headline font-black text-[#1B3A6B] text-sm leading-tight">Student Portal</p>
+<p class="text-xs text-slate-500 font-label">Level 14 Scholar</p>
+</div>
+</div>
+<nav class="flex-grow flex flex-col gap-1">
+<a class="text-slate-500 px-6 py-3 hover:bg-[#F3F4F5] transition-all flex items-center gap-3 font-headline" href="#">
+<span class="material-symbols-outlined">home</span> Home
+            </a>
+<a class="bg-[#F3F4F5] dark:bg-slate-900 text-[#1B3A6B] font-bold rounded-r-full px-6 py-3 flex items-center gap-3 font-headline" href="#">
+<span class="material-symbols-outlined">storefront</span> Store
+            </a>
+<a class="text-slate-500 px-6 py-3 hover:bg-[#F3F4F5] transition-all flex items-center gap-3 font-headline" href="#">
+<span class="material-symbols-outlined">military_tech</span> Achievements
+            </a>
+<a class="text-slate-500 px-6 py-3 hover:bg-[#F3F4F5] transition-all flex items-center gap-3 font-headline" href="#">
+<span class="material-symbols-outlined">explore</span> Quests
+            </a>
+<a class="text-slate-500 px-6 py-3 hover:bg-[#F3F4F5] transition-all flex items-center gap-3 font-headline" href="#">
+<span class="material-symbols-outlined">leaderboard</span> Leaderboard
+            </a>
+</nav>
+<div class="px-6 mb-6">
+<button class="w-full bg-secondary text-on-secondary font-headline font-semibold py-2.5 rounded-md shadow-sm hover:opacity-90 transition-opacity flex items-center justify-center gap-2">
+                Redeem XP
+            </button>
+</div>
+<div class="px-6 flex flex-col gap-2">
+<a class="text-slate-500 flex items-center gap-3 text-sm py-2" href="#"><span class="material-symbols-outlined text-base">help</span> Help Center</a>
+<a class="text-slate-500 flex items-center gap-3 text-sm py-2" href="#"><span class="material-symbols-outlined text-base">logout</span> Log Out</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="md:pl-64 pt-20 pb-12 bg-surface min-h-screen">
+<div class="max-w-7xl mx-auto px-6 py-8 grid grid-cols-12 gap-8">
+<!-- Hero Section & Stats -->
+<div class="col-span-12 lg:col-span-9 space-y-8">
+<!-- Welcome & Balance Bento -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="md:col-span-2 bg-gradient-to-br from-primary to-primary-container p-8 rounded-xl relative overflow-hidden group">
+<div class="relative z-10 h-full flex flex-col justify-between">
+<div>
+<h1 class="font-headline font-black text-3xl text-white mb-2">Redeem Your XP</h1>
+<p class="text-on-primary-container text-lg font-devanagari">आपल्या यशाचे बक्षीस मिळवा (Reward your success)</p>
+</div>
+<div class="mt-8">
+<button class="bg-secondary text-on-secondary px-6 py-2 rounded-md font-semibold font-headline flex items-center gap-2">
+                                    Browse Rewards <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Background Texture -->
+<div class="absolute right-[-10%] top-[-20%] opacity-10 group-hover:scale-110 transition-transform duration-700">
+<span class="material-symbols-outlined text-[300px]" style="font-variation-settings: 'FILL' 1;">stars</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-8 rounded-xl flex flex-col justify-center items-center text-center shadow-[0px_4px_16px_rgba(0,0,0,0.02)] border border-outline-variant/10">
+<span class="material-symbols-outlined text-secondary text-5xl mb-4" style="font-variation-settings: 'FILL' 1;">account_balance_wallet</span>
+<p class="text-on-surface-variant font-label text-sm uppercase tracking-wider mb-1">Your Balance</p>
+<h2 class="font-headline font-black text-4xl text-primary">12,450 <span class="text-secondary text-2xl">XP</span></h2>
+<p class="font-devanagari text-xs text-outline mt-2 leading-relaxed">एकूण गुण: १२,४५०</p>
+</div>
+</div>
+<!-- Category Filters -->
+<div class="flex flex-wrap items-center gap-4">
+<button class="bg-primary text-white px-5 py-2 rounded-full font-headline font-semibold text-sm">All Rewards</button>
+<button class="bg-surface-container text-on-surface-variant px-5 py-2 rounded-full font-headline font-semibold text-sm hover:bg-surface-container-high transition-colors">Academic Credits</button>
+<button class="bg-surface-container text-on-surface-variant px-5 py-2 rounded-full font-headline font-semibold text-sm hover:bg-surface-container-high transition-colors">Digital Skins</button>
+<button class="bg-surface-container text-on-surface-variant px-5 py-2 rounded-full font-headline font-semibold text-sm hover:bg-surface-container-high transition-colors">Physical Merch</button>
+</div>
+<!-- Reward Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+<!-- Reward Card 1 -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm group border border-transparent hover:border-secondary/20 transition-all">
+<div class="h-48 overflow-hidden relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Modern minimalist hardcover notebook and pen on a clean wooden desk with morning light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVt3Eaw1JHdkEvcvIsER-aPAwxs8bwdSZv96F1oOqFxiJ8g3ouRM6Nbq-dPbxA44F_MgKC-qu_yle_2TAVw6ApgYsUlWgwCAnci9N_DHvKXdA5r5WqZVlUdx7rtMWHJfRF02YNrgt5-2YDJfMuvWcN-9GEIaxT09PmKyr2Tk61Dm9ZDsrq_dQy5dvNs_MeOvPrC2aLFzy_UIztCZWa93D_wMmOCbMYqzkbxj6cIBPRG2hwY0RnbebKg0K0Y4Nz6Ck3cCuWPQNGB3U"/>
+<div class="absolute top-3 left-3 bg-white/90 backdrop-blur-md px-2 py-1 rounded-md flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-secondary text-sm" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+<span class="text-[10px] font-bold text-primary uppercase font-label">Physical</span>
+</div>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline font-bold text-lg text-primary">Premium Scholar Kit</h3>
+<span class="font-headline font-black text-secondary">2,500 <span class="text-xs">XP</span></span>
+</div>
+<p class="text-on-surface-variant text-sm mb-4 font-devanagari">प्रीमियम स्कॉलर संच - वही आणि पेन</p>
+<button class="w-full py-2.5 bg-surface-container-low text-primary font-headline font-bold rounded-md hover:bg-secondary hover:text-white transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-lg">shopping_cart</span> Redeem Now
+                            </button>
+</div>
+</div>
+<!-- Reward Card 2 -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm group border border-transparent hover:border-secondary/20 transition-all">
+<div class="h-48 overflow-hidden relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Close up of high-end computer screen showing colorful abstract user interface design with glowing elements" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD6GuM5wbKv9nWYdgkTdeduYpFod7I4lbK3Rts3s2dWqYI4uIEC_7npldx5AYPD67KnwAjbUjZqACiQVN2VdAyfdJEHbvYk19Slb1iB016H-nzhp9LUjaCxp99v9mlc9x6bEUuGo14IZX0aIcvHBdAMp9MlJo4rUE62GD05z11-mo-S304eLYuTUiAjt_CiTj5LlO5lfxRJ4VNk-rHUvQ_VedTDpOnuSLtRx9aWz8GuZx_45swCG1YznNg-86nCB-c3OEXzrJAXwBM"/>
+<div class="absolute top-3 left-3 bg-white/90 backdrop-blur-md px-2 py-1 rounded-md flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-secondary text-sm" style="font-variation-settings: 'FILL' 1;">palette</span>
+<span class="text-[10px] font-bold text-primary uppercase font-label">Digital</span>
+</div>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline font-bold text-lg text-primary">Zen Master Avatar Skin</h3>
+<span class="font-headline font-black text-secondary">1,200 <span class="text-xs">XP</span></span>
+</div>
+<p class="text-on-surface-variant text-sm mb-4 font-devanagari">झेन मास्टर अवतार स्वरूप</p>
+<button class="w-full py-2.5 bg-surface-container-low text-primary font-headline font-bold rounded-md hover:bg-secondary hover:text-white transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-lg">check_circle</span> Use Now
+                            </button>
+</div>
+</div>
+<!-- Reward Card 3 -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm group border border-transparent hover:border-secondary/20 transition-all">
+<div class="h-48 overflow-hidden relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Conceptual image of knowledge with an open book and glowing light particles floating above it in a dark room" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAtvdyMqgNuXUn6PkLFv7NURAnkwRVzVq-4SI_pKRY1ClsZob2lUwbD6vQToMxoBlCOnH6RjYGCYCO6hRuRqn6ODdsZyl2fMq8hMv4kHfq4wWiQMqKy9QhKUIdqbS2M7_eaNjwCkAa3_HTCH_40VghxqxeUEnkoUu16wU6mujlgLll_aWiA-_med_bgMc4NsYihk3LEvR5Zrd9ST80mDA3vB0Hzp7kmunAF6Zg14CtLS3LPvOcHx-lb3XIEYwrgqeIDI4mtGSppf58"/>
+<div class="absolute top-3 left-3 bg-white/90 backdrop-blur-md px-2 py-1 rounded-md flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-secondary text-sm" style="font-variation-settings: 'FILL' 1;">auto_stories</span>
+<span class="text-[10px] font-bold text-primary uppercase font-label">Academic</span>
+</div>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline font-bold text-lg text-primary">Extra Session Credit</h3>
+<span class="font-headline font-black text-secondary">5,000 <span class="text-xs">XP</span></span>
+</div>
+<p class="text-on-surface-variant text-sm mb-4 font-devanagari">अतिरिक्त सत्रासाठी क्रेडिट</p>
+<button class="w-full py-2.5 bg-surface-container-low text-primary font-headline font-bold rounded-md hover:bg-secondary hover:text-white transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-lg">add_task</span> Redeem
+                            </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Sidebar Activity Tracking -->
+<div class="col-span-12 lg:col-span-3 space-y-6">
+<!-- Recently Redeemed -->
+<div class="bg-surface-container-low p-6 rounded-xl">
+<h3 class="font-headline font-bold text-primary mb-6 flex items-center justify-between">
+                        Activity History
+                        <span class="material-symbols-outlined text-sm text-outline">history</span>
+</h3>
+<div class="space-y-6">
+<!-- History Item 1 -->
+<div class="flex gap-3">
+<div class="w-10 h-10 rounded-full bg-secondary/10 flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-secondary text-xl">workspace_premium</span>
+</div>
+<div>
+<p class="text-sm font-bold text-primary leading-tight">Elite Badge Earned</p>
+<p class="text-xs text-on-surface-variant font-devanagari">एलिट बॅज मिळवला</p>
+<p class="text-[10px] text-outline mt-1 uppercase font-label">2 hours ago</p>
+</div>
+</div>
+<!-- History Item 2 -->
+<div class="flex gap-3">
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-primary text-xl">shopping_bag</span>
+</div>
+<div>
+<p class="text-sm font-bold text-primary leading-tight">Notebook Redeemed</p>
+<p class="text-xs text-on-surface-variant font-devanagari">वही खरेदी केली</p>
+<p class="text-[10px] text-outline mt-1 uppercase font-label">Yesterday</p>
+</div>
+</div>
+<!-- History Item 3 -->
+<div class="flex gap-3 opacity-60">
+<div class="w-10 h-10 rounded-full bg-outline/10 flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-outline text-xl">auto_fix_high</span>
+</div>
+<div>
+<p class="text-sm font-bold text-primary leading-tight">Custom Profile Frame</p>
+<p class="text-xs text-on-surface-variant font-devanagari">प्रोफाइल फ्रेम</p>
+<p class="text-[10px] text-outline mt-1 uppercase font-label">3 days ago</p>
+</div>
+</div>
+</div>
+<button class="w-full mt-8 py-2 text-xs font-bold text-secondary border border-secondary/20 rounded-md hover:bg-secondary/5 transition-colors">
+                        VIEW ALL TRANSACTIONS
+                    </button>
+</div>
+<!-- XP Progress Card -->
+<div class="bg-primary p-6 rounded-xl text-white relative overflow-hidden">
+<h4 class="font-headline font-bold mb-4 relative z-10">Next Milestone</h4>
+<div class="relative z-10">
+<div class="flex justify-between text-xs mb-2">
+<span class="font-label">Level 14</span>
+<span class="font-label">Level 15</span>
+</div>
+<div class="w-full bg-white/10 h-1.5 rounded-full mb-3">
+<div class="bg-secondary h-full rounded-full" style="width: 75%"></div>
+</div>
+<p class="text-xs text-on-primary-container leading-relaxed">
+                            Collect 2,550 more XP to unlock the <span class="text-white font-bold">Gold Scholar Badge</span>.
+                        </p>
+</div>
+<!-- Decorative Saffron Blob -->
+<div class="absolute -bottom-10 -right-10 w-32 h-32 bg-secondary opacity-20 blur-3xl rounded-full"></div>
+</div>
+</div>
+</div>
+</main>
+<!-- Contextual FAB (Only for main screens) -->
+<div class="fixed bottom-8 right-8 md:bottom-12 md:right-12 z-40">
+<button class="w-14 h-14 bg-secondary text-white rounded-full shadow-lg flex items-center justify-center hover:scale-105 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">redeem</span>
+</button>
+</div>
+</body></html>

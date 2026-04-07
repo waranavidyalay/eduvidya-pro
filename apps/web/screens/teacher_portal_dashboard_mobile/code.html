@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>EduVidya Pro | Teacher Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700;800;900&amp;family=Work+Sans:wght@400;500;600&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-tertiary-fixed": "#2e1500",
+              "on-surface": "#191c1d",
+              "surface-variant": "#e1e3e4",
+              "surface-container-high": "#e7e8e9",
+              "on-secondary": "#ffffff",
+              "on-tertiary-container": "#d7985f",
+              "on-primary-fixed": "#001a40",
+              "on-error": "#ffffff",
+              "background": "#f8f9fa",
+              "on-secondary-fixed": "#2f1500",
+              "primary": "#002452",
+              "on-tertiary": "#ffffff",
+              "tertiary-container": "#5b3000",
+              "secondary-container": "#fe932c",
+              "inverse-surface": "#2e3132",
+              "inverse-on-surface": "#f0f1f2",
+              "surface-tint": "#425e91",
+              "surface-container-low": "#f3f4f5",
+              "secondary-fixed-dim": "#ffb77d",
+              "on-surface-variant": "#44474f",
+              "error-container": "#ffdad6",
+              "tertiary-fixed-dim": "#fcb87d",
+              "on-error-container": "#93000a",
+              "surface-container": "#edeeef",
+              "on-primary-fixed-variant": "#294678",
+              "primary-fixed": "#d7e2ff",
+              "tertiary": "#3c1e00",
+              "outline-variant": "#c4c6d0",
+              "on-background": "#191c1d",
+              "primary-container": "#1b3a6b",
+              "on-secondary-fixed-variant": "#6e3900",
+              "inverse-primary": "#acc7ff",
+              "error": "#ba1a1a",
+              "tertiary-fixed": "#ffdcc1",
+              "surface-container-highest": "#e1e3e4",
+              "surface": "#f8f9fa",
+              "surface-bright": "#f8f9fa",
+              "on-tertiary-fixed-variant": "#693c0a",
+              "surface-dim": "#d9dadb",
+              "secondary": "#904d00",
+              "outline": "#747780",
+              "on-primary-container": "#89a5dd",
+              "secondary-fixed": "#ffdcc3",
+              "surface-container-lowest": "#ffffff",
+              "on-primary": "#ffffff",
+              "primary-fixed-dim": "#acc7ff",
+              "on-secondary-container": "#663500"
+            },
+            fontFamily: {
+              "headline": ["Public Sans"],
+              "body": ["Work Sans"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      body {
+        font-family: 'Work Sans', sans-serif;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .glass-card {
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(12px);
+      }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-4 h-16 bg-[#F8F9FA] dark:bg-slate-900 transition-all duration-200 active:scale-95">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-container">
+<img alt="Teacher profile photo" class="w-full h-full object-cover" data-alt="professional portrait of an Indian male educator in a modern office setting with warm lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvBoZFDUBCm144Z42aQLHIx_uZNDqIo43sugJEbDOiNJianKp0QZSOmwtUEjezx4HQ2YxY_VF-bs9X5otWjaWP5q2Q2bXxudkypOEHBzCVfua1MNWBi_7InAHkPOZJLR8GibBWxnnnER540dhbXkN1caTZGGVeZci8pb71tYAhAQh9drTQjLegxd5dCwo67__gx11FSLGo9-NeX5bU8B6i6dNrznaVjUSZuR09Psvr_8onFBivShG1HKO3u7CTr8rvL0WjBjvqB88"/>
+</div>
+<span class="font-headline text-xl font-black text-[#1B3A6B] dark:text-blue-400">EduVidya Pro</span>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+<span class="material-symbols-outlined text-slate-500">notifications</span>
+</button>
+</header>
+<main class="pt-20 px-4 space-y-6">
+<!-- Greeting & Hero Asymmetry -->
+<section class="mt-4">
+<h1 class="font-headline text-3xl font-extrabold text-primary tracking-tight">Namaste, Dr. Sharma.</h1>
+<p class="text-on-surface-variant font-body mt-1">Ready for your morning sessions?</p>
+</section>
+<!-- Earnings Bento Grid Component -->
+<section class="grid grid-cols-2 gap-3">
+<div class="col-span-2 bg-gradient-to-br from-primary to-primary-container p-6 rounded-xl text-white shadow-lg relative overflow-hidden">
+<div class="relative z-10">
+<p class="font-label text-xs uppercase tracking-widest opacity-80">Current Balance</p>
+<h2 class="font-headline text-4xl font-bold mt-1">₹ 42,500</h2>
+<div class="mt-4 flex items-center gap-2 bg-white/10 w-fit px-3 py-1 rounded-full backdrop-blur-sm">
+<span class="material-symbols-outlined text-[18px]">event_repeat</span>
+<span class="font-label text-xs">Next Payout: Nov 01, 2024</span>
+</div>
+</div>
+<!-- Abstract Texture -->
+<div class="absolute -right-4 -bottom-4 w-32 h-32 opacity-10">
+<span class="material-symbols-outlined text-[120px]" style="font-variation-settings: 'FILL' 1;">payments</span>
+</div>
+</div>
+<!-- Stats Tonal Layering -->
+<div class="bg-surface-container-low p-4 rounded-xl flex flex-col justify-between">
+<span class="material-symbols-outlined text-secondary mb-2">group</span>
+<div>
+<h3 class="font-headline text-2xl font-bold text-primary">450</h3>
+<p class="font-label text-[10px] text-on-surface-variant uppercase font-semibold">Total Students</p>
+</div>
+</div>
+<div class="bg-surface-container-low p-4 rounded-xl flex flex-col justify-between border-b-4 border-secondary/20">
+<span class="material-symbols-outlined text-secondary mb-2">star</span>
+<div>
+<h3 class="font-headline text-2xl font-bold text-primary">4.9/5</h3>
+<p class="font-label text-[10px] text-on-surface-variant uppercase font-semibold">Avg. Rating</p>
+</div>
+</div>
+</section>
+<!-- Daily Schedule - Live Action Card -->
+<section class="space-y-4">
+<div class="flex justify-between items-center">
+<h2 class="font-headline text-lg font-bold text-primary">Daily Schedule</h2>
+<span class="font-label text-xs text-secondary font-bold">View Calendar</span>
+</div>
+<div class="bg-surface-container-lowest border-l-4 border-secondary rounded-xl p-5 shadow-sm space-y-4">
+<div class="flex justify-between items-start">
+<div>
+<span class="font-label text-[10px] bg-secondary-container/20 text-secondary px-2 py-0.5 rounded-full font-bold">Starts in 15M</span>
+<h3 class="font-headline text-lg font-bold mt-2">Class 10-A: Quadratic Equations</h3>
+<p class="text-on-surface-variant text-sm">Chapter 4 • Video Interactive Session</p>
+</div>
+<div class="w-12 h-12 bg-surface-container rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">school</span>
+</div>
+</div>
+<button class="w-full bg-secondary text-on-secondary font-label font-bold py-3 rounded-md flex items-center justify-center gap-2 transition-all active:scale-95 shadow-md">
+<span class="material-symbols-outlined text-[20px]">videocam</span>
+                    Join Room
+                </button>
+</div>
+</section>
+<!-- VidyaBot AI Insights -->
+<section class="bg-[#FDF8F3] border border-secondary-container/10 rounded-xl p-5 relative overflow-hidden">
+<div class="flex items-center gap-2 mb-4">
+<div class="bg-secondary p-1.5 rounded-lg">
+<span class="material-symbols-outlined text-white text-[18px]" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+</div>
+<h2 class="font-headline text-sm font-bold text-on-tertiary-fixed">VidyaBot AI Insights</h2>
+</div>
+<div class="space-y-3">
+<div class="bg-white p-3 rounded-lg flex items-start gap-3 shadow-sm">
+<span class="material-symbols-outlined text-error text-[20px]">warning</span>
+<div>
+<p class="text-xs font-bold text-primary">Attention Needed</p>
+<p class="text-sm text-on-surface-variant mt-0.5">Priya V. (10-A) missed 3 consecutive assignments. Suggest follow-up.</p>
+</div>
+</div>
+<div class="bg-white/50 p-3 rounded-lg flex items-start gap-3">
+<span class="material-symbols-outlined text-primary-container text-[20px]">psychology</span>
+<div>
+<p class="text-xs font-bold text-primary">Student Progress Notes</p>
+<p class="text-sm text-on-surface-variant mt-0.5">Overall class performance in Math is up by 12% this week.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Quick Actions Grid -->
+<section class="space-y-3">
+<h2 class="font-headline text-lg font-bold text-primary">Quick Actions</h2>
+<div class="grid grid-cols-3 gap-3">
+<button class="flex flex-col items-center gap-2 p-3 bg-surface-container-low rounded-xl active:bg-surface-container-high transition-colors">
+<div class="w-10 h-10 rounded-full bg-white flex items-center justify-center shadow-sm text-secondary">
+<span class="material-symbols-outlined">edit_note</span>
+</div>
+<span class="font-label text-[10px] text-center font-semibold text-primary">Create Lesson</span>
+</button>
+<button class="flex flex-col items-center gap-2 p-3 bg-surface-container-low rounded-xl active:bg-surface-container-high transition-colors">
+<div class="w-10 h-10 rounded-full bg-white flex items-center justify-center shadow-sm text-secondary">
+<span class="material-symbols-outlined">upload_file</span>
+</div>
+<span class="font-label text-[10px] text-center font-semibold text-primary">Upload Resources</span>
+</button>
+<button class="flex flex-col items-center gap-2 p-3 bg-surface-container-low rounded-xl active:bg-surface-container-high transition-colors">
+<div class="w-10 h-10 rounded-full bg-white flex items-center justify-center shadow-sm text-secondary">
+<span class="material-symbols-outlined">play_circle</span>
+</div>
+<span class="font-label text-[10px] text-center font-semibold text-primary">Start Session</span>
+</button>
+</div>
+</section>
+<!-- Academic Performance Visualization (Editorial Style) -->
+<section class="bg-surface-container-low p-5 rounded-xl">
+<div class="flex justify-between items-end mb-6">
+<div>
+<h2 class="font-headline text-lg font-bold text-primary">Total Sessions</h2>
+<p class="font-label text-xs text-on-surface-variant">Annual goal: 1,500</p>
+</div>
+<div class="text-right">
+<h3 class="font-headline text-2xl font-extrabold text-secondary">1,240</h3>
+<p class="font-label text-[10px] text-success font-bold text-green-600">↑ 82% Completed</p>
+</div>
+</div>
+<div class="relative h-2 w-full bg-secondary-container/20 rounded-full overflow-hidden">
+<div class="absolute top-0 left-0 h-full bg-secondary w-[82%] rounded-full"></div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 pb-safe h-20 bg-[#FFFFFF]/85 dark:bg-slate-900/85 backdrop-blur-md border-t border-[#C4C6D0]/20 shadow-[0px_-4px_12px_rgba(25,28,29,0.04)] rounded-t-xl">
+<a class="flex flex-col items-center justify-center bg-[#FE932C]/10 text-[#904D00] dark:text-orange-300 rounded-xl px-3 py-1 transition-transform duration-300 ease-out active:scale-90" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-inter text-[10px] font-medium tracking-wide">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-3 py-1 hover:text-[#1B3A6B] dark:hover:text-blue-300 transition-transform duration-300 ease-out active:scale-90" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="font-inter text-[10px] font-medium tracking-wide">Schedule</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-3 py-1 hover:text-[#1B3A6B] dark:hover:text-blue-300 transition-transform duration-300 ease-out active:scale-90" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-inter text-[10px] font-medium tracking-wide">Students</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-3 py-1 hover:text-[#1B3A6B] dark:hover:text-blue-300 transition-transform duration-300 ease-out active:scale-90" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-inter text-[10px] font-medium tracking-wide">Earnings</span>
+</a>
+</nav>
+</body></html>

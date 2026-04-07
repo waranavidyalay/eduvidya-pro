@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VidyaBot AI | Socratic Doubt Solver</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700;800;900&amp;family=Work+Sans:wght@400;500;600&amp;family=Inter:wght@400;500;600&amp;family=Noto+Sans+Devanagari:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-secondary": "#ffffff",
+              "error": "#ba1a1a",
+              "primary": "#002452",
+              "tertiary-container": "#5b3000",
+              "primary-fixed": "#d7e2ff",
+              "surface-container-high": "#e7e8e9",
+              "surface": "#f8f9fa",
+              "on-error-container": "#93000a",
+              "primary-container": "#1b3a6b",
+              "on-tertiary-container": "#d7985f",
+              "on-primary": "#ffffff",
+              "secondary": "#904d00",
+              "primary-fixed-dim": "#acc7ff",
+              "on-error": "#ffffff",
+              "on-tertiary-fixed": "#2e1500",
+              "secondary-fixed": "#ffdcc3",
+              "outline-variant": "#c4c6d0",
+              "inverse-surface": "#2e3132",
+              "surface-variant": "#e1e3e4",
+              "surface-dim": "#d9dadb",
+              "background": "#f8f9fa",
+              "on-secondary-container": "#663500",
+              "on-secondary-fixed": "#2f1500",
+              "inverse-on-surface": "#f0f1f2",
+              "on-primary-container": "#89a5dd",
+              "surface-tint": "#425e91",
+              "surface-container": "#edeeef",
+              "outline": "#747780",
+              "on-surface": "#191c1d",
+              "on-tertiary-fixed-variant": "#693c0a",
+              "secondary-container": "#fe932c",
+              "on-background": "#191c1d",
+              "tertiary": "#3c1e00",
+              "error-container": "#ffdad6",
+              "tertiary-fixed-dim": "#fcb87d",
+              "surface-bright": "#f8f9fa",
+              "secondary-fixed-dim": "#ffb77d",
+              "on-tertiary": "#ffffff",
+              "inverse-primary": "#acc7ff",
+              "on-surface-variant": "#44474f",
+              "surface-container-lowest": "#ffffff",
+              "on-primary-fixed": "#001a40",
+              "on-primary-fixed-variant": "#294678",
+              "tertiary-fixed": "#ffdcc1",
+              "surface-container-highest": "#e1e3e4",
+              "on-secondary-fixed-variant": "#6e3900",
+              "surface-container-low": "#f3f4f5"
+            },
+            fontFamily: {
+              "headline": ["Public Sans"],
+              "body": ["Work Sans", "Noto Sans Devanagari"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Work Sans', 'Noto Sans Devanagari', sans-serif; }
+        .glass-nav { backdrop-filter: blur(12px); }
+        .socratic-gradient { background: linear-gradient(135deg, #002452 0%, #1b3a6b 100%); }
+    </style>
+</head>
+<body class="bg-surface text-on-surface selection:bg-secondary-fixed">
+<!-- Top Navigation Bar -->
+<nav class="bg-white/85 dark:bg-slate-950/85 backdrop-blur-xl font-['Public_Sans'] antialiased docked full-width top-0 sticky z-50 shadow-[0px_8px_24px_rgba(25,28,29,0.06)] h-16 w-full">
+<div class="flex items-center justify-between px-6 h-16 w-full max-w-screen-2xl mx-auto">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold text-[#1B3A6B] dark:text-white">Vidya Enterprise</span>
+<div class="hidden md:flex items-center gap-6">
+<a class="text-slate-600 dark:text-slate-400 hover:text-[#1B3A6B] transition-colors" href="#">Dashboard</a>
+<a class="text-[#D97706] border-b-2 border-[#D97706] pb-1 font-semibold" href="#">VidyaBot</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-[#1B3A6B] transition-colors" href="#">Moderation</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-[#1B3A6B] transition-colors" href="#">Community</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-3 mr-4">
+<button class="p-2 text-slate-600 hover:bg-slate-50 transition-colors rounded-full active:scale-95 duration-200">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-slate-600 hover:bg-slate-50 transition-colors rounded-full active:scale-95 duration-200">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+</button>
+</div>
+<button class="bg-primary text-on-primary px-5 py-2 rounded-xl font-semibold text-sm active:scale-95 transition-all shadow-sm">
+                    Create Content
+                </button>
+<img alt="User Profile Avatar" class="w-9 h-9 rounded-full object-cover ring-2 ring-primary-container/20" data-alt="professional portrait of a confident educator in a modern office setting with soft natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBSpyIAofcg47lto6jz1902cDtv7cZyRgTuXQCIr95ofwrk6cS7Gy3FVuQBW4VZa_rYDmqX8PrGjB6p4qRI72hJ9bJBhq4kQKPwnTTNUy6EAVFzm7Sd9-dCHxg3olMusWr7s2hnjEKIVvjI0qBtzXcguhYmZSrr21ke5iaeGKWdiZCLV3dAn2oSG027G9H5EdLUI2GC72PKZ0qwlZauEADyVojrz63eroNZ0OtZ0YVOCsDrOxBrn1paAePoO4wjm6K4y7D-az5PuHA"/>
+</div>
+</div>
+</nav>
+<main class="flex h-[calc(100vh-64px)] overflow-hidden">
+<!-- Left Side Panel: Curriculum & History -->
+<aside class="w-80 bg-surface-container-low border-r border-outline-variant/10 flex flex-col h-full overflow-y-auto">
+<!-- Curriculum Context -->
+<div class="p-6">
+<h3 class="font-headline font-bold text-primary mb-4 text-xs uppercase tracking-widest">Curriculum Context</h3>
+<div class="bg-surface-container-lowest p-4 rounded-xl border border-outline-variant/10 shadow-sm mb-6">
+<div class="flex items-center gap-3 mb-3">
+<span class="bg-secondary/10 p-2 rounded-lg">
+<span class="material-symbols-outlined text-secondary" data-icon="menu_book">menu_book</span>
+</span>
+<div>
+<p class="text-xs font-label font-bold text-on-surface-variant">NCERT Class 10</p>
+<p class="text-sm font-headline font-semibold text-primary">Quadratic Equations</p>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex items-center justify-between text-xs py-1 border-b border-outline-variant/5">
+<span class="text-on-surface-variant">Chapter 4.3</span>
+<span class="text-primary font-semibold">Formula Method</span>
+</div>
+<div class="flex items-center justify-between text-xs py-1">
+<span class="text-on-surface-variant">Reference</span>
+<span class="text-secondary font-semibold">SCERT Supplement</span>
+</div>
+</div>
+</div>
+<!-- Concept Breakdown -->
+<h3 class="font-headline font-bold text-primary mb-4 text-xs uppercase tracking-widest">Mastery Nodes</h3>
+<div class="space-y-3">
+<div class="flex items-center gap-3 p-3 bg-white/50 rounded-lg">
+<div class="w-2 h-2 rounded-full bg-secondary"></div>
+<span class="text-sm font-body">Nature of Roots</span>
+<span class="ml-auto material-symbols-outlined text-outline-variant text-sm" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="flex items-center gap-3 p-3 bg-white/50 rounded-lg">
+<div class="w-2 h-2 rounded-full bg-secondary"></div>
+<span class="text-sm font-body">Discriminant Analysis</span>
+<span class="ml-auto material-symbols-outlined text-outline-variant text-sm" data-icon="radio_button_unchecked">radio_button_unchecked</span>
+</div>
+</div>
+</div>
+<!-- Doubt History -->
+<div class="mt-auto p-6 bg-surface-container border-t border-outline-variant/10">
+<h3 class="font-headline font-bold text-on-surface-variant mb-4 text-xs uppercase tracking-widest">Past Doubts</h3>
+<div class="space-y-4">
+<div class="cursor-pointer group">
+<p class="text-sm font-body text-primary font-medium group-hover:text-secondary transition-colors">How to find roots using factorization?</p>
+<p class="text-[10px] font-label text-outline uppercase tracking-tight mt-1">2 hours ago</p>
+</div>
+<div class="cursor-pointer group">
+<p class="text-sm font-body text-primary font-medium group-hover:text-secondary transition-colors">त्रिघात समीकरण क्या है? (What is cubic eq?)</p>
+<p class="text-[10px] font-label text-outline uppercase tracking-tight mt-1">Yesterday</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Chat Interface -->
+<section class="flex-1 flex flex-col relative bg-surface-container-lowest">
+<!-- Chat Header -->
+<header class="px-8 py-4 flex items-center justify-between border-b border-outline-variant/5">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 socratic-gradient rounded-xl flex items-center justify-center shadow-lg">
+<span class="material-symbols-outlined text-white" data-icon="smart_toy">smart_toy</span>
+</div>
+<div>
+<h1 class="font-headline font-extrabold text-primary text-lg">VidyaBot AI</h1>
+<p class="text-xs font-label text-secondary flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span>
+                            Socratic Mode Active
+                        </p>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-outline-variant/20 text-xs font-semibold text-on-surface-variant hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="language">language</span>
+                        English / हिन्दी
+                    </button>
+<button class="p-1.5 rounded-lg border border-outline-variant/20 text-on-surface-variant hover:bg-surface-container">
+<span class="material-symbols-outlined text-sm" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+</header>
+<!-- Message Area -->
+<div class="flex-1 overflow-y-auto p-8 space-y-8 max-w-4xl mx-auto w-full">
+<!-- AI Message -->
+<div class="flex gap-6">
+<div class="w-8 h-8 rounded-full bg-secondary/10 flex-shrink-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary text-sm" data-icon="psychology">psychology</span>
+</div>
+<div class="flex-1 space-y-4">
+<div class="bg-surface-container-low p-6 rounded-2xl rounded-tl-none border border-outline-variant/5">
+<p class="text-primary font-body text-lg leading-relaxed mb-4">
+                                "नमस्कार! आइए मिलकर इस समस्या को हल करते हैं। (Namaskar! Let's solve this together.)"
+                            </p>
+<p class="text-on-surface-variant font-body text-md leading-relaxed">
+                                Consider the quadratic equation: <span class="font-mono bg-white px-2 py-0.5 rounded border border-outline-variant/10 italic">x² - 5x + 6 = 0</span>. 
+                                <br/><br/>
+                                Instead of giving you the answer directly, let's think about this: 
+                                <strong class="text-secondary font-bold">What are two numbers that add up to -5 and multiply to give 6?</strong>
+</p>
+</div>
+<div class="flex gap-2">
+<button class="text-[10px] font-label px-3 py-1 rounded-full border border-secondary text-secondary hover:bg-secondary/5">HINT: THINK OF FACTORS</button>
+<button class="text-[10px] font-label px-3 py-1 rounded-full border border-outline-variant/30 text-outline hover:bg-surface-container">EXPLAIN CONCEPT</button>
+</div>
+</div>
+</div>
+<!-- User Message -->
+<div class="flex gap-6 flex-row-reverse">
+<div class="w-8 h-8 rounded-full bg-primary/10 flex-shrink-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-sm" data-icon="person">person</span>
+</div>
+<div class="max-w-[80%]">
+<div class="bg-primary p-6 rounded-2xl rounded-tr-none shadow-md">
+<p class="text-white font-body text-md leading-relaxed">
+                                Are they -2 and -3? Because -2 + (-3) is -5 and -2 * -3 is 6.
+                            </p>
+</div>
+</div>
+</div>
+<!-- AI Message 2 -->
+<div class="flex gap-6">
+<div class="w-8 h-8 rounded-full bg-secondary/10 flex-shrink-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary text-sm" data-icon="psychology">psychology</span>
+</div>
+<div class="flex-1 space-y-4">
+<div class="bg-surface-container-low p-6 rounded-2xl rounded-tl-none border border-outline-variant/5">
+<p class="text-primary font-body text-md leading-relaxed">
+<span class="material-symbols-outlined align-middle mr-1 text-secondary" data-icon="auto_awesome">auto_awesome</span>
+                                Exactly right! Excellent insight.
+                                <br/><br/>
+                                Now that we have discovered <span class="font-bold">-2</span> and <span class="font-bold">-3</span>, how would you write the equation in its factored form?
+                            </p>
+</div>
+</div>
+</div>
+</div>
+<!-- Input Section -->
+<footer class="p-8 border-t border-outline-variant/5 bg-white/50 backdrop-blur-md">
+<div class="max-w-4xl mx-auto">
+<div class="relative flex items-end gap-4 bg-surface-container-low rounded-2xl p-4 border border-outline-variant/10 focus-within:border-secondary transition-all shadow-inner">
+<button class="p-2 text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="attach_file">attach_file</span>
+</button>
+<textarea class="flex-1 bg-transparent border-none focus:ring-0 text-on-surface placeholder:text-outline-variant/60 font-body py-2 resize-none" placeholder="Type your doubt or snap a photo of the problem..." rows="1"></textarea>
+<button class="p-2 text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="mic">mic</span>
+</button>
+<button class="bg-secondary text-white p-3 rounded-xl hover:bg-secondary/90 shadow-md active:scale-95 transition-all flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="send">send</span>
+</button>
+</div>
+<div class="flex items-center justify-between mt-3 px-2">
+<div class="flex gap-4">
+<span class="text-[10px] font-label text-outline flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]" data-icon="verified">verified</span>
+                                Verified NCERT Content
+                            </span>
+<span class="text-[10px] font-label text-outline flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]" data-icon="history_edu">history_edu</span>
+                                Socratic Method: Guided Learning
+                            </span>
+</div>
+<p class="text-[10px] font-label text-outline-variant">Press Shift + Enter for new line</p>
+</div>
+</div>
+</footer>
+</section>
+<!-- Right Side Panel: Resources & Insights -->
+<aside class="w-72 bg-white border-l border-outline-variant/10 flex flex-col hidden xl:flex">
+<div class="p-6 overflow-y-auto">
+<h3 class="font-headline font-bold text-primary mb-6 text-xs uppercase tracking-widest">Digital Resources</h3>
+<!-- Visual Aid Card -->
+<div class="bg-surface rounded-xl overflow-hidden mb-6 group border border-outline-variant/5">
+<img alt="Mathematical visualization" class="w-full h-32 object-cover" data-alt="abstract mathematical visualization of parabolic curves and grid lines with soft blue and saffron light glows" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgV3JUXzbfVG9seHJxaOCxHxIAu-wo6AmxkJkeaiFDHN7jldjG2g_u8ckionR6UahVoExpHy36hJhO8Dl0ZZutLv8g9t-SZUNpI9y7Mehb2zMOn_rldHOj8nn89JLoZ8LZlWUpHLieVolOpfh4H6BpDEdAzB7xj7YPaiEXeSHSq3c40GmyhkyyuF6PYnT1wltKxC2RQwWKbyS7awFzFHLeCet8ySo-J8a3-1f-BL2n4tt6WHMqXL6efh-PDt6ILAMjozRp9enYD30"/>
+<div class="p-4">
+<h4 class="text-sm font-bold text-primary mb-1">Visualizing Quadratics</h4>
+<p class="text-xs text-on-surface-variant leading-relaxed">Interactive graph for the current equation.</p>
+<button class="mt-3 w-full py-2 bg-primary-container/10 text-primary text-xs font-bold rounded-lg hover:bg-primary-container/20 transition-colors">
+                            Launch Grapher
+                        </button>
+</div>
+</div>
+<div class="space-y-4">
+<div class="p-4 border border-outline-variant/10 rounded-xl hover:shadow-md transition-shadow cursor-pointer">
+<div class="flex justify-between items-start mb-2">
+<span class="text-[10px] font-label bg-secondary/10 text-secondary px-2 py-0.5 rounded uppercase">Video</span>
+<span class="material-symbols-outlined text-outline-variant text-sm" data-icon="open_in_new">open_in_new</span>
+</div>
+<p class="text-sm font-headline font-semibold text-primary">Splitting the Middle Term</p>
+<p class="text-xs text-on-surface-variant mt-1">3:45 Duration • By Prof. Sharma</p>
+</div>
+<div class="p-4 border border-outline-variant/10 rounded-xl hover:shadow-md transition-shadow cursor-pointer">
+<div class="flex justify-between items-start mb-2">
+<span class="text-[10px] font-label bg-primary/10 text-primary px-2 py-0.5 rounded uppercase">Article</span>
+<span class="material-symbols-outlined text-outline-variant text-sm" data-icon="description">description</span>
+</div>
+<p class="text-sm font-headline font-semibold text-primary">Common Mistakes in Algebra</p>
+<p class="text-xs text-on-surface-variant mt-1">5 min read • Tips &amp; Tricks</p>
+</div>
+</div>
+<!-- Learning Progress -->
+<div class="mt-8 p-6 bg-secondary/5 rounded-2xl border border-secondary/10">
+<h4 class="text-xs font-bold text-secondary uppercase tracking-widest mb-4">Topic Progress</h4>
+<div class="flex items-center gap-4">
+<div class="relative w-16 h-16">
+<svg class="w-full h-full transform -rotate-90">
+<circle class="text-secondary-container/20" cx="32" cy="32" fill="transparent" r="28" stroke="currentColor" stroke-width="6"></circle>
+<circle class="text-secondary" cx="32" cy="32" fill="transparent" r="28" stroke="currentColor" stroke-dasharray="175.9" stroke-dashoffset="44" stroke-width="6"></circle>
+</svg>
+<span class="absolute inset-0 flex items-center justify-center text-xs font-bold text-secondary">75%</span>
+</div>
+<div>
+<p class="text-xs font-bold text-primary">Almost there!</p>
+<p class="text-[10px] text-on-surface-variant">2 more sub-concepts to master</p>
+</div>
+</div>
+</div>
+</div>
+</aside>
+</main>
+<!-- Bottom Navigation Bar (Mobile Only Filter) -->
+<nav class="fixed bottom-0 w-full z-50 md:hidden bg-white/90 dark:bg-slate-950/90 backdrop-blur-md shadow-[0_-4px_12px_rgba(0,0,0,0.05)] h-16 px-2 pb-safe flex justify-around items-center tonal-shift">
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 active:bg-slate-100 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="text-[11px] font-medium font-['Public_Sans']">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#D97706] bg-[#D97706]/10 rounded-xl px-4 py-1 active:bg-slate-100 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="smart_toy">smart_toy</span>
+<span class="text-[11px] font-medium font-['Public_Sans']">VidyaBot</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 active:bg-slate-100 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="forum">forum</span>
+<span class="text-[11px] font-medium font-['Public_Sans']">Forum</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 active:bg-slate-100 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+<span class="text-[11px] font-medium font-['Public_Sans']">Profile</span>
+</a>
+</nav>
+</body></html>

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Digital Gurukul - Academic Profile Registration</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700;800;900&amp;family=Work+Sans:wght@400;500;600&amp;family=Inter:wght@400;500;600&amp;family=Noto+Sans+Devanagari:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-dim": "#d9dadb",
+              "surface-container-high": "#e7e8e9",
+              "secondary-fixed": "#ffdcc3",
+              "on-secondary": "#ffffff",
+              "surface-tint": "#425e91",
+              "on-tertiary-fixed-variant": "#693c0a",
+              "tertiary": "#3c1e00",
+              "primary-fixed": "#d7e2ff",
+              "on-primary-container": "#89a5dd",
+              "primary-container": "#1b3a6b",
+              "on-error-container": "#93000a",
+              "surface-container-low": "#f3f4f5",
+              "secondary": "#904d00",
+              "outline": "#747780",
+              "on-tertiary-fixed": "#2e1500",
+              "on-primary-fixed-variant": "#294678",
+              "on-secondary-fixed": "#2f1500",
+              "on-primary": "#ffffff",
+              "primary": "#002452",
+              "on-error": "#ffffff",
+              "on-background": "#191c1d",
+              "surface-container-lowest": "#ffffff",
+              "on-secondary-fixed-variant": "#6e3900",
+              "tertiary-container": "#5b3000",
+              "surface-variant": "#e1e3e4",
+              "secondary-fixed-dim": "#ffb77d",
+              "secondary-container": "#fe932c",
+              "surface-bright": "#f8f9fa",
+              "tertiary-fixed": "#ffdcc1",
+              "error": "#ba1a1a",
+              "surface": "#f8f9fa",
+              "inverse-surface": "#2e3132",
+              "outline-variant": "#c4c6d0",
+              "background": "#f8f9fa",
+              "surface-container": "#edeeef",
+              "inverse-primary": "#acc7ff",
+              "primary-fixed-dim": "#acc7ff",
+              "on-primary-fixed": "#001a40",
+              "inverse-on-surface": "#f0f1f2",
+              "on-surface-variant": "#44474f",
+              "error-container": "#ffdad6",
+              "surface-container-highest": "#e1e3e4",
+              "on-tertiary-container": "#d7985f",
+              "tertiary-fixed-dim": "#fcb87d",
+              "on-surface": "#191c1d",
+              "on-tertiary": "#ffffff",
+              "on-secondary-container": "#663500"
+            },
+            fontFamily: {
+              "headline": ["Public Sans"],
+              "body": ["Work Sans"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface min-h-screen flex flex-col md:flex-row">
+<!-- SideNavBar (Desktop) -->
+<aside class="hidden md:flex flex-col p-4 space-y-2 h-screen w-64 border-r border-slate-200 bg-[#F3F4F5] dark:bg-slate-900 transition-all duration-200 ease-in-out">
+<div class="mb-8 px-2">
+<h1 class="text-lg font-black text-[#1B3A6B] font-headline">Digital Gurukul</h1>
+<div class="mt-6 flex items-center space-x-3">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-white">
+<span class="material-symbols-outlined">person</span>
+</div>
+<div>
+<p class="font-headline font-bold text-[#1B3A6B] text-sm">Registration</p>
+<p class="text-xs text-slate-500">Step 2 of 4</p>
+</div>
+</div>
+</div>
+<nav class="space-y-1">
+<a class="flex items-center space-x-3 px-4 py-3 text-slate-600 hover:text-[#1B3A6B] hover:bg-slate-200 transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label text-sm tracking-wide">Personal Info</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 bg-white text-[#904D00] font-bold rounded-lg shadow-sm" href="#">
+<span class="material-symbols-outlined" data-icon="school" style="font-variation-settings: 'FILL' 1;">school</span>
+<span class="font-label text-sm tracking-wide">Academic History</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 text-slate-600 hover:text-[#1B3A6B] hover:bg-slate-200 transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+<span class="font-label text-sm tracking-wide">Documents</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 text-slate-600 hover:text-[#1B3A6B] hover:bg-slate-200 transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="font-label text-sm tracking-wide">Payment</span>
+</a>
+</nav>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 flex flex-col relative pb-24 md:pb-0 overflow-y-auto">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center w-full px-6 py-4 bg-[#F8F9FA] sticky top-0 z-40">
+<div class="flex items-center space-x-4">
+<div class="md:hidden">
+<span class="text-xl font-bold text-[#1B3A6B] font-headline">Digital Gurukul</span>
+</div>
+<div class="hidden md:flex items-center space-x-2 bg-surface-container-low px-3 py-1 rounded-full border border-outline-variant/20">
+<div class="w-2 h-2 rounded-full bg-secondary"></div>
+<span class="text-xs font-label font-medium text-on-surface-variant">Academic Profile Setup</span>
+</div>
+</div>
+<div class="flex items-center space-x-4">
+<button class="p-2 text-[#1B3A6B] hover:bg-[#F3F4F5] transition-colors rounded-full">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+</button>
+<button class="p-2 text-[#1B3A6B] hover:bg-[#F3F4F5] transition-colors rounded-full">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Form Section -->
+<section class="max-w-4xl mx-auto w-full px-6 py-12">
+<div class="mb-12">
+<span class="inline-block text-secondary font-label font-bold tracking-widest text-xs uppercase mb-2">Step 2 of 3</span>
+<h2 class="text-4xl md:text-5xl font-black text-primary font-headline tracking-tight mb-4">Academic Credentials</h2>
+<p class="text-on-surface-variant max-w-xl leading-relaxed">Please provide details regarding your current educational board and medium of instruction to customize your learning path.</p>
+</div>
+<!-- Bento Grid Layout for Selections -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+<!-- Board Selection Card -->
+<div class="md:col-span-8 bg-surface-container-lowest rounded-xl p-8 shadow-[0px_8px_24px_rgba(25,28,29,0.04)] border border-outline-variant/10">
+<div class="flex items-center justify-between mb-8">
+<h3 class="font-headline font-bold text-xl text-primary">Select Educational Board</h3>
+<span class="material-symbols-outlined text-secondary" data-icon="verified" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+<!-- Board Options -->
+<button class="group relative flex flex-col items-center justify-center p-6 bg-surface-container-low rounded-xl border-2 border-secondary transition-all">
+<div class="mb-3 w-12 h-12 rounded-full bg-secondary/10 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-3xl">account_balance</span>
+</div>
+<span class="font-headline font-bold text-secondary">CBSE</span>
+<div class="absolute top-2 right-2 text-secondary">
+<span class="material-symbols-outlined text-sm">check_circle</span>
+</div>
+</button>
+<button class="group relative flex flex-col items-center justify-center p-6 bg-surface-container-lowest border border-outline-variant/20 rounded-xl hover:border-primary/40 transition-all">
+<div class="mb-3 w-12 h-12 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-3xl">school</span>
+</div>
+<span class="font-headline font-semibold text-primary">Maharashtra SSC</span>
+</button>
+<button class="group relative flex flex-col items-center justify-center p-6 bg-surface-container-lowest border border-outline-variant/20 rounded-xl hover:border-primary/40 transition-all">
+<div class="mb-3 w-12 h-12 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-3xl">auto_stories</span>
+</div>
+<span class="font-headline font-semibold text-primary">ICSE</span>
+</button>
+</div>
+</div>
+<!-- Medium Toggle Card -->
+<div class="md:col-span-4 bg-primary-container rounded-xl p-8 relative overflow-hidden group">
+<div class="relative z-10 h-full flex flex-col justify-between">
+<div>
+<h3 class="font-headline font-bold text-xl text-white mb-2">Instruction Medium</h3>
+<p class="text-on-primary-container text-sm">Choose your preferred language of learning.</p>
+</div>
+<div class="mt-8 space-y-4">
+<label class="flex items-center cursor-pointer group/toggle">
+<div class="relative w-14 h-8 bg-black/20 rounded-full transition-colors border border-white/10 p-1">
+<div class="w-6 h-6 bg-secondary rounded-full shadow-md transform translate-x-6 transition-transform"></div>
+</div>
+<span class="ml-4 font-headline font-bold text-white">English Medium</span>
+</label>
+<label class="flex items-center cursor-pointer opacity-60">
+<div class="relative w-14 h-8 bg-black/20 rounded-full border border-white/10 p-1">
+<div class="w-6 h-6 bg-white/20 rounded-full shadow-md transform translate-x-0"></div>
+</div>
+<span class="ml-4 font-headline font-semibold text-on-primary-container">Marathi Medium</span>
+</label>
+</div>
+</div>
+<!-- Decorative Graphic -->
+<div class="absolute -bottom-6 -right-6 text-white/5 group-hover:scale-110 transition-transform duration-500">
+<span class="material-symbols-outlined text-[120px]">translate</span>
+</div>
+</div>
+<!-- Grade Selection Card -->
+<div class="md:col-span-12 bg-surface-container-low rounded-xl p-8 flex flex-col md:flex-row md:items-center justify-between gap-8">
+<div class="flex-1">
+<h3 class="font-headline font-bold text-xl text-primary mb-2">Current Grade</h3>
+<p class="text-on-surface-variant text-sm">Select the class you are currently enrolled in for the academic year 2024-25.</p>
+</div>
+<div class="w-full md:w-72">
+<div class="relative">
+<select class="w-full appearance-none bg-surface-container-lowest border border-outline-variant/20 rounded-lg px-6 py-4 font-headline font-semibold text-primary focus:ring-2 focus:ring-secondary focus:border-transparent transition-all outline-none">
+<option disabled="" value="">Select Class</option>
+<option value="1">Class 1</option>
+<option value="2">Class 2</option>
+<option value="3">Class 3</option>
+<option value="4">Class 4</option>
+<option value="5">Class 5</option>
+<option value="6">Class 6</option>
+<option value="7">Class 7</option>
+<option value="8">Class 8</option>
+<option value="9">Class 9</option>
+<option selected="" value="10">Class 10</option>
+<option value="11">Class 11</option>
+<option value="12">Class 12</option>
+</select>
+<div class="absolute inset-y-0 right-4 flex items-center pointer-events-none text-secondary">
+<span class="material-symbols-outlined">expand_more</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Academic Illustration/Image Card -->
+<div class="md:col-span-12 h-64 rounded-xl overflow-hidden relative shadow-inner">
+<img class="w-full h-full object-cover" data-alt="Modern high-end library interior with sunlight streaming through large windows onto minimalist study tables and bookshelves" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAK5HqmC-yM1BZlTQqsi6-3vy_QWWgLvmn6qWibZyFP6BP0obu6kPY3UKD_LBvJMfiivUdl57OTzojAmB6_XJvtA6g3npD2S37i_emxnvjoWuMknJeKekwwvrIuN3nNCWf7sJuMK1vaSkDAY2NPHOMNVHwlaFOOveX4O-2jYk8YvtpJPJmgTkPVpTUU6vjKbDCcy58un9gZotjaNDu16e-NExX7AaZYqo8nsSHvR3GkRn1N3FXkOiDSOsTLNU4F2ZE3qrTH486BJjE"/>
+<div class="absolute inset-0 bg-gradient-to-r from-primary/80 to-transparent flex items-center p-12">
+<div class="max-w-md">
+<div class="flex items-center space-x-2 mb-4">
+<span class="w-8 h-[2px] bg-secondary"></span>
+<span class="text-secondary-fixed text-sm font-label font-bold tracking-widest uppercase">Institutional Excellence</span>
+</div>
+<h4 class="text-white text-3xl font-headline font-black leading-tight">Empowering the scholars of tomorrow.</h4>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- BottomNavBar (Mobile & Persistence for Action) -->
+<footer class="fixed bottom-0 left-0 w-full flex justify-between items-center px-8 py-4 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-t border-slate-200 shadow-[0px_-4px_12px_rgba(25,28,29,0.04)] z-50">
+<button class="flex items-center justify-center text-[#1B3A6B] border border-slate-200 px-6 py-2 rounded-md font-['Inter'] font-medium text-xs hover:opacity-90 active:scale-95 transition-all">
+<span class="material-symbols-outlined mr-2 text-sm" data-icon="arrow_back">arrow_back</span>
+                Back
+            </button>
+<div class="hidden md:flex flex-1 justify-center">
+<div class="flex space-x-2">
+<div class="w-12 h-1.5 rounded-full bg-slate-200"></div>
+<div class="w-12 h-1.5 rounded-full bg-[#904D00]"></div>
+<div class="w-12 h-1.5 rounded-full bg-slate-200"></div>
+<div class="w-12 h-1.5 rounded-full bg-slate-200"></div>
+</div>
+</div>
+<button class="flex items-center justify-center bg-[#904D00] text-white rounded-md px-6 py-2 font-['Inter'] font-medium text-xs hover:opacity-90 active:scale-95 transition-all">
+                Continue
+                <span class="material-symbols-outlined ml-2 text-sm" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</footer>
+</main>
+</body></html>

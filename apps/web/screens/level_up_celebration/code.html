@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Level Up - EduVidya Pro</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700;800&amp;family=Work+Sans:wght@400;500&amp;family=Inter:wght@400;500;600&amp;family=Noto+Sans+Devanagari:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "secondary-fixed-dim": "#ffb77d",
+                "on-error": "#ffffff",
+                "surface-container-lowest": "#ffffff",
+                "on-surface-variant": "#44474f",
+                "inverse-primary": "#acc7ff",
+                "tertiary-fixed-dim": "#fcb87d",
+                "error-container": "#ffdad6",
+                "surface-variant": "#e1e3e4",
+                "secondary-fixed": "#ffdcc3",
+                "on-secondary-fixed-variant": "#6e3900",
+                "on-secondary": "#ffffff",
+                "on-primary-container": "#89a5dd",
+                "inverse-surface": "#2e3132",
+                "surface-tint": "#425e91",
+                "tertiary-container": "#5b3000",
+                "on-primary": "#ffffff",
+                "inverse-on-surface": "#f0f1f2",
+                "on-error-container": "#93000a",
+                "surface-container": "#edeeef",
+                "on-primary-fixed": "#001a40",
+                "error": "#ba1a1a",
+                "surface": "#f8f9fa",
+                "on-tertiary": "#ffffff",
+                "on-background": "#191c1d",
+                "surface-bright": "#f8f9fa",
+                "secondary-container": "#fe932c",
+                "primary-fixed-dim": "#acc7ff",
+                "surface-container-highest": "#e1e3e4",
+                "on-secondary-fixed": "#2f1500",
+                "on-primary-fixed-variant": "#294678",
+                "on-tertiary-container": "#d7985f",
+                "surface-container-low": "#f3f4f5",
+                "primary-fixed": "#d7e2ff",
+                "on-surface": "#191c1d",
+                "tertiary": "#3c1e00",
+                "secondary": "#904d00",
+                "on-secondary-container": "#663500",
+                "surface-container-high": "#e7e8e9",
+                "primary": "#002452",
+                "tertiary-fixed": "#ffdcc1",
+                "background": "#f8f9fa",
+                "primary-container": "#1b3a6b",
+                "outline-variant": "#c4c6d0",
+                "surface-dim": "#d9dadb",
+                "on-tertiary-fixed-variant": "#693c0a",
+                "outline": "#747780",
+                "on-tertiary-fixed": "#2e1500"
+              },
+              fontFamily: {
+                "headline": ["Public Sans"],
+                "body": ["Work Sans"],
+                "label": ["Inter"],
+                "marathi": ["Noto Sans Devanagari"]
+              },
+              borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .celebration-glow {
+            background: radial-gradient(circle at center, rgba(254, 147, 44, 0.15) 0%, rgba(248, 249, 250, 0) 70%);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface min-h-screen flex flex-col">
+<!-- TopNavBar Suppression: This is a task-focused splash screen. Navigation shell is excluded to prioritize the level-up canvas. -->
+<main class="flex-grow flex items-center justify-center p-6 celebration-glow relative overflow-hidden">
+<!-- Decorative Background Elements -->
+<div class="absolute top-[-10%] left-[-5%] w-64 h-64 bg-primary/5 rounded-full blur-3xl"></div>
+<div class="absolute bottom-[-10%] right-[-5%] w-96 h-96 bg-secondary/5 rounded-full blur-3xl"></div>
+<div class="max-w-3xl w-full flex flex-col items-center text-center space-y-10 relative z-10">
+<!-- Header Section -->
+<div class="space-y-4">
+<div class="inline-flex items-center px-6 py-2 rounded-full bg-secondary-container/20 text-secondary font-headline font-bold text-lg tracking-wide border border-secondary/10">
+<span class="material-symbols-outlined mr-2" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+                    Level 13 Unlocked
+                </div>
+<h1 class="text-5xl md:text-7xl font-headline font-extrabold text-primary tracking-tight leading-none">
+                    Congratulations, <br/>Scholar!
+                </h1>
+<p class="text-xl md:text-2xl text-on-surface-variant font-medium opacity-90 max-w-xl mx-auto">
+                    Aditya, you've reached a significant milestone in your learning journey.
+                </p>
+</div>
+<!-- Bento Grid Summary -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 w-full">
+<!-- Title Card -->
+<div class="glass-card p-8 rounded-xl flex flex-col items-center justify-center space-y-2 border border-outline-variant/20 shadow-sm">
+<p class="font-label text-xs uppercase tracking-widest text-on-surface-variant">New Title Achieved</p>
+<h2 class="text-3xl font-headline font-bold text-secondary">Pro Scholar</h2>
+<div class="flex mt-2">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+<!-- XP Card -->
+<div class="glass-card p-8 rounded-xl flex flex-col items-center justify-center space-y-2 border border-outline-variant/20 shadow-sm">
+<p class="font-label text-xs uppercase tracking-widest text-on-surface-variant">Total Experience</p>
+<h2 class="text-3xl font-headline font-bold text-primary">15,000 XP</h2>
+<div class="w-full bg-primary-container/10 h-2 rounded-full mt-4">
+<div class="bg-primary h-2 rounded-full w-full"></div>
+</div>
+</div>
+</div>
+<!-- Perks Section -->
+<div class="w-full space-y-6">
+<h3 class="font-headline font-bold text-xl text-primary-container flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">auto_awesome</span>
+                    New Perks Unlocked
+                </h3>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+<!-- Perk 1 -->
+<div class="bg-surface-container-low p-6 rounded-xl text-left border border-outline-variant/10">
+<span class="material-symbols-outlined text-secondary mb-3 block text-3xl">psychology</span>
+<p class="font-headline font-semibold text-on-surface">Priority AI Support</p>
+<p class="font-label text-xs text-on-surface-variant mt-1">Instant doubt resolution 24/7</p>
+</div>
+<!-- Perk 2 -->
+<div class="bg-surface-container-low p-6 rounded-xl text-left border border-outline-variant/10">
+<span class="material-symbols-outlined text-secondary mb-3 block text-3xl">fact_check</span>
+<p class="font-headline font-semibold text-on-surface">Advanced Mock Tests</p>
+<p class="font-label text-xs text-on-surface-variant mt-1">Compete at national levels</p>
+</div>
+<!-- Perk 3 -->
+<div class="bg-surface-container-low p-6 rounded-xl text-left border border-outline-variant/10">
+<span class="material-symbols-outlined text-secondary mb-3 block text-3xl">face_6</span>
+<p class="font-headline font-semibold text-on-surface">Exclusive Avatar Skin</p>
+<p class="font-label text-xs text-on-surface-variant mt-1">Show off your scholar status</p>
+</div>
+</div>
+</div>
+<!-- Motivational Section -->
+<div class="py-8 border-y border-outline-variant/20 w-full">
+<p class="font-marathi text-2xl md:text-3xl text-primary font-bold leading-relaxed">
+                    "तुमचे कष्ट फळाला आले!"
+                </p>
+<p class="font-label text-sm text-on-surface-variant mt-2 tracking-wide uppercase">
+                    Your hard work has paid off!
+                </p>
+</div>
+<!-- Action Buttons -->
+<div class="flex flex-col sm:flex-row gap-4 w-full justify-center">
+<button class="bg-secondary hover:bg-on-secondary-container text-on-secondary font-headline font-bold py-4 px-10 rounded-md transition-all flex items-center justify-center gap-2 group">
+                    Continue Learning
+                    <span class="material-symbols-outlined transition-transform group-hover:translate-x-1">arrow_forward</span>
+</button>
+<button class="bg-transparent border border-outline-variant/40 hover:bg-surface-container-high text-primary font-headline font-bold py-4 px-10 rounded-md transition-all">
+                    View All Rewards
+                </button>
+</div>
+</div>
+<!-- Decorative Floating Elements (Confetti style) -->
+<div class="absolute top-20 left-[10%] opacity-20 transform -rotate-12 hidden lg:block">
+<span class="material-symbols-outlined text-secondary text-5xl">school</span>
+</div>
+<div class="absolute bottom-40 right-[15%] opacity-20 transform rotate-12 hidden lg:block">
+<span class="material-symbols-outlined text-primary text-6xl">military_tech</span>
+</div>
+</main>
+<footer class="flex flex-col md:flex-row justify-between items-center w-full px-8 py-6 mt-auto gap-4 bg-[#F8F9FA] dark:bg-slate-950 border-t border-[#C4C6D0]/20 font-['Inter'] text-xs tracking-wide">
+<span class="font-semibold text-[#1B3A6B]">EduVidya Pro</span>
+<div class="text-slate-500">
+            © 2024 EduVidya Pro. The Digital Gurukul.
+        </div>
+<div class="flex gap-6">
+<a class="text-slate-500 hover:text-[#1B3A6B] underline transition-colors" href="#">Support</a>
+<a class="text-slate-500 hover:text-[#1B3A6B] underline transition-colors" href="#">Privacy Policy</a>
+<a class="text-slate-500 hover:text-[#1B3A6B] underline transition-colors" href="#">Terms of Service</a>
+</div>
+</footer>
+</body></html>

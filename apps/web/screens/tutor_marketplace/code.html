@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EduVidya Pro - Find Your Expert Tutor</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700;800;900&amp;family=Work+Sans:wght@400;500;600&amp;family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Devanagari:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-container-high": "#e7e8e9",
+              "surface-container-lowest": "#ffffff",
+              "on-surface-variant": "#44474f",
+              "background": "#f8f9fa",
+              "tertiary-fixed-dim": "#fcb87d",
+              "inverse-primary": "#acc7ff",
+              "error-container": "#ffdad6",
+              "tertiary": "#3c1e00",
+              "secondary-container": "#fe932c",
+              "primary-container": "#1b3a6b",
+              "tertiary-container": "#5b3000",
+              "on-tertiary-fixed-variant": "#693c0a",
+              "on-primary-fixed": "#001a40",
+              "surface-dim": "#d9dadb",
+              "surface-variant": "#e1e3e4",
+              "surface-container-highest": "#e1e3e4",
+              "surface-container": "#edeeef",
+              "primary": "#002452",
+              "error": "#ba1a1a",
+              "inverse-on-surface": "#f0f1f2",
+              "on-secondary-container": "#663500",
+              "secondary-fixed": "#ffdcc3",
+              "on-primary-container": "#89a5dd",
+              "on-error": "#ffffff",
+              "outline": "#747780",
+              "primary-fixed": "#d7e2ff",
+              "on-background": "#191c1d",
+              "on-surface": "#191c1d",
+              "surface-bright": "#f8f9fa",
+              "inverse-surface": "#2e3132",
+              "surface-container-low": "#f3f4f5",
+              "surface": "#f8f9fa",
+              "on-error-container": "#93000a",
+              "on-primary-fixed-variant": "#294678",
+              "secondary": "#904d00",
+              "on-tertiary": "#ffffff",
+              "on-tertiary-fixed": "#2e1500",
+              "secondary-fixed-dim": "#ffb77d",
+              "on-secondary": "#ffffff",
+              "on-secondary-fixed-variant": "#6e3900",
+              "primary-fixed-dim": "#acc7ff",
+              "on-tertiary-container": "#d7985f",
+              "on-primary": "#ffffff",
+              "surface-tint": "#425e91",
+              "outline-variant": "#c4c6d0",
+              "tertiary-fixed": "#ffdcc1",
+              "on-secondary-fixed": "#2f1500"
+            },
+            fontFamily: {
+              "headline": ["Public Sans"],
+              "body": ["Work Sans"],
+              "label": ["Inter"],
+              "devanagari": ["Noto Sans Devanagari"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .glass-effect {
+        backdrop-filter: blur(12px);
+        background: rgba(255, 255, 255, 0.85);
+      }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface font-body text-on-surface">
+<!-- Top Navigation Bar -->
+<header class="bg-[#F8F9FA] dark:bg-slate-900 sticky top-0 z-50 flex justify-between items-center w-full px-6 py-4 max-w-full">
+<div class="flex items-center gap-4">
+<span class="text-[#1B3A6B] dark:text-blue-300 font-black italic font-headline text-2xl tracking-tight">EduVidya Pro</span>
+</div>
+<div class="hidden md:flex items-center space-x-8">
+<a class="text-slate-600 dark:text-slate-400 font-medium hover:text-[#904D00] transition-colors" href="#">Home</a>
+<a class="text-[#904D00] dark:text-orange-400 font-bold" href="#">Tutors</a>
+<a class="text-slate-600 dark:text-slate-400 font-medium hover:text-[#904D00] transition-colors" href="#">VidyaBot</a>
+<a class="text-slate-600 dark:text-slate-400 font-medium hover:text-[#904D00] transition-colors" href="#">Profile</a>
+</div>
+<div class="flex items-center gap-3">
+<button class="px-4 py-1.5 rounded-md border border-outline-variant/20 text-primary font-semibold text-sm hover:bg-surface-container-low transition-colors">मराठी</button>
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container overflow-hidden ring-2 ring-primary/10">
+<img alt="User Profile" data-alt="close-up portrait of a professional man in a business casual shirt smiling in a bright studio environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_EOJMusccIFP5EiqB3xqQ0aMkJLAlzDDnJZUtOWinUiG4vSzA2WzoSkr1oJ90Zd9odM75zF_BmJpig3DWFUiB77jC5TOQGfqb014MuoIHL6QopgV6xKE_ZkKzSWxLKdYxRPFNUQPUvbx2nBr7Hc17SDRl5JSa7SwUsWqSTx1xe5lc7EwaU2eee5KbiC15Re_xEtrKypvETwh6h8jTv9BgoV_eiTEnDq0OQPuDj91lnE0pXkRhqquB7dTVguyrGZMyiKmryBc3syM"/>
+</div>
+</div>
+</header>
+<main class="max-w-7xl mx-auto px-6 py-8 pb-32">
+<!-- Search & Discovery Hero -->
+<section class="mb-12">
+<div class="bg-gradient-to-br from-primary to-primary-container rounded-3xl p-8 md:p-12 text-white relative overflow-hidden shadow-xl">
+<div class="relative z-10 max-w-2xl">
+<h1 class="font-headline font-bold text-4xl md:text-5xl mb-4 leading-tight">Find your perfect <span class="text-tertiary-fixed-dim">Academic Mentor.</span></h1>
+<p class="text-on-primary-container/90 text-lg mb-8 font-body">Connect with verified experts matching your learning style through our AI-powered VidyaMatch™ algorithm.</p>
+<!-- Search Bar -->
+<div class="bg-white rounded-2xl p-2 flex flex-col md:flex-row items-center gap-2 shadow-2xl">
+<div class="flex items-center flex-1 w-full px-4 border-r border-slate-100">
+<span class="material-symbols-outlined text-slate-400 mr-3">search</span>
+<input class="w-full border-none focus:ring-0 text-on-surface font-body py-3" placeholder="Search Subject (e.g. Physics, Calculus, Marathi Literature)" type="text"/>
+</div>
+<button class="w-full md:w-auto bg-secondary text-white px-8 py-3 rounded-xl font-bold hover:opacity-90 active:scale-95 transition-all">Search Tutors</button>
+</div>
+</div>
+<!-- Decorative element -->
+<div class="absolute right-0 bottom-0 w-1/3 h-full opacity-20 pointer-events-none hidden lg:block">
+<img class="object-cover h-full w-full" data-alt="abstract artistic visualization of data points and glowing connections representing neural networks and artificial intelligence" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAqKcbwAwGW8kdPUXjNaeXfW8qv67Hd0_KkuIlzA09to6Qsx2yNg5Kp15q91gwtJAL8UGso0WXVhqGK2wPVEhoDkvKM75dPo8QQ8guZADdAgxJ4bGTgUEdo0-T_Z9jCVnydAoHJKN0jUUVi1m2JP6JGVxNQCX1kIrGbD4fnbfKa4uPMwDu93gAmPS1pzllj80zJ4uNubHaG162WN5JxvrW4uNj50QGFLvy0FUg8XVtXPo2BGS8CUBbhD-kVLaIgnjHsibFDmMW1DeQ"/>
+</div>
+</div>
+</section>
+<!-- Filter Chips Section -->
+<section class="mb-10 space-y-6">
+<div class="flex items-center justify-between">
+<h2 class="font-headline font-bold text-xl text-primary flex items-center gap-2">
+<span class="material-symbols-outlined">tune</span>
+                    Personalize Results
+                </h2>
+<button class="text-sm font-label font-bold text-secondary uppercase tracking-widest">Clear All</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+<!-- Board -->
+<div class="space-y-3">
+<label class="text-xs font-label font-bold text-on-surface-variant uppercase tracking-wider">Educational Board</label>
+<div class="flex flex-wrap gap-2">
+<span class="px-4 py-2 rounded-full bg-primary-container text-on-primary-container text-sm font-medium border border-primary/10">CBSE</span>
+<span class="px-4 py-2 rounded-full bg-surface-container text-on-surface-variant text-sm font-medium hover:bg-surface-container-high cursor-pointer transition-colors">SSC (State)</span>
+<span class="px-4 py-2 rounded-full bg-surface-container text-on-surface-variant text-sm font-medium hover:bg-surface-container-high cursor-pointer transition-colors">ICSE</span>
+</div>
+</div>
+<!-- Grade -->
+<div class="space-y-3">
+<label class="text-xs font-label font-bold text-on-surface-variant uppercase tracking-wider">Target Level</label>
+<div class="flex flex-wrap gap-2">
+<span class="px-4 py-2 rounded-full bg-surface-container text-on-surface-variant text-sm font-medium hover:bg-surface-container-high cursor-pointer">Grade 10</span>
+<span class="px-4 py-2 rounded-full bg-secondary-container/20 text-secondary text-sm font-bold border border-secondary/20">JEE/NEET</span>
+<span class="px-4 py-2 rounded-full bg-surface-container text-on-surface-variant text-sm font-medium hover:bg-surface-container-high cursor-pointer">Grade 12</span>
+</div>
+</div>
+<!-- Language -->
+<div class="space-y-3">
+<label class="text-xs font-label font-bold text-on-surface-variant uppercase tracking-wider">Instruction Language</label>
+<div class="flex flex-wrap gap-2">
+<span class="px-4 py-2 rounded-full bg-surface-container text-on-surface-variant text-sm font-medium hover:bg-surface-container-high cursor-pointer">English</span>
+<span class="px-4 py-2 rounded-full bg-primary-container text-on-primary-container text-sm font-medium">मराठी (Marathi)</span>
+<span class="px-4 py-2 rounded-full bg-surface-container text-on-surface-variant text-sm font-medium hover:bg-surface-container-high cursor-pointer">Hindi</span>
+</div>
+</div>
+<!-- Budget Range -->
+<div class="space-y-3">
+<label class="text-xs font-label font-bold text-on-surface-variant uppercase tracking-wider">Budget (Per Hr)</label>
+<div class="flex items-center gap-4 px-2">
+<input class="w-full h-2 bg-surface-container rounded-lg appearance-none cursor-pointer accent-secondary" type="range"/>
+<span class="text-sm font-bold text-primary shrink-0">₹400 - ₹1200</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Tutor Grid (Bento Style Layout) -->
+<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Tutor Card 1 (Featured Match) -->
+<div class="bg-surface-container-lowest rounded-3xl p-6 shadow-sm hover:shadow-xl transition-all border border-transparent hover:border-secondary/20 group relative">
+<!-- Match Score Badge -->
+<div class="absolute -top-3 -right-3 bg-secondary text-white px-4 py-2 rounded-full font-bold text-sm shadow-lg z-10 flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">bolt</span>
+                    98% Match
+                </div>
+<div class="flex items-start gap-5 mb-6">
+<div class="relative">
+<img alt="Tutor" class="w-20 h-20 rounded-2xl object-cover shadow-md" data-alt="professional portrait of a young Indian female educator with glasses, smiling confidently against a soft neutral background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDETVWvuNdLF7y_sLFHhvh9Pf78UAexrdJcsGM-hnwamqn9ZTFJSFCDxSAXvxkgEJY4_wqVEU1UGHIqmOaNCT8sS8y_lDoHd0rWxhJgDDlwoSacCLWbR0lzprtqpCBtEyz-Jm8elmQM67ikPhMixE7XuJUAATAE2rei1hLg3wRS8ZpbL1xW7nz7_w7WyIvIiG7uvvSiOcuyJuURmJmRG9NjZ8Ia7NiiLkfvR-K9zBUSZhFjEkg_g4xOzTCRwPJ9_CDIub1-_ORKf7E"/>
+<div class="absolute -bottom-1 -right-1 bg-white p-1 rounded-full shadow-md">
+<span class="material-symbols-outlined text-green-600 text-[16px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+</div>
+<div>
+<h3 class="font-headline font-bold text-xl text-primary">Dr. Anjali Deshmukh</h3>
+<p class="text-on-surface-variant text-sm font-medium mb-2 flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">school</span>
+                            PhD Physics, IIT Bombay
+                        </p>
+<div class="flex items-center gap-1 text-secondary">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-bold">4.9</span>
+<span class="text-on-surface-variant text-xs font-normal ml-1">(420 sessions)</span>
+</div>
+</div>
+</div>
+<div class="space-y-4 mb-8">
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 bg-surface-container-low rounded-lg text-xs font-bold text-primary border border-primary/5">ADVANCED PHYSICS</span>
+<span class="px-3 py-1 bg-surface-container-low rounded-lg text-xs font-bold text-primary border border-primary/5">IIT-JEE MENTOR</span>
+</div>
+<p class="text-sm text-on-surface-variant leading-relaxed">Expert in conceptualizing complex mechanics and thermodynamics for competitive exams. Bilingual in Marathi &amp; English.</p>
+</div>
+<div class="flex items-center justify-between mb-6 pt-4 border-t border-surface-container">
+<div>
+<span class="text-xs text-on-surface-variant block font-label font-bold uppercase">Hourly Rate</span>
+<span class="text-2xl font-black text-primary">₹1,200</span>
+</div>
+<div class="text-right">
+<span class="text-xs text-on-surface-variant block font-label font-bold uppercase">Trial Session</span>
+<span class="text-sm font-bold text-secondary">First 30m Free</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<button class="py-3 px-4 rounded-xl border border-primary text-primary font-bold hover:bg-primary/5 transition-colors">Profile</button>
+<button class="py-3 px-4 rounded-xl bg-secondary text-white font-bold shadow-md hover:shadow-lg transition-shadow">Book Trial</button>
+</div>
+</div>
+<!-- Tutor Card 2 -->
+<div class="bg-surface-container-lowest rounded-3xl p-6 shadow-sm hover:shadow-xl transition-all border border-transparent hover:border-secondary/20 group relative">
+<div class="absolute -top-3 -right-3 bg-primary-container text-on-primary-container px-4 py-2 rounded-full font-bold text-sm shadow-lg z-10">
+                    94% Match
+                </div>
+<div class="flex items-start gap-5 mb-6">
+<div class="relative">
+<img alt="Tutor" class="w-20 h-20 rounded-2xl object-cover shadow-md" data-alt="close-up of a middle-aged male teacher with a warm smile, wearing a traditional Kurta, in a bright academic setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5bJnvGCkhML_7kHTpnIN4gRdhCnkdLpPFsbb5s4dcwTYo9baGbLxIYwPwgrWOi6SWrsMLZyB6eoPtLl5pJU5zSHmXvvdEDufNDT13Y3mreEKEtQYSg_cKrIbROnyhm8XDMsGejzhKzzxewHuQq5RqRIu3fk5aNcBVk9TUF6K4Sjv3QUc_HidnhPyRcDwD1XTbL3tHfjHr2M8hs2EWEzz9NzBN_1u3DZs1feWsD7LwywhLHq3loNOcI-ubvHSNf4gt39AnZ99lDHk"/>
+<div class="absolute -bottom-1 -right-1 bg-white p-1 rounded-full shadow-md">
+<span class="material-symbols-outlined text-green-600 text-[16px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+</div>
+<div>
+<h3 class="font-headline font-bold text-xl text-primary">Prof. Rahul Kulkarni</h3>
+<p class="text-on-surface-variant text-sm font-medium mb-2 flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">school</span>
+                            MA Mathematics, Pune University
+                        </p>
+<div class="flex items-center gap-1 text-secondary">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-bold">4.8</span>
+<span class="text-on-surface-variant text-xs font-normal ml-1">(1,250 sessions)</span>
+</div>
+</div>
+</div>
+<div class="space-y-4 mb-8">
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 bg-surface-container-low rounded-lg text-xs font-bold text-primary border border-primary/5">CBSE MATHS</span>
+<span class="px-3 py-1 bg-surface-container-low rounded-lg text-xs font-bold text-primary border border-primary/5">STATE BOARD</span>
+</div>
+<p class="text-sm text-on-surface-variant leading-relaxed">Over 15 years experience teaching 10th-12th standard mathematics with a focus on board exam toppers.</p>
+</div>
+<div class="flex items-center justify-between mb-6 pt-4 border-t border-surface-container">
+<div>
+<span class="text-xs text-on-surface-variant block font-label font-bold uppercase">Hourly Rate</span>
+<span class="text-2xl font-black text-primary">₹850</span>
+</div>
+<div class="text-right">
+<span class="text-xs text-on-surface-variant block font-label font-bold uppercase">Availability</span>
+<span class="text-sm font-bold text-green-600">Available Today</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<button class="py-3 px-4 rounded-xl border border-primary text-primary font-bold hover:bg-primary/5 transition-colors">Profile</button>
+<button class="py-3 px-4 rounded-xl bg-secondary text-white font-bold shadow-md hover:shadow-lg transition-shadow">Book Trial</button>
+</div>
+</div>
+<!-- Tutor Card 3 -->
+<div class="bg-surface-container-lowest rounded-3xl p-6 shadow-sm hover:shadow-xl transition-all border border-transparent hover:border-secondary/20 group relative">
+<div class="absolute -top-3 -right-3 bg-primary-container text-on-primary-container px-4 py-2 rounded-full font-bold text-sm shadow-lg z-10">
+                    91% Match
+                </div>
+<div class="flex items-start gap-5 mb-6">
+<div class="relative">
+<img alt="Tutor" class="w-20 h-20 rounded-2xl object-cover shadow-md" data-alt="professional portrait of a young woman with sharp features, hair tied back, in a modern office environment, warm sunlight from window" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCHvNV2WzOOXIwa9QARa2uGMsZXjT7O1OzDqS54iDuA9xfG7_8ZeUwnGItNSoh1D9No2lr6CgKrlzxI8YRb29dB5ff7WhTZUep_a7pnQDM9lH7CPRSb1v83KmGm6UutTkbMYtNlwEe5YeuH-rM9k1Xs0KJ0SXZ1R9ZPHOPVNZ6lKLGCqavvTzEvGziSyvlh_me1poEsUqbCyKxvNvWh_piUHU0rwEigYVomnYqBwPQdmuBWyWLAbwacNniWWay6kewuqGUnfZqE_n4"/>
+<div class="absolute -bottom-1 -right-1 bg-white p-1 rounded-full shadow-md">
+<span class="material-symbols-outlined text-green-600 text-[16px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+</div>
+<div>
+<h3 class="font-headline font-bold text-xl text-primary">Mrs. Meera Patil</h3>
+<p class="text-on-surface-variant text-sm font-medium mb-2 flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">school</span>
+                            Marathi Lit Specialist
+                        </p>
+<div class="flex items-center gap-1 text-secondary">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-bold">5.0</span>
+<span class="text-on-surface-variant text-xs font-normal ml-1">(85 sessions)</span>
+</div>
+</div>
+</div>
+<div class="space-y-4 mb-8">
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 bg-surface-container-low rounded-lg text-xs font-bold text-primary border border-primary/5">MARATHI LIT</span>
+<span class="px-3 py-1 bg-surface-container-low rounded-lg text-xs font-bold text-primary border border-primary/5">HISTORY</span>
+</div>
+<p class="text-sm text-on-surface-variant leading-relaxed">Specialized in Marathi language proficiency and historical studies for MPSC/UPSC foundational students.</p>
+</div>
+<div class="flex items-center justify-between mb-6 pt-4 border-t border-surface-container">
+<div>
+<span class="text-xs text-on-surface-variant block font-label font-bold uppercase">Hourly Rate</span>
+<span class="text-2xl font-black text-primary">₹600</span>
+</div>
+<div class="text-right">
+<span class="text-xs text-on-surface-variant block font-label font-bold uppercase">Language</span>
+<span class="text-sm font-bold text-primary">Fluent Marathi</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<button class="py-3 px-4 rounded-xl border border-primary text-primary font-bold hover:bg-primary/5 transition-colors">Profile</button>
+<button class="py-3 px-4 rounded-xl bg-secondary text-white font-bold shadow-md hover:shadow-lg transition-shadow">Book Trial</button>
+</div>
+</div>
+</section>
+<!-- Load More / AI Suggestion CTA -->
+<div class="mt-16 text-center">
+<p class="text-on-surface-variant font-medium mb-4">Didn't find what you were looking for?</p>
+<button class="px-8 py-4 bg-primary text-white rounded-2xl font-bold flex items-center gap-3 mx-auto hover:scale-[1.02] active:scale-95 transition-all shadow-xl">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+                Ask VidyaBot for a Recommendation
+            </button>
+</div>
+</main>
+<!-- Bottom Navigation Bar (Mobile) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-3 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md md:hidden border-t border-slate-200/20 shadow-[0px_-8px_24px_rgba(25,28,29,0.06)] rounded-t-3xl">
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-5 py-2 hover:text-[#1B3A6B] dark:hover:text-blue-300" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-['Inter'] text-[11px] font-medium uppercase tracking-wider mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-[#FE932C]/10 dark:bg-orange-500/10 text-[#904D00] dark:text-orange-300 rounded-2xl px-5 py-2" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">school</span>
+<span class="font-['Inter'] text-[11px] font-medium uppercase tracking-wider mt-1">Tutors</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-5 py-2 hover:text-[#1B3A6B] dark:hover:text-blue-300" href="#">
+<span class="material-symbols-outlined">smart_toy</span>
+<span class="font-['Inter'] text-[11px] font-medium uppercase tracking-wider mt-1">VidyaBot</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-5 py-2 hover:text-[#1B3A6B] dark:hover:text-blue-300" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-['Inter'] text-[11px] font-medium uppercase tracking-wider mt-1">Profile</span>
+</a>
+</nav>
+<!-- Floating Action Button (Only relevant for Home/Dashboard/Search) -->
+<div class="fixed right-6 bottom-24 md:bottom-10 z-50">
+<button class="w-16 h-16 bg-secondary text-white rounded-2xl shadow-2xl flex items-center justify-center hover:scale-110 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-3xl">chat</span>
+</button>
+</div>
+</body></html>

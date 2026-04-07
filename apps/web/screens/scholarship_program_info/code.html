@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Vidya Merit Scholarship | Digital Gurukul</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@700;800&amp;family=Work+Sans:wght@400;500;600&amp;family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-container-lowest": "#ffffff",
+              "on-primary-container": "#89a5dd",
+              "on-tertiary": "#ffffff",
+              "surface-tint": "#425e91",
+              "on-surface": "#191c1d",
+              "secondary-container": "#fe932c",
+              "on-primary": "#ffffff",
+              "primary-container": "#1b3a6b",
+              "on-secondary-fixed-variant": "#6e3900",
+              "on-error-container": "#93000a",
+              "primary-fixed": "#d7e2ff",
+              "outline-variant": "#c4c6d0",
+              "surface": "#f8f9fa",
+              "secondary-fixed": "#ffdcc3",
+              "primary-fixed-dim": "#acc7ff",
+              "tertiary-fixed": "#ffdcc1",
+              "inverse-surface": "#2e3132",
+              "inverse-on-surface": "#f0f1f2",
+              "surface-container-low": "#f3f4f5",
+              "on-primary-fixed": "#001a40",
+              "inverse-primary": "#acc7ff",
+              "tertiary-container": "#5b3000",
+              "on-primary-fixed-variant": "#294678",
+              "on-secondary-container": "#663500",
+              "surface-variant": "#e1e3e4",
+              "surface-container-highest": "#e1e3e4",
+              "primary": "#002452",
+              "on-secondary-fixed": "#2f1500",
+              "on-surface-variant": "#44474f",
+              "surface-container-high": "#e7e8e9",
+              "surface-bright": "#f8f9fa",
+              "error": "#ba1a1a",
+              "surface-dim": "#d9dadb",
+              "background": "#f8f9fa",
+              "on-tertiary-fixed-variant": "#693c0a",
+              "surface-container": "#edeeef",
+              "outline": "#747780",
+              "tertiary": "#3c1e00",
+              "secondary": "#904d00",
+              "on-background": "#191c1d",
+              "on-tertiary-fixed": "#2e1500",
+              "on-tertiary-container": "#d7985f",
+              "on-error": "#ffffff",
+              "error-container": "#ffdad6",
+              "tertiary-fixed-dim": "#fcb87d",
+              "secondary-fixed-dim": "#ffb77d",
+              "on-secondary": "#ffffff"
+            },
+            fontFamily: {
+              "headline": ["Public Sans"],
+              "body": ["Work Sans"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Work Sans', sans-serif; }
+        h1, h2, h3 { font-family: 'Public Sans', sans-serif; }
+        .label-text { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen">
+<!-- Top Navigation Bar -->
+<header class="bg-[#F8F9FA] dark:bg-slate-950/85 backdrop-blur-md shadow-[0px_8px_24px_rgba(25,28,29,0.06)] sticky top-0 z-50">
+<div class="flex justify-between items-center w-full px-6 py-4 max-w-7xl mx-auto">
+<div class="text-xl font-bold bg-gradient-to-br from-[#002452] to-[#1B3A6B] bg-clip-text text-transparent">
+                Digital Gurukul
+            </div>
+<nav class="hidden md:flex items-center space-x-8">
+<a class="text-[#904D00] dark:text-[#FE932C] border-b-2 border-[#904D00] pb-1 font-medium label-text text-[0.75rem]" href="#">Scholarships</a>
+<a class="text-[#1B3A6B] dark:text-slate-400 font-medium hover:text-[#904D00] dark:hover:text-white transition-colors label-text text-[0.75rem]" href="#">Tutors</a>
+<a class="text-[#1B3A6B] dark:text-slate-400 font-medium hover:text-[#904D00] dark:hover:text-white transition-colors label-text text-[0.75rem]" href="#">Courses</a>
+</nav>
+<div class="flex items-center space-x-4">
+<button class="text-[#1B3A6B] p-2 hover:bg-surface-container-low rounded-full transition-transform active:scale-90">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-[#1B3A6B] p-2 hover:bg-surface-container-low rounded-full transition-transform active:scale-90">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+<img alt="User Profile Avatar" class="w-10 h-10 rounded-full border-2 border-primary-container/10" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmJK8l-EEhnO2alLZg1gNJritkboG-rhq6-Fnn4FAuj-dRZtajlvtu3Hc9c-O2pDz404zERZbRjBzYZBgRzBywGlEMmHhZ05849TWXbDRdMEHmycLezq08LTJc3VcWKFGWfwm9SeUt7njvtTLrC9nlB0tzmST7laoU_8IU46RX6E6wU9-sYqHlDTw6mZ3rkl2mPjUoLz4VsQZh6gBxlrK9LXVGudpPwYGZSBrvw8gl8Y5h786ZDKNsIgrgHlhlmF1eeGneD46j7Kc"/>
+</div>
+</div>
+</header>
+<main class="max-w-7xl mx-auto px-6 py-12 pb-32">
+<!-- Hero Section -->
+<section class="relative rounded-3xl overflow-hidden bg-primary mb-16 shadow-2xl">
+<div class="absolute inset-0 opacity-20" data-alt="high-angle architectural shot of a modern library ceiling with geometric patterns and natural sunlight streaming through glass panes" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDf1vvYagixHdQZPpFTp3oNaWdE69hYu8NMfcGQUOQe4CSDhpGpFD60cUKQVSaSuPqECgg72pZmLK-GPXnBgpKuOO4LHNiAuCXT1Ydef84_IeGuGefCaLYqZOdI-zkV6Z1SawWCivEYKvK8zn4Si7b9JzeSQsTRv0uEQkFlqCaHW8Is_My4bM5eJ4AxE17Y6YVQjqFX8gigvmeHaxZz_yUzVDWQBzuCqElxPK7qY4-ohoQ3VOHyY77UjDnhJLG49tSC8FbxS1mNiiY'); background-size: cover; background-position: center;"></div>
+<div class="relative z-10 p-8 md:p-16 flex flex-col md:flex-row items-center gap-12">
+<div class="flex-1 space-y-6">
+<span class="inline-block px-4 py-1.5 rounded-full bg-secondary text-on-secondary text-xs font-bold tracking-widest label-text uppercase">Featured Program</span>
+<h1 class="text-4xl md:text-6xl font-extrabold text-white leading-tight">Vidya Merit Scholarship 2024</h1>
+<p class="text-lg text-primary-fixed leading-relaxed max-w-xl">Empowering the next generation of scholars through comprehensive financial support and academic mentorship. Bridging the gap between potential and opportunity.</p>
+<div class="flex flex-wrap gap-4 pt-4">
+<button class="bg-secondary text-on-secondary px-8 py-4 rounded-md font-semibold text-lg flex items-center gap-2 hover:shadow-lg transition-transform active:scale-95">
+                            Apply Now <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+<div class="flex items-center gap-3 px-6 py-4 bg-white/10 backdrop-blur-md rounded-md border border-white/20">
+<span class="material-symbols-outlined text-secondary-container" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="text-white font-medium label-text">Application is 100% Free</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Bento Grid: Eligibility & Deadlines -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-20">
+<!-- Eligibility Card -->
+<div class="md:col-span-2 bg-surface-container-low p-8 rounded-xl relative overflow-hidden">
+<div class="relative z-10">
+<h2 class="text-2xl font-bold text-primary mb-8 flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary">assignment_ind</span>
+                        Eligibility Criteria
+                    </h2>
+<div class="grid md:grid-cols-2 gap-8">
+<div class="space-y-4">
+<h3 class="font-bold text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-sm">school</span>
+                                Academic Excellence
+                            </h3>
+<p class="text-on-surface-variant leading-relaxed">Top 5% of your graduating class or a minimum GPA of 3.8/4.0 (or equivalent percentage).</p>
+</div>
+<div class="space-y-4">
+<h3 class="font-bold text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-sm">payments</span>
+                                Financial Need
+                            </h3>
+<p class="text-on-surface-variant leading-relaxed">Family annual income must be below ₹8,00,000. Preference given to first-generation learners.</p>
+</div>
+<div class="space-y-4">
+<h3 class="font-bold text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-sm">language</span>
+                                Language Proficiency
+                            </h3>
+<p class="text-on-surface-variant leading-relaxed">Functional literacy in Marathi, Hindi, or English is required for academic documentation.</p>
+</div>
+<div class="space-y-4">
+<h3 class="font-bold text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-sm">groups</span>
+                                Community Impact
+                            </h3>
+<p class="text-on-surface-variant leading-relaxed">Evidence of leadership roles or significant volunteer work within your local community.</p>
+</div>
+</div>
+</div>
+<div class="absolute -bottom-10 -right-10 opacity-5">
+<span class="material-symbols-outlined text-[200px]">school</span>
+</div>
+</div>
+<!-- Deadlines Card -->
+<div class="bg-primary-container text-white p-8 rounded-xl flex flex-col justify-between">
+<div>
+<h2 class="text-2xl font-bold mb-6 flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary-container">calendar_month</span>
+                        Critical Dates
+                    </h2>
+<div class="space-y-6">
+<div class="border-l-4 border-secondary-container pl-4">
+<p class="text-sm text-primary-fixed opacity-80 label-text">Applications Open</p>
+<p class="text-lg font-bold">15th May, 2024</p>
+</div>
+<div class="border-l-4 border-secondary-container pl-4">
+<p class="text-sm text-primary-fixed opacity-80 label-text">Submission Deadline</p>
+<p class="text-lg font-bold text-secondary-container">30th June, 2024</p>
+</div>
+<div class="border-l-4 border-secondary-container pl-4">
+<p class="text-sm text-primary-fixed opacity-80 label-text">Interview Round</p>
+<p class="text-lg font-bold">15th July, 2024</p>
+</div>
+</div>
+</div>
+<button class="mt-8 w-full border border-primary-fixed/30 py-3 rounded-md hover:bg-white/10 transition-colors font-medium">
+                    Add to Calendar
+                </button>
+</div>
+</section>
+<!-- Testimonials Section -->
+<section class="mb-20">
+<div class="text-center mb-12">
+<h2 class="text-3xl font-bold text-primary mb-4">Stories of Transformation</h2>
+<p class="text-on-surface-variant max-w-2xl mx-auto">Meet our past recipients who are now shaping the future in medicine, technology, and social sciences.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Testimonial 1 -->
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow border border-outline-variant/10">
+<div class="flex items-center gap-4 mb-6">
+<img alt="Aarav Sharma" class="w-16 h-16 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-BF8ENHzohHjKL7B3hB3Hn6jypbgdMcoR0GCAdChuRrK3I3vpIPhCnIbPLJzvZw6NiW2F47FI4nJicfX5pTEBGZ17CDtwwR9SebS19P1PJfAFrbpJy_oqS3X2_h-mHT0wXArSQhmdb_nMuEFOgXhuy3VsDY5s6uC0uAIWIPIzP10zxH6ijwJ36jQH5KLFCmmF5md72QVJJtetfON2U2xKIhkIFrFR8tlQLaaJ1esAoi4DOsibbNUoCJbeAWcyd8MiSqgNovFQJSA"/>
+<div>
+<h4 class="font-bold text-primary">Aarav Sharma</h4>
+<p class="text-xs text-on-surface-variant label-text">IIT Bombay, CS '23</p>
+</div>
+</div>
+<p class="italic text-on-surface-variant leading-relaxed">"The Vidya Scholarship didn't just pay my fees; it gave me the confidence to aim for the best institutions. The mentorship I received was invaluable."</p>
+<div class="mt-4 flex gap-1">
+<span class="material-symbols-outlined text-secondary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-secondary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-secondary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-secondary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-secondary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+<!-- Testimonial 2 -->
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow border border-outline-variant/10">
+<div class="flex items-center gap-4 mb-6">
+<img alt="Priya Deshmukh" class="w-16 h-16 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDiJqN3GR52IXG8y9kyYSqA5chTvhni4_Z7-5st9oIi-i6dXV_Pg5CdxvJtItipZo1XtAjuw9Usk5LgBNAa3t6bR0SCq3SZY-I0vOpEfkNCs_aCHA5nVgpR7IvYvM8d4ieAT9euKQrJLtoHC5jL7PBygIRoxlcsWh-kvHKuDAN19Bw3wIgZWoRlQ87oB-N-cMVkzZPl5WbCEcczpZdA6aGNgmiqqFJntO5ykqH1QIW3VMOBto6IwNEf__9aO73JTtBlNGZHl1_hYWg"/>
+<div>
+<h4 class="font-bold text-primary">Priya Deshmukh</h4>
+<p class="text-xs text-on-surface-variant label-text">GMC Mumbai, MBBS '22</p>
+</div>
+</div>
+<p class="italic text-on-surface-variant leading-relaxed">"Coming from a small village, medical school felt like an impossible dream. Digital Gurukul stood by me through every semester."</p>
+<div class="mt-4 flex gap-1">
+<span class="material-symbols-outlined text-secondary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-secondary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-secondary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-secondary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-secondary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+<!-- Testimonial 3 -->
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow border border-outline-variant/10">
+<div class="flex items-center gap-4 mb-6">
+<img alt="Aniket Patil" class="w-16 h-16 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCeJM4iDjXphvVX4K6-YhlpqFjua6x2MPIQHhcNT8TED9Fn5UdYgtMg5UAdVf2fqNgT2GVn-Dz5gSYTNo9Pd7Ogj0FEwhOTWjJNBo4Kv_jqwh9I0nPVdTAVtmDXN1mXeGbeg_nanAz6ukNx486WPOE6Lmh1sAIo0FZoD_F9BvjcjYf6ytUf1DjzNphs4KuzAJgmcQoNMlJMG_t6dkW8GevBDEODpGAa_Whck1qEo5mJp4Wk1oS2lv4mbvCLg3M0NxnbsmeIJoAiFK4"/>
+<div>
+<h4 class="font-bold text-primary">Aniket Patil</h4>
+<p class="text-xs text-on-surface-variant label-text">COEP, Civil Eng '24</p>
+</div>
+</div>
+<p class="italic text-on-surface-variant leading-relaxed">"The focus on both merit and need is what makes this program unique. It truly finds the hidden gems across our region."</p>
+<div class="mt-4 flex gap-1">
+<span class="material-symbols-outlined text-secondary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-secondary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-secondary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-secondary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-secondary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Final CTA Section -->
+<section class="bg-surface-container text-center p-12 rounded-3xl border border-outline-variant/20">
+<h2 class="text-3xl font-bold text-primary mb-6">Ready to take the first step?</h2>
+<p class="text-on-surface-variant mb-10 max-w-xl mx-auto">Prepare your academic transcripts, income certificates, and your personal statement before you begin.</p>
+<div class="flex flex-col md:flex-row justify-center items-center gap-6">
+<button class="bg-primary text-white px-10 py-4 rounded-md font-bold hover:shadow-xl transition-all active:scale-95">
+                    Start Application
+                </button>
+<button class="text-primary font-bold flex items-center gap-2 hover:underline decoration-2 underline-offset-4">
+<span class="material-symbols-outlined">download</span> Download Guidelines PDF
+                </button>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar (Mobile) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-2 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md shadow-[0_-4px_12px_rgba(0,0,0,0.05)] rounded-t-3xl border-t border-slate-200/20">
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="label-text text-[10px] font-semibold tracking-wide">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400" href="#">
+<span class="material-symbols-outlined">assignment_turned_in</span>
+<span class="label-text text-[10px] font-semibold tracking-wide">My Apps</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-[#FE932C]/10 text-[#904D00] dark:text-[#FE932C] rounded-xl px-4 py-1" href="#">
+<span class="material-symbols-outlined">school</span>
+<span class="label-text text-[10px] font-semibold tracking-wide">Lessons</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="label-text text-[10px] font-semibold tracking-wide">Profile</span>
+</a>
+</nav>
+</body></html>

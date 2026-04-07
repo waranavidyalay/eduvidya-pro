@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EduVidya Pro - Live Classroom</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700;800;900&amp;family=Work+Sans:wght@400;500;600&amp;family=Inter:wght@400;500;600&amp;family=Noto+Sans+Devanagari:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-container-high": "#e7e8e9",
+              "surface-container-lowest": "#ffffff",
+              "on-surface-variant": "#44474f",
+              "background": "#f8f9fa",
+              "tertiary-fixed-dim": "#fcb87d",
+              "inverse-primary": "#acc7ff",
+              "error-container": "#ffdad6",
+              "tertiary": "#3c1e00",
+              "secondary-container": "#fe932c",
+              "primary-container": "#1b3a6b",
+              "tertiary-container": "#5b3000",
+              "on-tertiary-fixed-variant": "#693c0a",
+              "on-primary-fixed": "#001a40",
+              "surface-dim": "#d9dadb",
+              "surface-variant": "#e1e3e4",
+              "surface-container-highest": "#e1e3e4",
+              "surface-container": "#edeeef",
+              "primary": "#002452",
+              "error": "#ba1a1a",
+              "inverse-on-surface": "#f0f1f2",
+              "on-secondary-container": "#663500",
+              "secondary-fixed": "#ffdcc3",
+              "on-primary-container": "#89a5dd",
+              "on-error": "#ffffff",
+              "outline": "#747780",
+              "primary-fixed": "#d7e2ff",
+              "on-background": "#191c1d",
+              "on-surface": "#191c1d",
+              "surface-bright": "#f8f9fa",
+              "inverse-surface": "#2e3132",
+              "surface-container-low": "#f3f4f5",
+              "surface": "#f8f9fa",
+              "on-error-container": "#93000a",
+              "on-primary-fixed-variant": "#294678",
+              "secondary": "#904d00",
+              "on-tertiary": "#ffffff",
+              "on-tertiary-fixed": "#2e1500",
+              "secondary-fixed-dim": "#ffb77d",
+              "on-secondary": "#ffffff",
+              "on-secondary-fixed-variant": "#6e3900",
+              "primary-fixed-dim": "#acc7ff",
+              "on-tertiary-container": "#d7985f",
+              "on-primary": "#ffffff",
+              "surface-tint": "#425e91",
+              "outline-variant": "#c4c6d0",
+              "tertiary-fixed": "#ffdcc1",
+              "on-secondary-fixed": "#2f1500"
+            },
+            fontFamily: {
+              "headline": ["Public Sans"],
+              "body": ["Work Sans"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        body { font-family: 'Work Sans', sans-serif; }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface overflow-hidden h-screen flex flex-col">
+<!-- Top Navigation Bar (Shared Component Style) -->
+<header class="bg-[#F8F9FA] flex justify-between items-center w-full px-6 py-4 max-w-full z-50">
+<div class="flex items-center gap-4">
+<span class="text-[#1B3A6B] font-black italic font-headline text-2xl tracking-tight">EduVidya Pro</span>
+<div class="h-6 w-[1px] bg-outline-variant/30"></div>
+<div class="flex flex-col">
+<h1 class="font-headline font-bold text-primary text-sm leading-none">Math - Quadratic Equations</h1>
+<p class="font-label text-on-surface-variant text-[11px] uppercase tracking-wider mt-1">Class 10 CBSE</p>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<!-- Low Data Indicator -->
+<div class="flex items-center gap-3 bg-surface-container-low px-3 py-1.5 rounded-full">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-sm text-secondary" style="font-variation-settings: 'FILL' 1;">signal_cellular_4_bar</span>
+<span class="font-label text-[11px] font-semibold text-on-surface-variant">EXCELLENT</span>
+</div>
+<div class="h-3 w-[1px] bg-outline-variant/50"></div>
+<label class="flex items-center cursor-pointer gap-2">
+<span class="font-label text-[11px] text-on-surface-variant">LOW-DATA MODE</span>
+<div class="relative inline-block w-8 h-4 align-middle select-none transition duration-200 ease-in">
+<input class="toggle-checkbox absolute block w-4 h-4 rounded-full bg-white border-4 appearance-none cursor-pointer border-outline-variant checked:border-secondary checked:right-0 right-4 transition-all duration-200" id="toggle" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-4 rounded-full bg-surface-container-high cursor-pointer" for="toggle"></label>
+</div>
+</label>
+</div>
+<div class="flex items-center gap-3">
+<span class="font-headline font-bold text-sm text-secondary">मराठी</span>
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center overflow-hidden border-2 border-white shadow-sm">
+<img alt="User" data-alt="professional headshot of a student smiling friendly against a soft blue studio background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBLfzAXDVy8sIEh73iMQnnf4aWi5sSZpcaKwxICrdMKYZDqMOSa4uVPmpvkO9pXqmPIJ3qtT6e3senLQO84qXAhujad4X70TlvX1yC-W4fM5pJMX-mdoJiEQrr97KZMjKqBoUHRLFaGMRoa4w2rbgYJog_c6qbFhnSqzNuhf6WmMBn4wrdTYRe-sOiAJr6W9pCrFS7Nq0cv0qPsq-ikcT_uIOescWDjRYeINnm2_-CWxTJqs-GQ5GKyRJGiLQV3JIzL14Leg3NOwHU"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Classroom Area -->
+<main class="flex-1 relative flex overflow-hidden bg-surface-container-low p-4 gap-4">
+<!-- Whiteboard Canvas -->
+<div class="flex-1 bg-white rounded-xl shadow-[0px_8px_24px_rgba(25,28,29,0.06)] relative flex flex-col overflow-hidden border border-outline-variant/10">
+<!-- Whiteboard Toolbar -->
+<div class="absolute left-4 top-1/2 -translate-y-1/2 flex flex-col gap-2 p-2 glass-panel rounded-full shadow-lg border border-outline-variant/20 z-20">
+<button class="w-10 h-10 flex items-center justify-center rounded-full bg-primary text-white shadow-md hover:scale-105 transition-transform">
+<span class="material-symbols-outlined">edit</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined">gesture</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined">rectangle</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined">circle</span>
+</button>
+<div class="h-[1px] w-6 bg-outline-variant/30 mx-auto my-1"></div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined">text_fields</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined">ink_eraser</span>
+</button>
+<div class="h-[1px] w-6 bg-outline-variant/30 mx-auto my-1"></div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full text-error hover:bg-error-container/20 transition-colors">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</div>
+<!-- Drawing Area Placeholder -->
+<div class="flex-1 relative bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:24px_24px] flex items-center justify-center">
+<!-- Example of content on whiteboard -->
+<div class="max-w-2xl w-full p-12 pointer-events-none">
+<h2 class="font-headline text-4xl font-bold text-primary-container mb-8">x² + 5x + 6 = 0</h2>
+<div class="space-y-4 font-body text-xl text-on-surface-variant">
+<p class="flex items-center gap-4">
+<span class="w-8 h-8 rounded-full bg-secondary text-white flex items-center justify-center text-sm font-bold">1</span>
+                            Identify a, b, and c
+                        </p>
+<p class="flex items-center gap-4 text-primary font-semibold">
+<span class="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center text-sm font-bold">2</span>
+                            Use Quadratic Formula: x = [-b ± √(b² - 4ac)] / 2a
+                        </p>
+</div>
+</div>
+</div>
+<!-- Whiteboard Footer Controls -->
+<div class="h-12 border-t border-outline-variant/10 flex items-center justify-between px-6 bg-surface-container-lowest">
+<div class="flex gap-4">
+<button class="text-xs font-label font-bold text-on-surface-variant flex items-center gap-1 hover:text-primary">
+<span class="material-symbols-outlined text-sm">undo</span> UNDO
+                    </button>
+<button class="text-xs font-label font-bold text-on-surface-variant flex items-center gap-1 hover:text-primary">
+<span class="material-symbols-outlined text-sm">redo</span> REDO
+                    </button>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-[10px] font-label font-bold text-on-surface-variant uppercase tracking-widest">Page 1 of 4</span>
+<div class="flex gap-1">
+<button class="w-6 h-6 rounded bg-surface-container flex items-center justify-center hover:bg-surface-container-high">
+<span class="material-symbols-outlined text-sm">chevron_left</span>
+</button>
+<button class="w-6 h-6 rounded bg-surface-container flex items-center justify-center hover:bg-surface-container-high">
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Side: Video Panels & Sidebar -->
+<aside class="w-80 flex flex-col gap-4">
+<!-- Tutor Video -->
+<div class="relative aspect-video bg-primary-container rounded-xl overflow-hidden shadow-md group">
+<img alt="Tutor Video" class="w-full h-full object-cover" data-alt="friendly male Indian teacher in business casual attire speaking to camera from a modern home office with bookshelves behind him" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGgl_kbLcUl6AUzvkGWl0Bu4otx6dfipCXvPme1Hr97QlJAhqBJ163LEZ2t9FtuIoPJhwHajxS11o-tztuVl9VYX-xvxdec53-ItOdxNEB6uU1IQq3v5sNnzkpid9VCaRiOLpjWdNBmJEw91YkpGtLF1YSHQ2QjoRFoRVdnxMRbiKagLu_O2lemcg-YgJYGxPxK32wMJZGdmvg3bqckZEppvviEySIMx1HV8UUYKlaHkSLlGPtTtH9uhDekWwoBq4PLSRlkQRmIf0"/>
+<div class="absolute bottom-3 left-3 flex items-center gap-2 bg-black/40 backdrop-blur-sm px-2 py-1 rounded-md">
+<div class="w-2 h-2 rounded-full bg-error animate-pulse"></div>
+<span class="text-[10px] font-label font-bold text-white uppercase tracking-tighter">Dr. Amit Sharma (Tutor)</span>
+</div>
+<div class="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="bg-white/20 backdrop-blur-sm p-1.5 rounded-full text-white hover:bg-white/40">
+<span class="material-symbols-outlined text-sm">fullscreen</span>
+</button>
+</div>
+</div>
+<!-- Student Video -->
+<div class="relative aspect-video bg-surface-container-highest rounded-xl overflow-hidden shadow-md border-2 border-secondary/30">
+<img alt="Student Video" class="w-full h-full object-cover" data-alt="teenage student sitting at desk focusing on screen with a headset on in a bright clean study room" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCyLXS-SqkGPO-Y48MucvmkgcOZOyh2aJOvmlppaN_6qVVel6HROX0CXwDaQUCdei4nnVt6K-LQkGy__NdoAamkwpdqDeKGXNy9724LGJaHEtNquZ-qLkOEcwA59LMuFXSPY0Yi1AMH1XKMfLQXYH1Y64ZmmJji-3XLjmJZPLvA1GIO5vpYXgLdj3idHe7HxdOU4eFkzQt1laToT6Jc5ihwwTnOWJLoG_EHtcvyKB7nDUrDky1Ea-HxtNzVHJCu0hfpkxvOs3aGoOM"/>
+<div class="absolute bottom-3 left-3 flex items-center gap-2 bg-black/40 backdrop-blur-sm px-2 py-1 rounded-md">
+<span class="text-[10px] font-label font-bold text-white uppercase tracking-tighter">Rahul K. (You)</span>
+</div>
+<div class="absolute top-3 right-3">
+<span class="material-symbols-outlined text-secondary text-sm" style="font-variation-settings: 'FILL' 1;">mic</span>
+</div>
+</div>
+<!-- Mini Chat / Participants Area -->
+<div class="flex-1 bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant/10 flex flex-col overflow-hidden">
+<div class="p-4 border-b border-outline-variant/10 flex justify-between items-center">
+<h3 class="font-headline font-bold text-xs text-primary uppercase tracking-widest">Classroom Chat</h3>
+<div class="relative">
+<span class="material-symbols-outlined text-on-surface-variant">chat_bubble</span>
+<span class="absolute -top-1 -right-1 bg-secondary text-white text-[8px] font-bold w-4 h-4 rounded-full flex items-center justify-center">3</span>
+</div>
+</div>
+<div class="flex-1 p-4 overflow-y-auto space-y-4">
+<div class="space-y-1">
+<p class="text-[10px] font-label font-bold text-secondary">Dr. Amit Sharma</p>
+<div class="bg-surface-container-low p-2.5 rounded-r-xl rounded-bl-xl text-xs text-on-surface-variant leading-relaxed">
+                            Rahul, look at step 2 again. Does that make sense?
+                        </div>
+</div>
+<div class="space-y-1 flex flex-col items-end">
+<p class="text-[10px] font-label font-bold text-primary">You</p>
+<div class="bg-primary-container text-on-primary-container p-2.5 rounded-l-xl rounded-br-xl text-xs leading-relaxed">
+                            Yes sir, I'm calculating the discriminant now.
+                        </div>
+</div>
+</div>
+<div class="p-3 bg-surface-container-low">
+<div class="relative flex items-center">
+<input class="w-full bg-white border-none rounded-full py-2 px-4 text-xs focus:ring-1 focus:ring-primary shadow-sm" placeholder="Type a message..." type="text"/>
+<button class="absolute right-2 text-primary">
+<span class="material-symbols-outlined text-xl">send</span>
+</button>
+</div>
+</div>
+</div>
+</aside>
+</main>
+<!-- Bottom Action Bar (Session Controls) -->
+<footer class="bg-white/90 backdrop-blur-md px-8 py-4 flex items-center justify-between border-t border-outline-variant/10">
+<!-- Duration -->
+<div class="flex items-center gap-4">
+<div class="flex flex-col">
+<span class="text-[10px] font-label text-on-surface-variant font-bold uppercase tracking-widest">Session Time</span>
+<span class="font-headline font-bold text-primary tabular-nums">42:18 / 60:00</span>
+</div>
+</div>
+<!-- Controls Cluster -->
+<div class="flex items-center gap-3">
+<button class="w-12 h-12 flex items-center justify-center rounded-full bg-surface-container text-on-surface-variant hover:bg-surface-container-high hover:scale-105 transition-all">
+<span class="material-symbols-outlined">mic</span>
+</button>
+<button class="w-12 h-12 flex items-center justify-center rounded-full bg-surface-container text-on-surface-variant hover:bg-surface-container-high hover:scale-105 transition-all">
+<span class="material-symbols-outlined">videocam</span>
+</button>
+<div class="w-[1px] h-8 bg-outline-variant/30 mx-2"></div>
+<button class="w-12 h-12 flex items-center justify-center rounded-full bg-primary-container text-on-primary-container hover:scale-105 transition-all">
+<span class="material-symbols-outlined">screen_share</span>
+</button>
+<button class="w-12 h-12 flex items-center justify-center rounded-full bg-secondary-container text-on-secondary-container hover:scale-105 transition-all">
+<span class="material-symbols-outlined">front_hand</span>
+</button>
+<button class="w-12 h-12 flex items-center justify-center rounded-full bg-surface-container text-on-surface-variant hover:bg-surface-container-high hover:scale-105 transition-all">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+<div class="w-[1px] h-8 bg-outline-variant/30 mx-2"></div>
+<button class="bg-error text-white px-6 py-3 rounded-full font-headline font-bold text-sm flex items-center gap-2 hover:bg-red-700 shadow-md active:scale-95 transition-all">
+<span class="material-symbols-outlined text-lg">call_end</span>
+                END SESSION
+            </button>
+</div>
+<!-- Right Side Stats -->
+<div class="hidden md:flex items-center gap-6">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">group</span>
+<span class="text-xs font-label font-bold">2 IN CLASS</span>
+</div>
+<button class="text-primary font-headline font-bold text-xs flex items-center gap-1 hover:underline">
+<span class="material-symbols-outlined text-sm">help</span> SUPPORT
+            </button>
+</div>
+</footer>
+<!-- Floating UI Helper (FAB-like for Session Notes) -->
+<button class="fixed bottom-24 right-6 w-14 h-14 rounded-full bg-secondary shadow-xl flex items-center justify-center text-white hover:scale-110 active:scale-95 transition-all z-40">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">note_add</span>
+</button>
+</body></html>

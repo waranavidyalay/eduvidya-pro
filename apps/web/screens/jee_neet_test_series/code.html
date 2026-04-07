@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Practice Hub | EduVidya Pro</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700;800&amp;family=Work+Sans:wght@300;400;500;600&amp;family=Inter:wght@400;500;600&amp;family=Noto+Sans+Devanagari:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Work Sans', sans-serif;
+        }
+        .headline-font { font-family: 'Public Sans', sans-serif; }
+        .label-font { font-family: 'Inter', sans-serif; }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "tertiary-container": "#5b3000",
+                "primary-fixed": "#d7e2ff",
+                "on-secondary-fixed": "#2f1500",
+                "secondary-fixed-dim": "#ffb77d",
+                "secondary-fixed": "#ffdcc3",
+                "primary": "#002452",
+                "on-error-container": "#93000a",
+                "tertiary-fixed": "#ffdcc1",
+                "on-tertiary": "#ffffff",
+                "surface": "#f8f9fa",
+                "surface-variant": "#e1e3e4",
+                "secondary-container": "#fe932c",
+                "on-primary-fixed": "#001a40",
+                "on-surface-variant": "#44474f",
+                "on-error": "#ffffff",
+                "inverse-on-surface": "#f0f1f2",
+                "error": "#ba1a1a",
+                "tertiary": "#3c1e00",
+                "on-tertiary-fixed": "#2e1500",
+                "inverse-surface": "#2e3132",
+                "secondary": "#904d00",
+                "outline-variant": "#c4c6d0",
+                "on-secondary-container": "#663500",
+                "on-primary": "#ffffff",
+                "primary-container": "#1b3a6b",
+                "on-tertiary-container": "#d7985f",
+                "surface-container-lowest": "#ffffff",
+                "surface-bright": "#f8f9fa",
+                "on-secondary": "#ffffff",
+                "surface-container-high": "#e7e8e9",
+                "surface-container": "#edeeef",
+                "primary-fixed-dim": "#acc7ff",
+                "error-container": "#ffdad6",
+                "on-surface": "#191c1d",
+                "on-secondary-fixed-variant": "#6e3900",
+                "surface-tint": "#425e91",
+                "background": "#f8f9fa",
+                "tertiary-fixed-dim": "#fcb87d",
+                "surface-container-low": "#f3f4f5",
+                "inverse-primary": "#acc7ff",
+                "surface-dim": "#d9dadb",
+                "surface-container-highest": "#e1e3e4",
+                "on-primary-container": "#89a5dd",
+                "on-tertiary-fixed-variant": "#693c0a",
+                "on-primary-fixed-variant": "#294678",
+                "outline": "#747780",
+                "on-background": "#191c1d"
+              },
+              fontFamily: {
+                "headline": ["Public Sans"],
+                "body": ["Work Sans"],
+                "label": ["Inter"]
+              },
+              borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+            },
+          },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky z-40 bg-[#F8F9FA] dark:bg-slate-950 flex items-center justify-between px-6 py-4">
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-primary dark:text-blue-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors p-2 rounded-full">menu</button>
+<h1 class="font-headline font-bold text-xl text-[#1B3A6B] dark:text-white">Practice Hub</h1>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden md:flex items-center bg-surface-container-low px-4 py-2 rounded-full border border-outline-variant/20 focus-within:border-primary/40 transition-all">
+<span class="material-symbols-outlined text-outline text-sm">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-64 placeholder:text-outline" placeholder="Search tests, topics..." type="text"/>
+</div>
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-container/20">
+<img class="w-full h-full object-cover" data-alt="professional portrait of a male student with a friendly expression in a modern educational setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVkgf9c-67a_2daoSc_oYUHhV_ofhJMbqCmWfluC19m5CgZHuyCyAhuU8dPnY5fSFAXLv7rP5wP-28Rt8dn5nIx5RAbySSaYplcw1GyRvG8UDEZVgVh1UFLjHW4Xkl7Z7-oJ_fjU8Ztz9nQVPhAZ6jawbVP8eMS33Z5SyzadW8zIf6rwtiaOUKr6Z90za19njx2VqW1i_gvyC4qsY_Y9pFTXxjjUgJ_RGGvn4TAtFcSF-nF3dBSRyYqBete4K5tz4_tjxSGlV_mIs"/>
+</div>
+</div>
+</header>
+<main class="max-w-7xl mx-auto px-6 mt-6 space-y-8">
+<!-- Search & Filter Shell (Mobile Visible) -->
+<section class="md:hidden space-y-4">
+<div class="flex items-center bg-surface-container-lowest px-4 py-3 rounded-xl shadow-sm">
+<span class="material-symbols-outlined text-outline">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm flex-1" placeholder="Search mock tests..." type="text"/>
+</div>
+</section>
+<section class="flex flex-nowrap overflow-x-auto gap-3 pb-2 scrollbar-hide">
+<button class="flex-shrink-0 px-6 py-2 rounded-full bg-secondary text-on-secondary font-label font-medium text-sm shadow-sm">All</button>
+<button class="flex-shrink-0 px-6 py-2 rounded-full bg-surface-container-low text-on-surface-variant font-label font-medium text-sm hover:bg-surface-container transition-colors">Physics</button>
+<button class="flex-shrink-0 px-6 py-2 rounded-full bg-surface-container-low text-on-surface-variant font-label font-medium text-sm hover:bg-surface-container transition-colors">Chemistry</button>
+<button class="flex-shrink-0 px-6 py-2 rounded-full bg-surface-container-low text-on-surface-variant font-label font-medium text-sm hover:bg-surface-container transition-colors">Mathematics</button>
+<button class="flex-shrink-0 px-6 py-2 rounded-full bg-surface-container-low text-on-surface-variant font-label font-medium text-sm hover:bg-surface-container transition-colors">Biology</button>
+</section>
+<!-- Bento Layout Start -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Main Content Area (8 Cols) -->
+<div class="lg:col-span-8 space-y-8">
+<!-- Practice Progress Card -->
+<div class="bg-primary-container rounded-3xl p-8 relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-64 h-64 bg-secondary/10 rounded-full -mr-20 -mt-20 blur-3xl group-hover:bg-secondary/20 transition-all duration-500"></div>
+<div class="relative z-10 flex flex-col md:flex-row items-center justify-between gap-8">
+<div class="space-y-4">
+<h2 class="font-headline text-2xl font-bold text-white">Your Progress</h2>
+<p class="text-on-primary-container text-sm max-w-xs leading-relaxed">You've completed 45% more tests than last week. Keep the momentum going!</p>
+<div class="flex gap-4 pt-2">
+<div class="bg-white/10 backdrop-blur-md px-4 py-2 rounded-xl">
+<span class="block text-white font-bold text-xl">12/28</span>
+<span class="text-white/60 text-[10px] uppercase tracking-wider font-label font-semibold">Tests Completed</span>
+</div>
+<div class="bg-white/10 backdrop-blur-md px-4 py-2 rounded-xl">
+<span class="block text-white font-bold text-xl">98.4</span>
+<span class="text-white/60 text-[10px] uppercase tracking-wider font-label font-semibold">Overall Percentile</span>
+</div>
+</div>
+</div>
+<div class="relative flex items-center justify-center w-32 h-32">
+<svg class="w-full h-full transform -rotate-90">
+<circle class="text-white/10" cx="64" cy="64" fill="transparent" r="58" stroke="currentColor" stroke-width="8"></circle>
+<circle class="text-secondary-container" cx="64" cy="64" fill="transparent" r="58" stroke="currentColor" stroke-dasharray="364.4" stroke-dashoffset="200.4" stroke-width="8"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-white font-bold text-2xl">42%</span>
+<span class="text-white/50 text-[8px] font-label font-bold">SYLLABUS</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Recommended Mock Tests -->
+<section class="space-y-4">
+<div class="flex items-center justify-between">
+<h3 class="font-headline font-bold text-xl text-primary">Recommended Mock Tests</h3>
+<button class="text-secondary text-sm font-semibold flex items-center gap-1 hover:underline">View All <span class="material-symbols-outlined text-sm">arrow_forward</span></button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Mock Test Card 1 -->
+<div class="bg-surface-container-lowest p-5 rounded-2xl border border-outline-variant/10 hover:shadow-lg transition-all duration-300 group">
+<div class="flex justify-between items-start mb-4">
+<div class="w-12 h-12 rounded-xl bg-primary/5 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-colors duration-300">
+<span class="material-symbols-outlined">assignment</span>
+</div>
+<span class="bg-green-100 text-green-700 text-[10px] font-bold px-2 py-1 rounded-md uppercase tracking-wide">Easy</span>
+</div>
+<h4 class="font-headline font-bold text-lg mb-2 text-on-surface">Full Mock Test 1</h4>
+<div class="flex items-center gap-4 mb-6">
+<div class="flex items-center gap-1 text-on-surface-variant text-xs">
+<span class="material-symbols-outlined text-sm">schedule</span>
+<span>180 mins</span>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant text-xs">
+<span class="material-symbols-outlined text-sm">quiz</span>
+<span>90 Qs</span>
+</div>
+</div>
+<button class="w-full py-3 bg-surface-container text-primary font-bold rounded-xl hover:bg-primary hover:text-white transition-all duration-200">Start Attempt</button>
+</div>
+<!-- Mock Test Card 2 -->
+<div class="bg-surface-container-lowest p-5 rounded-2xl border border-outline-variant/10 hover:shadow-lg transition-all duration-300 group">
+<div class="flex justify-between items-start mb-4">
+<div class="w-12 h-12 rounded-xl bg-primary/5 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-colors duration-300">
+<span class="material-symbols-outlined">analytics</span>
+</div>
+<span class="bg-amber-100 text-amber-700 text-[10px] font-bold px-2 py-1 rounded-md uppercase tracking-wide">Medium</span>
+</div>
+<h4 class="font-headline font-bold text-lg mb-2 text-on-surface">JEE Advanced Sprint</h4>
+<div class="flex items-center gap-4 mb-6">
+<div class="flex items-center gap-1 text-on-surface-variant text-xs">
+<span class="material-symbols-outlined text-sm">schedule</span>
+<span>120 mins</span>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant text-xs">
+<span class="material-symbols-outlined text-sm">quiz</span>
+<span>60 Qs</span>
+</div>
+</div>
+<button class="w-full py-3 bg-secondary text-white font-bold rounded-xl hover:opacity-90 transition-all duration-200">Unlock Test</button>
+</div>
+</div>
+</section>
+<!-- Previous Year Papers -->
+<section class="space-y-4">
+<h3 class="font-headline font-bold text-xl text-primary">Previous Year Papers</h3>
+<div class="flex gap-4 overflow-x-auto pb-4 scrollbar-hide">
+<div class="min-w-[140px] bg-white rounded-2xl p-6 border border-outline-variant/10 flex flex-col items-center text-center hover:bg-surface-container-low transition-colors cursor-pointer group">
+<span class="text-3xl font-headline font-black text-primary/20 group-hover:text-secondary transition-colors">2025</span>
+<span class="text-[10px] font-label font-bold text-outline mt-2 uppercase">Forecast</span>
+<div class="mt-4 w-8 h-8 rounded-full bg-surface-container flex items-center justify-center">
+<span class="material-symbols-outlined text-sm text-primary">download</span>
+</div>
+</div>
+<div class="min-w-[140px] bg-white rounded-2xl p-6 border border-outline-variant/10 flex flex-col items-center text-center hover:bg-surface-container-low transition-colors cursor-pointer group">
+<span class="text-3xl font-headline font-black text-primary/20 group-hover:text-secondary transition-colors">2024</span>
+<span class="text-[10px] font-label font-bold text-outline mt-2 uppercase">Official</span>
+<div class="mt-4 w-8 h-8 rounded-full bg-surface-container flex items-center justify-center">
+<span class="material-symbols-outlined text-sm text-primary">download</span>
+</div>
+</div>
+<div class="min-w-[140px] bg-white rounded-2xl p-6 border border-outline-variant/10 flex flex-col items-center text-center hover:bg-surface-container-low transition-colors cursor-pointer group">
+<span class="text-3xl font-headline font-black text-primary/20 group-hover:text-secondary transition-colors">2023</span>
+<span class="text-[10px] font-label font-bold text-outline mt-2 uppercase">Official</span>
+<div class="mt-4 w-8 h-8 rounded-full bg-surface-container flex items-center justify-center">
+<span class="material-symbols-outlined text-sm text-primary">download</span>
+</div>
+</div>
+<div class="min-w-[140px] bg-white rounded-2xl p-6 border border-outline-variant/10 flex flex-col items-center text-center hover:bg-surface-container-low transition-colors cursor-pointer group">
+<span class="text-3xl font-headline font-black text-primary/20 group-hover:text-secondary transition-colors">2022</span>
+<span class="text-[10px] font-label font-bold text-outline mt-2 uppercase">Official</span>
+<div class="mt-4 w-8 h-8 rounded-full bg-surface-container flex items-center justify-center">
+<span class="material-symbols-outlined text-sm text-primary">download</span>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Sidebar (4 Cols) -->
+<div class="lg:col-span-4 space-y-8">
+<!-- Leaderboard Preview -->
+<div class="bg-surface-container-lowest rounded-3xl p-6 border border-outline-variant/10">
+<div class="flex items-center justify-between mb-6">
+<h3 class="font-headline font-bold text-lg text-primary">Leaderboard</h3>
+<span class="text-[10px] font-bold text-on-surface-variant bg-surface-container px-2 py-1 rounded">THIS WEEK</span>
+</div>
+<div class="space-y-6">
+<!-- Top 1 -->
+<div class="flex items-center gap-4 p-3 bg-surface-container-low rounded-2xl">
+<div class="relative">
+<img class="w-12 h-12 rounded-xl object-cover" data-alt="portrait of a focused student with short hair wearing a navy polo shirt" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqgDMCTJmAZAakGrjYE8kBNzSIKXJknvepuRGZAZogiD67v3b7ZZgFYxljmVrkDTnVmWXfd6X2Bo0r4CElQhiTy-cpYkrjvPAAA4cI8_t2RDRiz9Waxys4ZnUJp5eKDoI2_HsiDmSk0gGM6tGb5S4fRxvdF0Cu3Hpu7Mh7FIrGLzoNsxIqTKKgyv6sqZkTZU85lPEfQn2TFIKUoyfBsX1-DEtwlnufHwzwJuuFC-hoF_B8IrskpXQs0jKnFcfF-S8X3R5cnwpnqFI"/>
+<div class="absolute -top-2 -right-2 w-6 h-6 bg-secondary text-white text-[10px] flex items-center justify-center rounded-full font-bold shadow-lg">1</div>
+</div>
+<div class="flex-1">
+<h5 class="text-sm font-bold text-on-surface">Aditya Sharma</h5>
+<p class="text-[10px] text-on-surface-variant">AIR 12 • 2840 pts</p>
+</div>
+<span class="material-symbols-outlined text-green-500 text-sm">trending_up</span>
+</div>
+<!-- Top 2 -->
+<div class="flex items-center gap-4 px-3">
+<div class="relative">
+<img class="w-10 h-10 rounded-xl object-cover" data-alt="portrait of a cheerful female student with glasses and long dark hair" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBS4y0OhYX2ngGw41nB1gc-ZiGt8mPOISO24azrcXhNUVbRT0OsgHrRyibnnY0Iu-aPzlLH_B-Yb1IZWBdlxDO9mxFmvoe7Bhxd9wuhHBi-sH5UtRAk-3euU68ZGt2H8encVaAv2Vjp71A9-UdslhXRQ7Lx2oDZvc-YX14fielm8SUbWCX7srr8LO5sONQhVzj2IUy3J2r-t-2xNcN-qe0xp78Ysod9aCpijmc1EpKIJLqxaJ14xPKMisiNf5y_kIZYGjXEv98BlUY"/>
+<div class="absolute -top-1 -right-1 w-5 h-5 bg-slate-300 text-slate-700 text-[8px] flex items-center justify-center rounded-full font-bold">2</div>
+</div>
+<div class="flex-1">
+<h5 class="text-sm font-bold text-on-surface">Riya Patel</h5>
+<p class="text-[10px] text-on-surface-variant">AIR 45 • 2710 pts</p>
+</div>
+<span class="material-symbols-outlined text-green-500 text-sm">trending_up</span>
+</div>
+<!-- Top 3 -->
+<div class="flex items-center gap-4 px-3">
+<div class="relative">
+<img class="w-10 h-10 rounded-xl object-cover" data-alt="close-up of a smiling young male student with a tidy hairstyle" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDKSrvb4DH7dU54IrmjRT7fdxSt7EDaScYZ7BXD6yh5vXL9B5CjLE3qUFnRE_TVCft18YPKt4Hy2Jcoc5fB_NORJ0f2XwNV72ncdxRddWrso2BbFNxAkx2sf-XwV7agSddsVe57Zcp46sXjyr8i5IQJaRSLv_qdvJOVHOJYNIbvbCq1D8f1nPLDl98QXp_FeS5FWBD6bCWzAfBbZZkeRirz35QO2cK4KsVzGzfzF8MP5FNL3LLA-YGm8ORHLE_4Y4sJ2EwwFnziNxM"/>
+<div class="absolute -top-1 -right-1 w-5 h-5 bg-amber-600 text-white text-[8px] flex items-center justify-center rounded-full font-bold">3</div>
+</div>
+<div class="flex-1">
+<h5 class="text-sm font-bold text-on-surface">Ishaan Verma</h5>
+<p class="text-[10px] text-on-surface-variant">AIR 89 • 2650 pts</p>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-sm">horizontal_rule</span>
+</div>
+</div>
+<button class="w-full mt-8 py-3 text-sm font-bold text-primary hover:bg-primary/5 rounded-xl transition-colors">See Full Ranking</button>
+</div>
+<!-- Quick Action Card -->
+<div class="bg-surface-container rounded-3xl p-6 border border-dashed border-outline-variant/30">
+<h4 class="font-bold text-on-surface mb-2">Doubt Solving</h4>
+<p class="text-xs text-on-surface-variant mb-6 leading-relaxed">Stuck on a problem from your last mock test? Connect with an expert mentor now.</p>
+<div class="flex items-center -space-x-3 mb-6">
+<img class="w-8 h-8 rounded-full border-2 border-surface-container" data-alt="avatar of a female tutor" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxvGm5f2Rt161_zrgKXg4rLNJL8xk8x81AIU7eeLXhAka0h9gPtG33TiBvQvMtD2DTKKghP_18QtTPT91kFC6onaDg4aO72tRto4ILSLSiTJXWwadJsDC3F6iazMdJSt_k23Y3zQjyYJbQszmXUFJCh4MPDak__TtAyf5yNZiocnhx3YyUe41L9gIwKtu3X26WavAo5WITH-CA3zvqaem3xpKEsN6dUC0paNbz3RILYZ9G-Eey8PpjKfb0axhEhjflqLqs9BQX2Nk"/>
+<img class="w-8 h-8 rounded-full border-2 border-surface-container" data-alt="avatar of a professional male educator" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCw0KQ8gyWIAuAjmWxeb4v-iN9EKDtK3rxfTCAfsjmRyYWEtj-gZitaS9bpJx_K3egY8vuXhGZAsaljYG-8ZdXmRydy5zdCIHhB-TLVHeP-GWClLY9If7q5Lz96Dkou6QRnD_84559HCrb8psj4gJXhQVg-_D3Y4a8RMXsWVX36-RnCPkcm9_KU2PnYEsYHqN3weSyTEgn_nrwA6MxghC06q4_3tJ4dYM81rB5lXejRhA7QsgOhi1P91mOdldxCA0j7U_uMLEJortk"/>
+<img class="w-8 h-8 rounded-full border-2 border-surface-container" data-alt="avatar of a smiling woman in professional attire" src="https://lh3.googleusercontent.com/aida-public/AB6AXuApByc9ruII3S7taIg82CoJqnxEGyVKvSz_IXwWSo-R67DIsfEEjy_Qu8fH-ZJdpiqDAXDPVo1Hgo4FimdGkrg1o53z2MfbfVlHWJpT6j5GK363b0-g-lLaC-on2nJSPOsE0vlxFz1jboLGehgwO54CgPWa8rOja29kLX734md1pfQMb91u-942tP8kFkrrf0Z4wgZbpCwlbIi1OMXe4DHJIRnXD0y7em_jyvwQtsY2A2idoHHNjfKi7iT_iiS8tCUZIoJJ-X3aXOI"/>
+<div class="w-8 h-8 rounded-full bg-primary-container text-[8px] flex items-center justify-center text-white border-2 border-surface-container">+12</div>
+</div>
+<button class="w-full py-4 bg-primary text-white font-bold rounded-2xl flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">forum</span>
+                        Ask a Mentor
+                    </button>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-2 bg-white/85 dark:bg-slate-900/85 backdrop-blur-xl shadow-[0px_-8px_24px_rgba(25,28,29,0.06)] rounded-t-3xl border-t border-slate-200/20">
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-5 py-2 hover:text-[#1B3A6B] active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-inter text-[10px] font-medium tracking-tight mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-[#FE932C]/10 text-[#904D00] dark:text-amber-500 rounded-2xl px-5 py-2 active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">edit_note</span>
+<span class="font-inter text-[10px] font-medium tracking-tight mt-1">Tests</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-5 py-2 hover:text-[#1B3A6B] active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">leaderboard</span>
+<span class="font-inter text-[10px] font-medium tracking-tight mt-1">Analysis</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-5 py-2 hover:text-[#1B3A6B] active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-inter text-[10px] font-medium tracking-tight mt-1">Profile</span>
+</a>
+</nav>
+<!-- Contextual FAB (Only for Main Practice Hub) -->
+<button class="fixed bottom-28 right-6 w-14 h-14 bg-secondary text-white rounded-full shadow-2xl flex items-center justify-center active:scale-95 transition-transform">
+<span class="material-symbols-outlined">add_task</span>
+</button>
+</body></html>

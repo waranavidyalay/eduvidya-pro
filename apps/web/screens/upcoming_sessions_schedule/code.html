@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Upcoming Sessions | Digital Gurukul</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700;800&amp;family=Work+Sans:wght@400;500;600&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-secondary-fixed": "#2f1500",
+                        "tertiary-fixed-dim": "#fcb87d",
+                        "secondary-container": "#fe932c",
+                        "on-secondary-container": "#663500",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed-dim": "#ffb77d",
+                        "on-tertiary-fixed": "#2e1500",
+                        "on-primary-container": "#89a5dd",
+                        "surface-container-high": "#e7e8e9",
+                        "on-tertiary-container": "#d7985f",
+                        "on-primary-fixed": "#001a40",
+                        "inverse-surface": "#2e3132",
+                        "surface-container-highest": "#e1e3e4",
+                        "secondary": "#904d00",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#693c0a",
+                        "primary-fixed-dim": "#acc7ff",
+                        "on-surface": "#191c1d",
+                        "background": "#f8f9fa",
+                        "surface-dim": "#d9dadb",
+                        "on-primary-fixed-variant": "#294678",
+                        "tertiary": "#3c1e00",
+                        "error": "#ba1a1a",
+                        "on-primary": "#ffffff",
+                        "surface-container-low": "#f3f4f5",
+                        "outline": "#747780",
+                        "on-secondary": "#ffffff",
+                        "surface-bright": "#f8f9fa",
+                        "secondary-fixed": "#ffdcc3",
+                        "tertiary-fixed": "#ffdcc1",
+                        "primary": "#002452",
+                        "on-error": "#ffffff",
+                        "on-background": "#191c1d",
+                        "primary-container": "#1b3a6b",
+                        "inverse-primary": "#acc7ff",
+                        "outline-variant": "#c4c6d0",
+                        "on-surface-variant": "#44474f",
+                        "tertiary-container": "#5b3000",
+                        "surface-tint": "#425e91",
+                        "primary-fixed": "#d7e2ff",
+                        "inverse-on-surface": "#f0f1f2",
+                        "surface-variant": "#e1e3e4",
+                        "error-container": "#ffdad6",
+                        "surface-container": "#edeeef",
+                        "on-secondary-fixed-variant": "#6e3900",
+                        "surface": "#f8f9fa",
+                        "on-error-container": "#93000a"
+                    },
+                    fontFamily: {
+                        "headline": ["Public Sans"],
+                        "body": ["Work Sans"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .tonal-shift-only {
+            background-color: #F3F4F5;
+        }
+        body {
+            font-family: 'Work Sans', sans-serif;
+            background-color: #f8f9fa;
+        }
+    </style>
+</head>
+<body class="text-on-surface">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-slate-50/85 backdrop-blur-md shadow-sm flex justify-between items-center px-6 h-16 w-full">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold text-[#1B3A6B] font-['Public_Sans']">Digital Gurukul</span>
+<div class="hidden md:flex gap-6 items-center">
+<a class="font-['Public_Sans'] font-semibold text-slate-600 hover:text-[#904D00] transition-colors" href="#">Dashboard</a>
+<a class="font-['Public_Sans'] font-semibold text-[#1B3A6B] border-b-2 border-[#904D00] transition-colors" href="#">Sessions</a>
+<a class="font-['Public_Sans'] font-semibold text-slate-600 hover:text-[#904D00] transition-colors" href="#">Resources</a>
+<a class="font-['Public_Sans'] font-semibold text-slate-600 hover:text-[#904D00] transition-colors" href="#">Reports</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="pl-10 pr-4 py-1.5 bg-surface-container-low rounded-md border-none focus:ring-2 focus:ring-primary text-sm w-64" placeholder="Search sessions..." type="text"/>
+</div>
+<button class="p-2 text-slate-600 hover:bg-slate-100 rounded-full transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="flex items-center gap-2 pl-2 border-l border-outline-variant/20">
+<img alt="Tutor Profile Avatar" class="w-8 h-8 rounded-full object-cover" data-alt="professional portrait of a middle-aged academic man with glasses smiling warmly in a library setting with soft focus books" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAw-tXIxIabpjRHekvFqA4pqp0tP1xZDE7i4BzEHh5rCV7N7LA4ncvGLMqlSRhVszjujvGZHI9Le-dugxRt0EEmGPLBkAVQPOrZjCjeB9NeEVE9QGhcDVotqtxk9S6momMaeqOe5DoB1DOoznHYbuc6DNm8zq5Du6aNnAWoLkToV2AwxrHVc9UyeSa7KTyN6PraxodnEnTAqvMvfAdv6LyXpxspdrLE8P5lUFGGDpf2q1sfm1tp_1NQLBoB37E12r_oDelXfIv48lc"/>
+<span class="material-symbols-outlined text-slate-600 cursor-pointer">arrow_drop_down</span>
+</div>
+</div>
+</nav>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-16 h-[calc(100vh-64px)] w-64 bg-[#F3F4F5] flex flex-col pt-4 font-['Public_Sans'] text-sm z-40 hidden md:flex">
+<div class="px-6 mb-6">
+<h2 class="text-[#1B3A6B] font-bold uppercase tracking-wider text-xs">Filters</h2>
+<p class="text-slate-500 text-xs">Subject Selection</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 text-slate-600 px-4 py-3 hover:bg-slate-200 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+<span>All Sessions</span>
+</a>
+<a class="flex items-center gap-3 bg-white text-[#904D00] font-bold rounded-l-full ml-2 shadow-sm px-4 py-3" href="#">
+<span class="material-symbols-outlined" data-icon="functions">functions</span>
+<span>Mathematics</span>
+</a>
+<a class="flex items-center gap-3 text-slate-600 px-4 py-3 hover:bg-slate-200 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="biotech">biotech</span>
+<span>Science</span>
+</a>
+<a class="flex items-center gap-3 text-slate-600 px-4 py-3 hover:bg-slate-200 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="translate">translate</span>
+<span>Language Arts</span>
+</a>
+<a class="flex items-center gap-3 text-slate-600 px-4 py-3 hover:bg-slate-200 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="history_edu">history_edu</span>
+<span>History</span>
+</a>
+</nav>
+<div class="p-6 border-t border-outline-variant/10">
+<button class="w-full bg-secondary text-on-secondary py-2.5 rounded-md font-semibold text-xs shadow-sm hover:opacity-90 transition-opacity">
+                Apply Date Range
+            </button>
+</div>
+<div class="mt-auto pb-6 space-y-1">
+<a class="flex items-center gap-3 text-slate-600 px-4 py-3 hover:bg-slate-200 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span>Settings</span>
+</a>
+<a class="flex items-center gap-3 text-slate-600 px-4 py-3 hover:bg-slate-200 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+<span>Support</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="md:ml-64 pt-24 px-6 pb-12 min-h-screen">
+<div class="max-w-6xl mx-auto">
+<!-- Header Section -->
+<header class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+<div>
+<h1 class="text-3xl font-extrabold text-primary font-headline tracking-tight">Upcoming Sessions</h1>
+<p class="text-on-surface-variant font-body mt-1">Manage your scholarly calendar and join active learning modules.</p>
+</div>
+<div class="flex items-center gap-4">
+<div class="bg-surface-container-low p-4 rounded-xl flex items-center gap-4">
+<div class="text-center px-4 border-r border-outline-variant/30">
+<p class="text-[0.65rem] uppercase font-bold text-outline tracking-widest">Sessions</p>
+<p class="text-2xl font-bold text-primary">12</p>
+</div>
+<div class="text-center px-4">
+<p class="text-[0.65rem] uppercase font-bold text-outline tracking-widest">Hours</p>
+<p class="text-2xl font-bold text-secondary">18.5</p>
+</div>
+</div>
+</div>
+</header>
+<!-- Date Selector (Editorial Layout) -->
+<section class="mb-10 flex items-center gap-4 overflow-x-auto pb-2 no-scrollbar">
+<button class="px-6 py-2 rounded-full bg-primary text-on-primary font-semibold text-sm whitespace-nowrap">Today</button>
+<button class="px-6 py-2 rounded-full bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high font-semibold text-sm transition-colors whitespace-nowrap">This Week</button>
+<button class="px-6 py-2 rounded-full bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high font-semibold text-sm transition-colors whitespace-nowrap">Next Week</button>
+<button class="px-6 py-2 rounded-full bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high font-semibold text-sm transition-colors whitespace-nowrap">This Month</button>
+</section>
+<!-- Session Schedule (Asymmetric Bento-ish List) -->
+<div class="space-y-6">
+<!-- Group Title -->
+<h3 class="flex items-center gap-3 text-sm font-bold text-outline uppercase tracking-widest">
+<span>Thursday, Oct 24</span>
+<span class="h-px flex-1 bg-outline-variant/20"></span>
+</h3>
+<!-- Active Session Card (Highlighted) -->
+<div class="relative group bg-surface-container-lowest rounded-xl p-1 shadow-sm overflow-hidden transition-all duration-300 hover:shadow-md">
+<div class="absolute inset-y-0 left-0 w-1.5 bg-secondary-container"></div>
+<div class="flex flex-col md:flex-row md:items-center gap-6 p-5">
+<div class="flex-shrink-0 w-24">
+<p class="text-lg font-bold text-primary">14:00</p>
+<p class="text-xs text-outline font-label">60 Mins</p>
+</div>
+<div class="flex-1">
+<div class="flex items-center gap-2 mb-1">
+<span class="bg-secondary/10 text-secondary text-[10px] px-2 py-0.5 rounded font-bold uppercase tracking-wider">In Progress</span>
+<span class="text-xs text-on-surface-variant">Maharashtra SSC • Class 10</span>
+</div>
+<h4 class="text-xl font-bold text-primary font-headline">Advanced Calculus &amp; Integration</h4>
+<div class="flex items-center gap-2 mt-2">
+<img alt="Student Avatar" class="w-6 h-6 rounded-full object-cover" data-alt="portrait of a focused teenage girl with dark hair tied back, wearing a school uniform, neutral classroom background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBMRTz1O95tcPYZD0BOUACVy-TuJkc-dtb2BWl854oD9ZDnmH_kXRm-_t_C15tkAQFqyi6N-ALBa_JekNLAC77FNnf55xWaGlHBffx4A_AqgPfVW9P_HLY4iNF5oZdCxxrD8G6Xqz47_3a2dYKfATSRpccPzYOxenf1JKD-S70L7nDHGC4al1tTwhHrYTZsyyVIZdYhlkjzNpuoFpEoUkFAdvqwKq0ZR5KTqaA0p7fJjHTiF89Tp5OhIOhe8RYpinCnJsaj8FqAJGo"/>
+<span class="text-sm font-medium text-on-surface">Student: Anjali Sharma</span>
+</div>
+</div>
+<div class="flex-shrink-0">
+<button class="bg-secondary text-on-secondary px-8 py-3 rounded-md font-bold flex items-center gap-2 shadow-sm hover:scale-[1.02] transition-transform">
+<span class="material-symbols-outlined text-sm">videocam</span>
+                                Join Session
+                            </button>
+</div>
+</div>
+</div>
+<!-- Upcoming Session Card -->
+<div class="bg-surface-container-low/50 border border-outline-variant/10 rounded-xl p-1 transition-all duration-300 hover:bg-surface-container-low">
+<div class="flex flex-col md:flex-row md:items-center gap-6 p-5">
+<div class="flex-shrink-0 w-24">
+<p class="text-lg font-bold text-on-surface-variant">16:30</p>
+<p class="text-xs text-outline font-label">45 Mins</p>
+</div>
+<div class="flex-1">
+<div class="flex items-center gap-2 mb-1">
+<span class="bg-primary/5 text-primary text-[10px] px-2 py-0.5 rounded font-bold uppercase tracking-wider">Starts in 2H</span>
+<span class="text-xs text-on-surface-variant">CBSE • Class 12</span>
+</div>
+<h4 class="text-xl font-semibold text-primary font-headline">Organic Chemistry: Carbon Compounds</h4>
+<div class="flex items-center gap-2 mt-2">
+<img alt="Student Avatar" class="w-6 h-6 rounded-full object-cover" data-alt="happy young man with short dark hair and glasses, wearing a casual blue shirt, soft natural indoor lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD3c_ByYmi0-ZnIlaEePsYuLLL6iIZNY-EMVUJb9zy5ptyVK-z6xtuhwY8Z6LT8b2kRN3BRX15tP3qlYatqE-RDoixr1n4OewSJzbFN4xZsrkublof0R33OuUn-RLgrkgdqz4gvymcqCi_KjuHD3ZXD8bWr7ejsfRE2Itk7j4o80NQVgAzGSag8CzAwkbPBbengPhu5suFS6UqzjGtZRV9IYelIgzQPdmHEBBOtRE0jwah2rBOGUW4CedjkDXw1L98qJjOObVoaEV4"/>
+<span class="text-sm font-medium text-on-surface">Student: Rohan Mehra</span>
+</div>
+</div>
+<div class="flex-shrink-0">
+<button class="text-primary font-bold px-6 py-2 border border-outline-variant/20 rounded-md hover:bg-white transition-colors">
+                                View Materials
+                            </button>
+</div>
+</div>
+</div>
+<!-- Group Title -->
+<h3 class="flex items-center gap-3 text-sm font-bold text-outline uppercase tracking-widest pt-4">
+<span>Friday, Oct 25</span>
+<span class="h-px flex-1 bg-outline-variant/20"></span>
+</h3>
+<!-- Rescheduled Session Card -->
+<div class="bg-surface-container-lowest rounded-xl p-1 shadow-sm opacity-80 border-l-4 border-error/30 transition-all duration-300">
+<div class="flex flex-col md:flex-row md:items-center gap-6 p-5">
+<div class="flex-shrink-0 w-24">
+<p class="text-lg font-bold text-outline line-through">09:00</p>
+<p class="text-xs text-error font-bold font-label">Rescheduled</p>
+</div>
+<div class="flex-1">
+<div class="flex items-center gap-2 mb-1">
+<span class="bg-error/10 text-error text-[10px] px-2 py-0.5 rounded font-bold uppercase tracking-wider">New Time: 11:30</span>
+<span class="text-xs text-on-surface-variant">ICSE • Grade 9</span>
+</div>
+<h4 class="text-xl font-semibold text-on-surface-variant font-headline">British Literature: Romantic Era</h4>
+<div class="flex items-center gap-2 mt-2">
+<img alt="Student Avatar" class="w-6 h-6 rounded-full object-cover" data-alt="portrait of a young girl with curly hair, thoughtful expression, wearing a school blazer, soft window light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDc_DFk4pw-shCSBafO5RlbmDddyh0XAqrQXHAma1SYSCdLNUaa_NKEpUIvQRLhlqMY2jHoFRPwGH6dx1VotQvlwwGtcn7HbKg2vHvHEJYt9dhzcruyCI4mvZzP4b6rllCLvTbiQfI8Nf4kIkvszZzBCvvOvk9P1VnSHQGT2jKbMCz7EXiwLN9La65rBKi_czyZQm_GW5hDrd-McUAJV4AanEgWlgp6oVxGEsEgcvnZyNKKceibliIq2ak4stKEGRUvOlSGmOs-Eks"/>
+<span class="text-sm font-medium text-on-surface">Student: Priya Verma</span>
+</div>
+</div>
+<div class="flex-shrink-0">
+<button class="text-outline-variant material-symbols-outlined p-2 hover:text-primary transition-colors">more_vert</button>
+</div>
+</div>
+</div>
+<!-- Regular Session Card -->
+<div class="bg-surface-container-low/50 border border-outline-variant/10 rounded-xl p-1 transition-all duration-300 hover:bg-surface-container-low">
+<div class="flex flex-col md:flex-row md:items-center gap-6 p-5">
+<div class="flex-shrink-0 w-24">
+<p class="text-lg font-bold text-on-surface-variant">15:00</p>
+<p class="text-xs text-outline font-label">90 Mins</p>
+</div>
+<div class="flex-1">
+<div class="flex items-center gap-2 mb-1">
+<span class="text-xs text-on-surface-variant">Maharashtra SSC • Class 10</span>
+</div>
+<h4 class="text-xl font-semibold text-primary font-headline">History: The Indian Freedom Struggle</h4>
+<div class="flex items-center gap-2 mt-2">
+<img alt="Student Avatar" class="w-6 h-6 rounded-full object-cover" data-alt="serious-looking teenage boy with short black hair, wearing a white school shirt, blurred library background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA8MeCD5gflblK43bFK60LiwfXUwsMNj2n7R2TOCGwGw2FVr7Kj4R6TJAgnnvz565ziW-NfYphD2x6vpQG-6BqnB819FDHnjDlpexAME5B79WrfA_awq8DnDqB1_JECKBuYa_QXs19stojtL4bhUf4Z7Zd3CF-FcOgDjjsHors0s6scPSYKxAtK5FIiURg2Ud1W_uP5lKHKXU-DLd0Te9G-bdPDIS4BPUBujn5dCv8NP5miz864lcDkX00-qpp0ffnFyglcOcvC_EU"/>
+<span class="text-sm font-medium text-on-surface">Student: Vikram Rao</span>
+</div>
+</div>
+<div class="flex-shrink-0">
+<button class="text-primary font-bold px-6 py-2 border border-outline-variant/20 rounded-md hover:bg-white transition-colors">
+                                View Materials
+                            </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Empty State / Load More (Subtle) -->
+<div class="mt-12 text-center">
+<button class="text-primary font-bold text-sm flex items-center gap-2 mx-auto hover:underline">
+<span>Load more sessions from your archive</span>
+<span class="material-symbols-outlined text-sm">expand_more</span>
+</button>
+</div>
+</div>
+</main>
+<!-- FAB (Suppressed as per rules for Details/Settings, but this is a Dashboard-level view) -->
+<button class="fixed bottom-8 right-8 bg-primary-container text-white w-14 h-14 rounded-full shadow-lg flex items-center justify-center hover:scale-110 transition-transform z-50">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">add</span>
+</button>
+</body></html>

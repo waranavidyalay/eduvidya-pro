@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EduVidya Pro - Student Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700;800;900&amp;family=Work+Sans:wght@300;400;500;600&amp;family=Inter:wght@400;500;600&amp;family=Noto+Sans+Devanagari:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-container-high": "#e7e8e9",
+              "surface-container-lowest": "#ffffff",
+              "on-surface-variant": "#44474f",
+              "background": "#f8f9fa",
+              "tertiary-fixed-dim": "#fcb87d",
+              "inverse-primary": "#acc7ff",
+              "error-container": "#ffdad6",
+              "tertiary": "#3c1e00",
+              "secondary-container": "#fe932c",
+              "primary-container": "#1b3a6b",
+              "tertiary-container": "#5b3000",
+              "on-tertiary-fixed-variant": "#693c0a",
+              "on-primary-fixed": "#001a40",
+              "surface-dim": "#d9dadb",
+              "surface-variant": "#e1e3e4",
+              "surface-container-highest": "#e1e3e4",
+              "surface-container": "#edeeef",
+              "primary": "#002452",
+              "error": "#ba1a1a",
+              "inverse-on-surface": "#f0f1f2",
+              "on-secondary-container": "#663500",
+              "secondary-fixed": "#ffdcc3",
+              "on-primary-container": "#89a5dd",
+              "on-error": "#ffffff",
+              "outline": "#747780",
+              "primary-fixed": "#d7e2ff",
+              "on-background": "#191c1d",
+              "on-surface": "#191c1d",
+              "surface-bright": "#f8f9fa",
+              "inverse-surface": "#2e3132",
+              "surface-container-low": "#f3f4f5",
+              "surface": "#f8f9fa",
+              "on-error-container": "#93000a",
+              "on-primary-fixed-variant": "#294678",
+              "secondary": "#904d00",
+              "on-tertiary": "#ffffff",
+              "on-tertiary-fixed": "#2e1500",
+              "secondary-fixed-dim": "#ffb77d",
+              "on-secondary": "#ffffff",
+              "on-secondary-fixed-variant": "#6e3900",
+              "primary-fixed-dim": "#acc7ff",
+              "on-tertiary-container": "#d7985f",
+              "on-primary": "#ffffff",
+              "surface-tint": "#425e91",
+              "outline-variant": "#c4c6d0",
+              "tertiary-fixed": "#ffdcc1",
+              "on-secondary-fixed": "#2f1500"
+            },
+            fontFamily: {
+              "headline": ["Public Sans"],
+              "body": ["Work Sans"],
+              "label": ["Inter"],
+              "devanagari": ["Noto Sans Devanagari"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .vidyabot-gradient {
+            background: linear-gradient(135deg, #002452 0%, #1b3a6b 100%);
+        }
+        .glass-nav {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface font-body text-on-surface antialiased pb-24">
+<!-- TopAppBar -->
+<header class="bg-[#F8F9FA] dark:bg-slate-900 docked full-width top-0 z-50 flex justify-between items-center w-full px-6 py-4 max-w-full sticky">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center overflow-hidden ring-2 ring-surface-container">
+<img alt="User Profile photo" class="w-full h-full object-cover" data-alt="Close up portrait of a smiling young Indian male student in a library setting with warm natural light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAMdewFbtwceXjGLOx5bjspamstrDPKDMDcnAW6yPjkyNaHdkxEsfuoygxSiV7FQyAhXh87ezfa27MJNgUkF9N4sTvMbSINkUR2VGvC-2cewcH2Sk4c7vzTm_XbqdPRTs1wR4tHRuqASmyihOoaqWSRgn7F9OZodpn-nYDW_0sg-z5r-vf0va0jutUZnyYLFelfqzMTOJAEm4CRKoIkPebjbD5xW9J1AxiuQ3R4o0xMnwhWQkarqRvs0nGDUH-PUHV9mCNDvnF62Cw"/>
+</div>
+<span class="font-['Public_Sans'] font-bold text-2xl tracking-tight text-[#1B3A6B] dark:text-blue-400">EduVidya Pro</span>
+</div>
+<button class="bg-surface-container-low px-4 py-2 rounded-xl text-primary font-bold hover:bg-slate-100 transition-colors active:scale-95 duration-150">
+            मराठी
+        </button>
+</header>
+<main class="max-w-7xl mx-auto px-6 pt-6">
+<!-- Welcome Section -->
+<section class="mb-8">
+<h1 class="font-headline font-black text-4xl text-primary tracking-tight mb-2">Welcome back, Rahul!</h1>
+<p class="text-on-surface-variant font-medium text-lg">You're on a <span class="text-secondary font-bold">5-day streak</span>. Keep going! 🔥</p>
+</section>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+<!-- Progress Tracker (Bento Main) -->
+<div class="md:col-span-8 bg-surface-container-lowest rounded-xl p-6 shadow-sm flex flex-col justify-between min-h-[320px]">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h2 class="font-headline font-bold text-xl text-primary mb-1">Weekly Learning Progress</h2>
+<p class="text-label text-xs uppercase tracking-widest text-on-surface-variant">XP earned this week</p>
+</div>
+<span class="text-secondary font-bold text-2xl">1,240 XP</span>
+</div>
+<!-- Custom Progress Visualization -->
+<div class="flex items-end justify-between h-32 gap-3 mb-6 px-2">
+<div class="flex flex-col items-center gap-2 flex-1">
+<div class="w-full bg-surface-container rounded-t-lg h-[40%]"></div>
+<span class="text-[10px] font-label text-outline uppercase">Mon</span>
+</div>
+<div class="flex flex-col items-center gap-2 flex-1">
+<div class="w-full bg-surface-container rounded-t-lg h-[65%]"></div>
+<span class="text-[10px] font-label text-outline uppercase">Tue</span>
+</div>
+<div class="flex flex-col items-center gap-2 flex-1">
+<div class="w-full bg-secondary rounded-t-lg h-[90%]"></div>
+<span class="text-[10px] font-label text-secondary font-bold uppercase">Wed</span>
+</div>
+<div class="flex flex-col items-center gap-2 flex-1">
+<div class="w-full bg-surface-container rounded-t-lg h-[55%]"></div>
+<span class="text-[10px] font-label text-outline uppercase">Thu</span>
+</div>
+<div class="flex flex-col items-center gap-2 flex-1">
+<div class="w-full bg-surface-container-high rounded-t-lg h-[20%]"></div>
+<span class="text-[10px] font-label text-outline uppercase">Fri</span>
+</div>
+<div class="flex flex-col items-center gap-2 flex-1">
+<div class="w-full bg-surface-container-high rounded-t-lg h-[15%]"></div>
+<span class="text-[10px] font-label text-outline uppercase">Sat</span>
+</div>
+<div class="flex flex-col items-center gap-2 flex-1">
+<div class="w-full bg-surface-container-high rounded-t-lg h-[10%]"></div>
+<span class="text-[10px] font-label text-outline uppercase">Sun</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-surface-container-low p-4 rounded-xl flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-primary-container/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">play_circle</span>
+</div>
+<div>
+<p class="text-xs text-outline font-label uppercase">Lessons</p>
+<p class="font-bold text-primary">12/20</p>
+</div>
+</div>
+<div class="bg-surface-container-low p-4 rounded-xl flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-secondary-container/10 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">timer</span>
+</div>
+<div>
+<p class="text-xs text-outline font-label uppercase">Hours</p>
+<p class="font-bold text-primary">8.5 hrs</p>
+</div>
+</div>
+</div>
+</div>
+<!-- VidyaBot AI Access (Bento Side) -->
+<div class="md:col-span-4 vidyabot-gradient rounded-xl p-6 text-white flex flex-col items-center justify-center text-center shadow-lg relative overflow-hidden">
+<div class="absolute -top-4 -right-4 w-32 h-32 bg-white/10 rounded-full blur-3xl"></div>
+<div class="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mb-6 ring-4 ring-white/10">
+<span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+</div>
+<h3 class="font-headline font-bold text-2xl mb-2">Need Help?</h3>
+<p class="text-on-primary-container text-sm mb-8 leading-relaxed">Ask VidyaBot about any topic in Physics, Chemistry or Math.</p>
+<button class="w-full bg-secondary py-4 rounded-xl font-bold text-white shadow-xl hover:scale-[1.02] active:scale-95 transition-all">
+                    Ask VidyaBot
+                </button>
+</div>
+<!-- Upcoming Sessions -->
+<div class="md:col-span-12 lg:col-span-7">
+<div class="flex justify-between items-end mb-4">
+<h2 class="font-headline font-bold text-2xl text-primary">Upcoming Sessions</h2>
+<button class="text-primary font-semibold text-sm">View Calendar</button>
+</div>
+<div class="space-y-4">
+<!-- Session Card 1 -->
+<div class="bg-surface-container-lowest p-5 rounded-xl flex items-center gap-4 hover:shadow-md transition-shadow">
+<div class="w-14 h-14 rounded-xl bg-surface-container overflow-hidden">
+<img alt="Tutor 1" class="w-full h-full object-cover" data-alt="Professional headshot of a female Indian academic tutor with glasses in a modern office" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCiuLZUuClxAUqqMJ88FndakUl3kMk52fApG2rgFglSuAaKWhXYlurYGpPwJqF8gGThBPz2dzcX-AuCSIUJBSD2npbVs8izY4Jy4i2ZgPb1-ZCOZuzc9xZXmE2A9wLuNIcDz3ApNxV-OlMnOMyJYew0Ov9ybBOUQJrtdG8qO1-jInYgWLXZ3gV8wU_-tacKLMg8rG3ni53p1hz3y9dOp30wvOSkqT4IrEo7PhjZacOuxt8x7rXrU9lRswzrVEe1bAWYg5edMekhZig"/>
+</div>
+<div class="flex-1">
+<h4 class="font-bold text-primary text-lg">Dr. Ananya Sharma</h4>
+<p class="text-sm text-on-surface-variant">Advanced Calculus • CBSE Grade 12</p>
+</div>
+<div class="text-right">
+<p class="font-bold text-secondary text-lg">Today</p>
+<p class="text-sm text-outline">04:30 PM</p>
+</div>
+</div>
+<!-- Session Card 2 -->
+<div class="bg-surface-container-lowest p-5 rounded-xl flex items-center gap-4 hover:shadow-md transition-shadow">
+<div class="w-14 h-14 rounded-xl bg-surface-container overflow-hidden">
+<img alt="Tutor 2" class="w-full h-full object-cover" data-alt="Mature male professor smiling warmly, wearing a formal shirt, professional background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7FtVNAE8C48UYStXl11GChJR7t2EIdEt4hqq_JfqHK4b4GhEm7Rt3xRlctpVvKg-OF3-X1DTE8x5fs3aK_cFQ_7LZNjEo9PDycTShoqEiuKcRIMHWASbGZQvqJcGRcWdCv6cUw9qPMRKpuZseNHqzusfVO_YpVqhp1Il_IOIVUvFBjCUZGbrIFR4kude5Nkwl9WGoVCmZHySUBX1Pd4u02rD_XOwyHHufCBpVJug0dIm4TTEq-UKXrlLWW-gnQqdrIuikB3Vetuw"/>
+</div>
+<div class="flex-1">
+<h4 class="font-bold text-primary text-lg">Prof. Rajesh Patil</h4>
+<p class="text-sm text-on-surface-variant">Organic Chemistry • JEE Foundation</p>
+</div>
+<div class="text-right">
+<p class="font-bold text-primary text-lg">Tomorrow</p>
+<p class="text-sm text-outline">10:00 AM</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Recommended Lessons -->
+<div class="md:col-span-12 lg:col-span-5">
+<h2 class="font-headline font-bold text-2xl text-primary mb-4">Focus Topics</h2>
+<div class="bg-surface-container-low rounded-xl p-6">
+<p class="text-on-surface-variant text-sm mb-6">Based on your recent practice tests, we recommend focusing on these:</p>
+<div class="space-y-6">
+<div class="flex items-start gap-4">
+<div class="w-24 h-16 rounded-lg bg-black relative overflow-hidden flex-shrink-0">
+<img alt="Video Thumbnail" class="w-full h-full object-cover opacity-80" data-alt="Abstract 3D scientific visualization of atoms and molecular structures with neon glows" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBhLB3FGnOEBpkffHAYSajwIg_ehZBVM06EjaMSHi3DkJNxVj1vAjpPw0dv28KsrLmcq5b60sFPoIc48YGrM3dWad--ENpvAqSda3v61lVyixS3Ewi0onWevfDQivnqonz7k2AMyJEkrb1U8b1-fqexfzvlGJ5HngSQ32xkidPfF0p1CpddTFAJCvrOJi8yh_7XH44vs75QYqN1tLSk10-5BrqnPhSNKQutGeSYFYPiSQFRymyCU_V3waxoJy52q9MzDFvx1Z00Ikg"/>
+<span class="material-symbols-outlined absolute inset-0 flex items-center justify-center text-white text-2xl">play_arrow</span>
+</div>
+<div>
+<h5 class="font-bold text-primary leading-tight mb-1">Atomic Structure Revisted</h5>
+<span class="text-[10px] bg-secondary/10 text-secondary px-2 py-0.5 rounded font-label uppercase font-bold tracking-tighter">SSC • Chemistry</span>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<div class="w-24 h-16 rounded-lg bg-black relative overflow-hidden flex-shrink-0">
+<img alt="Video Thumbnail" class="w-full h-full object-cover opacity-80" data-alt="Stylized mathematical formulas and geometric shapes floating on a dark navy background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCWh1sUjzFgdzcyCCtBF9zjpEZqTnhCtMmVQd4UOFG2_J7cSj75l6v2ie3CSR6kRBtXAEeoMQ3M7477Z3M-mVMSFQ9yspfr70kF91qcRJJQdbCAL7wb_xsh2Kkb6ebYs8DVeLS9QER9VIT24TI2pgQDyfhSFROz5bmVcWUvDbITTeYI2KXnK-BgECJ38_c5BXvNzs4DDKPrRM_TANE4MFtNwJNxniaAG3w7qYZzdkAS0Ehi4do_M5IB-jAfh4Atj4YGGeOo8kHawVQ"/>
+<span class="material-symbols-outlined absolute inset-0 flex items-center justify-center text-white text-2xl">play_arrow</span>
+</div>
+<div>
+<h5 class="font-bold text-primary leading-tight mb-1">Trigonometry Shortcuts</h5>
+<span class="text-[10px] bg-primary/10 text-primary px-2 py-0.5 rounded font-label uppercase font-bold tracking-tighter">CBSE • Mathematics</span>
+</div>
+</div>
+</div>
+<button class="w-full mt-6 py-3 border border-outline-variant/20 rounded-lg text-primary font-semibold hover:bg-white transition-colors">
+                        View All Recommendations
+                    </button>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="bg-white/85 dark:bg-slate-900/85 backdrop-blur-md fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-3 border-t border-slate-200/20 shadow-[0px_-8px_24px_rgba(25,28,29,0.06)] rounded-t-3xl">
+<!-- Home Active -->
+<a class="flex flex-col items-center justify-center bg-[#FE932C]/10 dark:bg-orange-500/10 text-[#904D00] dark:text-orange-300 rounded-2xl px-5 py-2 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-['Inter'] text-[11px] font-medium uppercase tracking-wider mt-1">Home</span>
+</a>
+<!-- Tutors -->
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-5 py-2 hover:text-[#1B3A6B] dark:hover:text-blue-300 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">school</span>
+<span class="font-['Inter'] text-[11px] font-medium uppercase tracking-wider mt-1">Tutors</span>
+</a>
+<!-- VidyaBot -->
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-5 py-2 hover:text-[#1B3A6B] dark:hover:text-blue-300 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">smart_toy</span>
+<span class="font-['Inter'] text-[11px] font-medium uppercase tracking-wider mt-1">VidyaBot</span>
+</a>
+<!-- Profile -->
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-5 py-2 hover:text-[#1B3A6B] dark:hover:text-blue-300 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-['Inter'] text-[11px] font-medium uppercase tracking-wider mt-1">Profile</span>
+</a>
+</nav>
+</body></html>

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Fee Payment - Aryan Sharma</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700;800&amp;family=Work+Sans:wght@400;500;600&amp;family=Inter:wght@400;600;700&amp;family=Noto+Sans+Devanagari:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "error": "#ba1a1a",
+              "on-secondary": "#ffffff",
+              "surface-bright": "#f8f9fa",
+              "secondary-container": "#fe932c",
+              "outline-variant": "#c4c6d0",
+              "tertiary-container": "#5b3000",
+              "surface-container-highest": "#e1e3e4",
+              "inverse-on-surface": "#f0f1f2",
+              "on-primary": "#ffffff",
+              "on-background": "#191c1d",
+              "on-secondary-container": "#663500",
+              "on-secondary-fixed-variant": "#6e3900",
+              "background": "#f8f9fa",
+              "primary-container": "#1b3a6b",
+              "inverse-surface": "#2e3132",
+              "on-primary-container": "#89a5dd",
+              "on-primary-fixed-variant": "#294678",
+              "primary-fixed-dim": "#acc7ff",
+              "surface-variant": "#e1e3e4",
+              "on-tertiary": "#ffffff",
+              "tertiary": "#3c1e00",
+              "secondary": "#904d00",
+              "on-primary-fixed": "#001a40",
+              "on-error": "#ffffff",
+              "tertiary-fixed-dim": "#fcb87d",
+              "surface-container-lowest": "#ffffff",
+              "secondary-fixed": "#ffdcc3",
+              "surface-container": "#edeeef",
+              "outline": "#747780",
+              "on-tertiary-fixed": "#2e1500",
+              "inverse-primary": "#acc7ff",
+              "on-secondary-fixed": "#2f1500",
+              "tertiary-fixed": "#ffdcc1",
+              "surface": "#f8f9fa",
+              "error-container": "#ffdad6",
+              "on-tertiary-container": "#d7985f",
+              "on-error-container": "#93000a",
+              "primary-fixed": "#d7e2ff",
+              "on-surface": "#191c1d",
+              "surface-tint": "#425e91",
+              "on-surface-variant": "#44474f",
+              "surface-dim": "#d9dadb",
+              "secondary-fixed-dim": "#ffb77d",
+              "surface-container-low": "#f3f4f5",
+              "on-tertiary-fixed-variant": "#693c0a",
+              "surface-container-high": "#e7e8e9",
+              "primary": "#002452"
+            },
+            fontFamily: {
+              "headline": ["Public Sans"],
+              "body": ["Work Sans"],
+              "label": ["Inter"],
+              "devanagari": ["Noto Sans Devanagari"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Work Sans', sans-serif; }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="flex items-center w-full px-4 h-16 sticky top-0 z-50 bg-[#F8F9FA] dark:bg-slate-900">
+<div class="flex items-center gap-4 w-full">
+<button class="hover:opacity-80 transition-opacity active:scale-95 duration-150 text-[#1B3A6B] dark:text-blue-400">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="font-['Public_Sans'] font-bold text-xl text-[#1B3A6B] dark:text-blue-400">Pay Fees</h1>
+</div>
+</header>
+<main class="px-6 py-4">
+<!-- Student Identity Section (Asymmetric Bento Style) -->
+<section class="grid grid-cols-1 gap-4 mb-8">
+<div class="bg-primary p-6 rounded-xl flex flex-col justify-between overflow-hidden relative min-h-[160px]">
+<div class="relative z-10">
+<p class="font-label text-xs uppercase tracking-widest text-on-primary-container mb-1 opacity-80">Student Profile</p>
+<h2 class="font-headline font-extrabold text-2xl text-on-primary">Aryan Sharma</h2>
+<p class="font-body text-on-primary-container font-medium">Grade 10 • Section A</p>
+</div>
+<div class="relative z-10 mt-4 flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary text-sm" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+<span class="font-label text-xs text-on-primary-container">Academic Year 2023-24</span>
+</div>
+<!-- Abstract Texture Decor -->
+<div class="absolute -right-8 -bottom-8 w-40 h-40 bg-primary-container rounded-full opacity-20 blur-3xl"></div>
+</div>
+</section>
+<!-- Fee Breakdown - Editorial Layout -->
+<section class="space-y-6">
+<div class="flex justify-between items-baseline mb-2">
+<h3 class="font-headline font-bold text-lg text-primary">Fee Breakdown</h3>
+<span class="font-devanagari text-sm text-on-surface-variant font-semibold">शुल्क विवरण</span>
+</div>
+<div class="space-y-4">
+<!-- Tuition Fee -->
+<div class="bg-surface-container-low p-5 rounded-xl flex justify-between items-center transition-all hover:bg-surface-container">
+<div>
+<p class="font-body font-semibold text-on-surface">Tuition Fee (Q3)</p>
+<p class="font-devanagari text-xs text-on-surface-variant">शिक्षण शुल्क</p>
+</div>
+<p class="font-headline font-bold text-primary">₹ 42,500</p>
+</div>
+<!-- Library Fee -->
+<div class="bg-surface-container-low p-5 rounded-xl flex justify-between items-center transition-all hover:bg-surface-container">
+<div>
+<p class="font-body font-semibold text-on-surface">Library Fee</p>
+<p class="font-devanagari text-xs text-on-surface-variant">पुस्तकालय शुल्क</p>
+</div>
+<p class="font-headline font-bold text-primary">₹ 1,200</p>
+</div>
+<!-- Lab Charges -->
+<div class="bg-surface-container-low p-5 rounded-xl flex justify-between items-center transition-all hover:bg-surface-container">
+<div>
+<p class="font-body font-semibold text-on-surface">Lab Charges</p>
+<p class="font-devanagari text-xs text-on-surface-variant">प्रयोगशाला शुल्क</p>
+</div>
+<p class="font-headline font-bold text-primary">₹ 2,800</p>
+</div>
+<!-- Late Fee (Asymmetric Highlight) -->
+<div class="bg-error-container/20 p-5 rounded-xl flex justify-between items-center border-l-4 border-error">
+<div>
+<p class="font-body font-semibold text-error">Late Fee</p>
+<p class="font-devanagari text-xs text-on-error-container">विलंब शुल्क</p>
+</div>
+<p class="font-headline font-bold text-error">₹ 500</p>
+</div>
+</div>
+</section>
+<!-- Total Amount Display -->
+<section class="mt-10 p-8 rounded-full bg-secondary/5 flex flex-col items-center justify-center text-center border border-secondary/10">
+<span class="font-label text-xs uppercase tracking-widest text-secondary font-bold mb-1">Total Payable Amount</span>
+<div class="flex items-center justify-center gap-1">
+<span class="text-2xl font-headline font-bold text-secondary">₹</span>
+<span class="text-5xl font-headline font-extrabold text-secondary tracking-tight">47,000</span>
+</div>
+<p class="font-devanagari text-sm text-secondary mt-2 font-medium">कुल देय राशि: सैंतालीस हजार रुपये मात्र</p>
+</section>
+<!-- Scholarly Note -->
+<div class="mt-8 flex gap-3 px-2">
+<span class="material-symbols-outlined text-outline text-lg">info</span>
+<p class="text-xs text-on-surface-variant leading-relaxed">
+                Fees once paid are non-refundable. Please ensure all details are correct before proceeding to the secure payment gateway. Digital receipts will be issued immediately.
+            </p>
+</div>
+</main>
+<!-- BottomNavBar as Execution Shell -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-8 pt-3 bg-white/85 dark:bg-slate-900/85 backdrop-blur-xl border-t border-[#C4C6D0]/20 shadow-[0px_-8px_24px_rgba(25,28,29,0.06)] rounded-t-2xl">
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-4 py-2 hover:brightness-110 transition-all active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined mb-1">lock</span>
+<span class="font-['Inter'] font-semibold text-xs tracking-wider uppercase">Secure Payment</span>
+</a>
+<button class="flex flex-col items-center justify-center bg-[#904D00] text-white rounded-md px-8 py-3 w-full mx-2 hover:brightness-110 transition-all active:scale-[0.98]">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-['Inter'] font-semibold text-xs tracking-wider uppercase">Pay Now</span>
+</div>
+</button>
+</nav>
+</body></html>

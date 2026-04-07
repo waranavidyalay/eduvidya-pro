@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Digital Gurukul - Goal Tracking</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700;800&amp;family=Work+Sans:wght@400;500;600&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary-fixed-dim": "#acc7ff",
+              "on-tertiary": "#ffffff",
+              "on-primary-container": "#89a5dd",
+              "surface-container": "#edeeef",
+              "secondary-container": "#fe932c",
+              "surface-dim": "#d9dadb",
+              "on-secondary-fixed-variant": "#6e3900",
+              "on-secondary-fixed": "#2f1500",
+              "on-primary-fixed-variant": "#294678",
+              "secondary-fixed-dim": "#ffb77d",
+              "on-secondary-container": "#663500",
+              "tertiary-container": "#5b3000",
+              "inverse-surface": "#2e3132",
+              "secondary-fixed": "#ffdcc3",
+              "on-primary-fixed": "#001a40",
+              "on-tertiary-container": "#d7985f",
+              "surface-bright": "#f8f9fa",
+              "surface-variant": "#e1e3e4",
+              "tertiary-fixed": "#ffdcc1",
+              "secondary": "#904d00",
+              "on-tertiary-fixed-variant": "#693c0a",
+              "inverse-on-surface": "#f0f1f2",
+              "surface-container-lowest": "#ffffff",
+              "outline-variant": "#c4c6d0",
+              "primary-fixed": "#d7e2ff",
+              "surface-container-high": "#e7e8e9",
+              "tertiary-fixed-dim": "#fcb87d",
+              "surface": "#f8f9fa",
+              "tertiary": "#3c1e00",
+              "on-surface-variant": "#44474f",
+              "outline": "#747780",
+              "on-secondary": "#ffffff",
+              "on-tertiary-fixed": "#2e1500",
+              "on-surface": "#191c1d",
+              "surface-container-highest": "#e1e3e4",
+              "primary": "#002452",
+              "surface-tint": "#425e91",
+              "inverse-primary": "#acc7ff",
+              "on-primary": "#ffffff",
+              "background": "#f8f9fa",
+              "on-error": "#ffffff",
+              "on-error-container": "#93000a",
+              "error-container": "#ffdad6",
+              "surface-container-low": "#f3f4f5",
+              "primary-container": "#1b3a6b",
+              "error": "#ba1a1a",
+              "on-background": "#191c1d"
+            },
+            fontFamily: {
+              "headline": ["Public Sans"],
+              "body": ["Work Sans"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .filled-icon {
+            font-variation-settings: 'FILL' 1;
+        }
+        .glass-header {
+            background: linear-gradient(135deg, #002452 0%, #1b3a6b 100%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface font-body text-on-surface">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky z-50 bg-[#F8F9FA] dark:bg-slate-950 flex justify-between items-center px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-surface-container-high">
+<img alt="Student Profile Avatar" class="w-full h-full object-cover" data-alt="close-up portrait of a smiling Indian student in a modern library setting with soft natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA26uuBv-o68sdX4B_gG_f83BCwSQeUrJ5SOO6-ZQ3urtO7ECTP2JQnCmLD7hU-mBwltGPSlV8VX6E6mryMVyMfvwOYUmAIiL0aTWbd2ZR5Mz_BkRh3yQc7tWbJO0zea_3IHklO2p1Y05CypH5fBmOL4MWCu1U0n-3IM3w3QOrYgyLrGG6LWNdyhadk4DGHMc9OtndlmNlRWqpdzJwd5_ldwekBsVSLLQnK9bInox13Q1lV65Wf6vqPwcgPB_bfljZfh8Zg1qM_4ZA"/>
+</div>
+<span class="text-xl font-bold text-[#1B3A6B] dark:text-blue-300 font-headline">Digital Gurukul</span>
+</div>
+<button class="p-2 text-slate-500 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-colors rounded-full active:scale-95 duration-150">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+</header>
+<main class="pb-24">
+<!-- Hero Section: Goal & Confidence -->
+<section class="mx-4 mt-4 p-6 glass-header rounded-xl text-on-primary relative overflow-hidden">
+<div class="relative z-10">
+<div class="flex justify-between items-start mb-4">
+<div>
+<span class="text-xs font-label uppercase tracking-widest text-on-primary/70">Main Objective</span>
+<h1 class="text-2xl font-bold font-headline text-white mt-1">Target: JEE Advanced 2026</h1>
+</div>
+<div class="bg-white/10 backdrop-blur-md p-3 rounded-full flex flex-col items-center">
+<span class="text-[10px] font-label text-white/80 uppercase">Confidence</span>
+<span class="text-lg font-bold text-secondary-container">84%</span>
+</div>
+</div>
+<div class="space-y-2 mt-6">
+<div class="flex justify-between text-sm text-white/90 font-medium">
+<span>Overall Progress</span>
+<span>62%</span>
+</div>
+<div class="w-full h-3 bg-white/20 rounded-full overflow-hidden">
+<div class="h-full bg-secondary-container rounded-full" style="width: 62%"></div>
+</div>
+</div>
+<div class="mt-6 flex gap-4 items-center">
+<div class="flex -space-x-2">
+<div class="w-8 h-8 rounded-full border-2 border-primary bg-surface-container flex items-center justify-center text-[10px] font-bold">AK</div>
+<div class="w-8 h-8 rounded-full border-2 border-primary bg-surface-container flex items-center justify-center text-[10px] font-bold">SJ</div>
+</div>
+<span class="text-xs text-white/70 italic">Ranked #14 in your study cohort</span>
+</div>
+</div>
+<!-- Decorative Grain/Texture -->
+<div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAAcujUsS0vBppXO9m-orv5BwWYBU9Wf330ygbIKJ2rHe5FnDoqSU1ZKxiy7Npty2EEVoVJPJwbb39S6FrM1bJ8bbcZWVt3UrVAi-DVk8t7LuFpz6LohQeITQSuGRh2OOY5MgEasdDTaV3h1lHQTnPWoeZgBEswTpurfIYxsNE76U5iZ0rhEYW4H3II0CV0FqtTv3lLrvczjqAAIAwnKSJ1TWiP99hMVUImzqRJknknqQHaTlCQRTBm7tdUbgZhd1Ufnfy3fkAOLrs');"></div>
+</section>
+<!-- VidyaBot Insights -->
+<section class="mx-4 mt-6">
+<div class="bg-surface-container-low p-4 rounded-xl flex items-start gap-4 border-l-4 border-secondary">
+<div class="mt-1">
+<span class="material-symbols-outlined text-secondary filled-icon" data-icon="smart_toy">smart_toy</span>
+</div>
+<div>
+<h3 class="font-bold text-primary font-headline text-sm">VidyaBot Insights</h3>
+<p class="text-xs text-on-surface-variant mt-1 leading-relaxed">
+                        "Your Physics score is peaking, but Thermodynamics needs focus this week to maintain your 2026 trajectory. Try the 15-min flash quiz!"
+                    </p>
+</div>
+</div>
+</section>
+<!-- Subject Mastery: Bento Layout -->
+<section class="mx-4 mt-8">
+<h2 class="text-lg font-bold font-headline text-primary mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary" data-icon="account_tree">account_tree</span>
+                Subject Mastery
+            </h2>
+<div class="grid grid-cols-2 gap-4">
+<!-- Physics -->
+<div class="bg-surface-container-lowest p-5 rounded-xl flex flex-col items-center justify-center text-center shadow-sm">
+<div class="relative w-16 h-16 mb-3">
+<svg class="w-full h-full transform -rotate-90">
+<circle class="text-secondary-container/20" cx="32" cy="32" fill="transparent" r="28" stroke="currentColor" stroke-width="6"></circle>
+<circle class="text-secondary" cx="32" cy="32" fill="transparent" r="28" stroke="currentColor" stroke-dasharray="175.9" stroke-dashoffset="44" stroke-width="6"></circle>
+</svg>
+<span class="absolute inset-0 flex items-center justify-center text-xs font-bold text-primary">75%</span>
+</div>
+<span class="text-sm font-semibold text-primary">Physics</span>
+<span class="text-[10px] text-on-surface-variant">Optics Mastery</span>
+</div>
+<!-- Chemistry -->
+<div class="bg-surface-container-lowest p-5 rounded-xl flex flex-col items-center justify-center text-center shadow-sm">
+<div class="relative w-16 h-16 mb-3">
+<svg class="w-full h-full transform -rotate-90">
+<circle class="text-secondary-container/20" cx="32" cy="32" fill="transparent" r="28" stroke="currentColor" stroke-width="6"></circle>
+<circle class="text-secondary" cx="32" cy="32" fill="transparent" r="28" stroke="currentColor" stroke-dasharray="175.9" stroke-dashoffset="88" stroke-width="6"></circle>
+</svg>
+<span class="absolute inset-0 flex items-center justify-center text-xs font-bold text-primary">50%</span>
+</div>
+<span class="text-sm font-semibold text-primary">Chemistry</span>
+<span class="text-[10px] text-on-surface-variant">Organic Bonds</span>
+</div>
+<!-- Mathematics (Spans 2 columns for asymmetric feel) -->
+<div class="col-span-2 bg-surface-container-lowest p-5 rounded-xl flex items-center justify-between shadow-sm border border-outline-variant/10">
+<div class="flex items-center gap-4">
+<div class="relative w-14 h-14">
+<svg class="w-full h-full transform -rotate-90">
+<circle class="text-secondary-container/20" cx="28" cy="28" fill="transparent" r="24" stroke="currentColor" stroke-width="5"></circle>
+<circle class="text-secondary" cx="28" cy="28" fill="transparent" r="24" stroke="currentColor" stroke-dasharray="150.8" stroke-dashoffset="15" stroke-width="5"></circle>
+</svg>
+<span class="absolute inset-0 flex items-center justify-center text-[10px] font-bold text-primary">90%</span>
+</div>
+<div>
+<span class="text-sm font-semibold text-primary block">Mathematics</span>
+<span class="text-[10px] text-on-surface-variant">Calculus &amp; Integration</span>
+</div>
+</div>
+<span class="bg-primary/5 text-primary text-[10px] font-bold px-2 py-1 rounded">EXPERT</span>
+</div>
+</div>
+</section>
+<!-- Daily Checklist -->
+<section class="mx-4 mt-8">
+<div class="flex justify-between items-end mb-4">
+<div>
+<h2 class="text-lg font-bold font-headline text-primary">Daily Checklist</h2>
+<p class="text-xs text-on-surface-variant">Complete to earn 500 XP</p>
+</div>
+<div class="flex items-center gap-1 text-secondary font-bold">
+<span class="material-symbols-outlined text-sm" data-icon="local_fire_department">local_fire_department</span>
+<span class="text-xs">12 Day Streak</span>
+</div>
+</div>
+<div class="space-y-3">
+<div class="flex items-center gap-3 bg-surface-container-lowest p-4 rounded-xl shadow-sm">
+<div class="w-6 h-6 rounded-md border-2 border-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary text-lg font-bold" data-icon="check">check</span>
+</div>
+<div class="flex-1">
+<span class="text-sm font-medium text-primary">Morning Formulas Review</span>
+</div>
+<span class="text-[10px] font-bold text-secondary">+100 XP</span>
+</div>
+<div class="flex items-center gap-3 bg-surface-container-lowest p-4 rounded-xl shadow-sm opacity-70">
+<div class="w-6 h-6 rounded-md border-2 border-outline-variant"></div>
+<div class="flex-1">
+<span class="text-sm font-medium text-primary">Attempt 15 Mock Questions</span>
+</div>
+<span class="text-[10px] font-bold text-on-surface-variant">+250 XP</span>
+</div>
+<div class="flex items-center gap-3 bg-surface-container-lowest p-4 rounded-xl shadow-sm opacity-70">
+<div class="w-6 h-6 rounded-md border-2 border-outline-variant"></div>
+<div class="flex-1">
+<span class="text-sm font-medium text-primary">Analyze Yesterday's Errors</span>
+</div>
+<span class="text-[10px] font-bold text-on-surface-variant">+150 XP</span>
+</div>
+</div>
+</section>
+<!-- Academic Roadmap -->
+<section class="mx-4 mt-8 mb-10">
+<h2 class="text-lg font-bold font-headline text-primary mb-6">Academic Roadmap</h2>
+<div class="relative ml-4 pl-8 border-l-2 border-outline-variant/30 space-y-10">
+<!-- Current Milestone -->
+<div class="relative">
+<div class="absolute -left-[41px] top-0 w-4 h-4 rounded-full bg-secondary border-4 border-surface ring-4 ring-secondary/20"></div>
+<div class="bg-surface-container-low p-4 rounded-xl">
+<span class="text-[10px] font-bold text-secondary uppercase tracking-wider">Current Phase</span>
+<h4 class="text-sm font-bold text-primary mt-1">Syllabus Completion (Class 11)</h4>
+<p class="text-xs text-on-surface-variant mt-1 italic">Target Date: Oct 2024</p>
+</div>
+</div>
+<!-- Future Milestone -->
+<div class="relative">
+<div class="absolute -left-[41px] top-0 w-4 h-4 rounded-full bg-outline-variant border-4 border-surface"></div>
+<div class="p-2 ml-2">
+<h4 class="text-sm font-bold text-on-surface-variant">Intensive Mock Series Phase 1</h4>
+<p class="text-[10px] text-on-surface-variant mt-1">Scheduled: Jan 2025</p>
+</div>
+</div>
+<!-- Final Milestone -->
+<div class="relative">
+<div class="absolute -left-[41px] top-0 w-4 h-4 rounded-full bg-outline-variant border-4 border-surface"></div>
+<div class="p-2 ml-2">
+<h4 class="text-sm font-bold text-on-surface-variant">JEE Main Session 1</h4>
+<p class="text-[10px] text-on-surface-variant mt-1">Scheduled: Jan 2026</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-4 pt-2 bg-[#FFFFFF]/85 dark:bg-slate-900/85 backdrop-blur-md shadow-[0px_-4px_12px_rgba(25,28,29,0.04)] border-t border-[#C4C6D0]/20">
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-5 py-1.5 transition-all duration-300 ease-in-out active:scale-90 hover:text-[#1B3A6B]" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-['Inter'] text-[11px] font-medium tracking-wide mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-5 py-1.5 transition-all duration-300 ease-in-out active:scale-90 hover:text-[#1B3A6B]" href="#">
+<span class="material-symbols-outlined" data-icon="quiz">quiz</span>
+<span class="font-['Inter'] text-[11px] font-medium tracking-wide mt-1">Tests</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-5 py-1.5 transition-all duration-300 ease-in-out active:scale-90 hover:text-[#1B3A6B]" href="#">
+<span class="material-symbols-outlined" data-icon="insights">insights</span>
+<span class="font-['Inter'] text-[11px] font-medium tracking-wide mt-1">Analysis</span>
+</a>
+<!-- ACTIVE TAB: Goals -->
+<a class="flex flex-col items-center justify-center bg-[#FE932C]/20 dark:bg-orange-900/30 text-[#904D00] dark:text-orange-300 rounded-2xl px-5 py-1.5 transition-all duration-300 ease-in-out active:scale-90" href="#">
+<span class="material-symbols-outlined filled-icon" data-icon="track_changes">track_changes</span>
+<span class="font-['Inter'] text-[11px] font-medium tracking-wide mt-1">Goals</span>
+</a>
+</nav>
+</body></html>

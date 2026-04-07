@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700;800;900&amp;family=Work+Sans:wght@400;500&amp;family=Inter:wght@400;500;600&amp;family=Noto+Sans+Devanagari:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary-fixed-dim": "#acc7ff",
+              "on-tertiary-fixed": "#2e1500",
+              "on-tertiary-container": "#d7985f",
+              "tertiary-fixed": "#ffdcc1",
+              "surface-container-lowest": "#ffffff",
+              "error-container": "#ffdad6",
+              "inverse-surface": "#2e3132",
+              "tertiary-container": "#5b3000",
+              "surface-bright": "#f8f9fa",
+              "background": "#f8f9fa",
+              "secondary": "#904d00",
+              "primary": "#002452",
+              "on-background": "#191c1d",
+              "surface-container-highest": "#e1e3e4",
+              "outline-variant": "#c4c6d0",
+              "on-surface-variant": "#44474f",
+              "on-surface": "#191c1d",
+              "on-secondary-fixed-variant": "#6e3900",
+              "on-error": "#ffffff",
+              "surface-container": "#edeeef",
+              "primary-fixed": "#d7e2ff",
+              "error": "#ba1a1a",
+              "on-primary": "#ffffff",
+              "tertiary": "#3c1e00",
+              "on-primary-fixed": "#001a40",
+              "inverse-on-surface": "#f0f1f2",
+              "surface": "#f8f9fa",
+              "secondary-container": "#fe932c",
+              "on-primary-fixed-variant": "#294678",
+              "surface-container-low": "#f3f4f5",
+              "on-secondary-container": "#663500",
+              "on-primary-container": "#89a5dd",
+              "on-secondary": "#ffffff",
+              "secondary-fixed": "#ffdcc3",
+              "outline": "#747780",
+              "tertiary-fixed-dim": "#fcb87d",
+              "surface-container-high": "#e7e8e9",
+              "on-secondary-fixed": "#2f1500",
+              "on-tertiary": "#ffffff",
+              "surface-tint": "#425e91",
+              "secondary-fixed-dim": "#ffb77d",
+              "surface-dim": "#d9dadb",
+              "surface-variant": "#e1e3e4",
+              "on-error-container": "#93000a",
+              "primary-container": "#1b3a6b",
+              "on-tertiary-fixed-variant": "#693c0a",
+              "inverse-primary": "#acc7ff"
+            },
+            fontFamily: {
+              "headline": ["Public Sans"],
+              "body": ["Work Sans"],
+              "label": ["Inter"],
+              "devanagari": ["Noto Sans Devanagari"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Work Sans', sans-serif;
+            background-color: #F8F9FA;
+        }
+        .devanagari-input {
+            font-family: 'Noto Sans Devanagari', sans-serif;
+            line-height: 1.6;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #e1e3e4;
+            border-radius: 10px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="text-on-surface">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center px-4 py-3 w-full fixed top-0 left-0 bg-[#F8F9FA] z-50 shadow-sm">
+<div class="flex items-center gap-3">
+<button class="p-2 active:scale-95 duration-150 text-slate-500">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="font-['Public_Sans'] font-semibold text-lg tracking-tight text-[#1B3A6B]">Scholarship Portal</h1>
+</div>
+<div class="h-8 w-8 rounded-full overflow-hidden border border-outline-variant/20">
+<img alt="User Profile" class="h-full w-full object-cover" data-alt="Close up portrait of a young Indian male student with glasses smiling confidently in front of a campus background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBOU5N0I3CxFneGwVewaINSg0cijb9Cb16HHv6NIbXxmeryIH9LqBnxnH_RbgV7qBTef0dgvQj9cEvrgcpOSMQHM52-yxUuqUlAH7ic8AaTE1KWDJfHK_3G0_jJjNRQ1pvWego_kSPR40S4A77Wj_QjEovypZEGfPWzQMuKvFF67A-ddMN_k4HZ0fa53Vs8WZMIaniX7w-OvvXNslL4syAwMCzO8LXkFz9JQ1Xo9InVfDZv_o-_h8T7tlsurv-iDi-mSXnHFw9iJdg"/>
+</div>
+</header>
+<main class="pt-20 pb-12 px-5 max-w-md mx-auto min-h-screen flex flex-col">
+<!-- Progress Indicator -->
+<div class="mb-8">
+<div class="flex justify-between items-end mb-3">
+<div>
+<span class="font-label text-[11px] font-semibold uppercase tracking-wider text-secondary">Phase 01</span>
+<h2 class="font-headline font-extrabold text-2xl text-primary tracking-tight">Personal Details</h2>
+</div>
+<div class="text-right">
+<span class="font-label text-[11px] font-medium text-on-surface-variant">STEP 1 OF 3</span>
+</div>
+</div>
+<div class="h-1.5 w-full bg-secondary-container/20 rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-1/3 rounded-full"></div>
+</div>
+</div>
+<!-- Form Sections -->
+<form class="space-y-8 flex-grow">
+<!-- Basic Identity Group -->
+<section class="space-y-5">
+<div class="flex items-center gap-2 mb-1">
+<div class="h-1 w-4 bg-secondary rounded-full"></div>
+<h3 class="font-headline font-bold text-sm text-primary uppercase tracking-wide">Identity &amp; Language</h3>
+</div>
+<div class="grid grid-cols-1 gap-5">
+<!-- English Name -->
+<div class="space-y-2">
+<label class="font-label text-xs font-semibold text-on-surface-variant ml-1">Full Name (English)</label>
+<div class="relative group">
+<input class="w-full bg-surface-container-low border-none rounded-xl px-4 py-3.5 text-sm focus:ring-0 transition-all border-b-2 border-transparent focus:border-primary" placeholder="As per Aadhaar card" type="text"/>
+</div>
+</div>
+<!-- Marathi Name -->
+<div class="space-y-2">
+<label class="font-label text-xs font-semibold text-on-surface-variant ml-1">पूर्ण नाव (मराठी)</label>
+<div class="relative group">
+<input class="devanagari-input w-full bg-surface-container-low border-none rounded-xl px-4 py-3.5 text-base focus:ring-0 transition-all border-b-2 border-transparent focus:border-primary" placeholder="आधार कार्डानुसार नाव" type="text"/>
+<div class="absolute right-4 top-1/2 -translate-y-1/2 text-[10px] font-bold text-secondary-container/60 tracking-widest">DEV</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Academic Context Bento Card -->
+<section class="bg-surface-container-low rounded-2xl p-5 space-y-5 shadow-sm border border-outline-variant/10">
+<div class="flex items-center gap-2 mb-1">
+<span class="material-symbols-outlined text-primary text-xl" data-icon="school">school</span>
+<h3 class="font-headline font-bold text-sm text-primary uppercase tracking-wide">Academic Standing</h3>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="space-y-2">
+<label class="font-label text-xs font-semibold text-on-surface-variant ml-1">Current Grade</label>
+<div class="relative">
+<select class="w-full bg-surface-container-lowest border-none rounded-xl px-4 py-3.5 text-sm appearance-none focus:ring-0">
+<option>Grade 10</option>
+<option>Grade 11</option>
+<option>Grade 12</option>
+<option>Undergraduate</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none" data-icon="expand_more">expand_more</span>
+</div>
+</div>
+<div class="space-y-2">
+<label class="font-label text-xs font-semibold text-on-surface-variant ml-1">Education Board</label>
+<div class="relative">
+<select class="w-full bg-surface-container-lowest border-none rounded-xl px-4 py-3.5 text-sm appearance-none focus:ring-0">
+<option>MSBSHSE</option>
+<option>CBSE</option>
+<option>ICSE</option>
+<option>IB</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none" data-icon="expand_more">expand_more</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Personal Statement Glassmorphism Area -->
+<section class="space-y-3">
+<div class="flex justify-between items-center px-1">
+<h3 class="font-headline font-bold text-sm text-primary uppercase tracking-wide">Personal Statement</h3>
+<span class="font-label text-[10px] font-bold text-on-surface-variant/60">WORDS: 0/500</span>
+</div>
+<div class="relative rounded-2xl bg-surface-container-lowest p-1 shadow-sm border border-outline-variant/10">
+<textarea class="w-full border-none focus:ring-0 text-sm leading-relaxed p-4 custom-scrollbar bg-transparent resize-none" placeholder="Tell us about your aspirations and why you deserve this scholarship..." rows="6"></textarea>
+<!-- Decorative Saffron Corner -->
+<div class="absolute bottom-0 right-0 w-8 h-8 opacity-10">
+<svg class="fill-secondary" viewbox="0 0 100 100">
+<path d="M100 0 L100 100 L0 100 Z"></path>
+</svg>
+</div>
+</div>
+<p class="text-[11px] text-on-surface-variant italic px-2">
+                    "This is your chance to shine. Mention your community service and long-term goals."
+                </p>
+</section>
+<!-- Bottom Action Hub -->
+<div class="pt-6 flex flex-col gap-4">
+<button class="w-full bg-secondary text-on-secondary font-headline font-bold py-4 rounded-xl shadow-lg shadow-secondary/20 active:scale-[0.98] transition-all flex justify-center items-center gap-2 group" type="submit">
+                    Save and Continue
+                    <span class="material-symbols-outlined transition-transform group-hover:translate-x-1" data-icon="arrow_forward">arrow_forward</span>
+</button>
+<button class="w-full text-primary font-headline font-bold py-3 text-sm active:bg-surface-container-high rounded-lg transition-colors" type="button">
+                    Save as Draft
+                </button>
+</div>
+</form>
+</main>
+<!-- Navigation Shell Placeholder Logic (Hiding on transactional screens as per mandate) -->
+<!-- The BottomNavBar and FAB are suppressed on this focused task screen. -->
+</body></html>

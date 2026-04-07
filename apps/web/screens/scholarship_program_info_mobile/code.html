@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700;800;900&amp;family=Work+Sans:wght@300;400;500;600&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary-fixed-dim": "#acc7ff",
+              "on-tertiary-fixed": "#2e1500",
+              "on-tertiary-container": "#d7985f",
+              "tertiary-fixed": "#ffdcc1",
+              "surface-container-lowest": "#ffffff",
+              "error-container": "#ffdad6",
+              "inverse-surface": "#2e3132",
+              "tertiary-container": "#5b3000",
+              "surface-bright": "#f8f9fa",
+              "background": "#f8f9fa",
+              "secondary": "#904d00",
+              "primary": "#002452",
+              "on-background": "#191c1d",
+              "surface-container-highest": "#e1e3e4",
+              "outline-variant": "#c4c6d0",
+              "on-surface-variant": "#44474f",
+              "on-surface": "#191c1d",
+              "on-secondary-fixed-variant": "#6e3900",
+              "on-error": "#ffffff",
+              "surface-container": "#edeeef",
+              "primary-fixed": "#d7e2ff",
+              "error": "#ba1a1a",
+              "on-primary": "#ffffff",
+              "tertiary": "#3c1e00",
+              "on-primary-fixed": "#001a40",
+              "inverse-on-surface": "#f0f1f2",
+              "surface": "#f8f9fa",
+              "secondary-container": "#fe932c",
+              "on-primary-fixed-variant": "#294678",
+              "surface-container-low": "#f3f4f5",
+              "on-secondary-container": "#663500",
+              "on-primary-container": "#89a5dd",
+              "on-secondary": "#ffffff",
+              "secondary-fixed": "#ffdcc3",
+              "outline": "#747780",
+              "tertiary-fixed-dim": "#fcb87d",
+              "surface-container-high": "#e7e8e9",
+              "on-secondary-fixed": "#2f1500",
+              "on-tertiary": "#ffffff",
+              "surface-tint": "#425e91",
+              "secondary-fixed-dim": "#ffb77d",
+              "surface-dim": "#d9dadb",
+              "surface-variant": "#e1e3e4",
+              "on-error-container": "#93000a",
+              "primary-container": "#1b3a6b",
+              "on-tertiary-fixed-variant": "#693c0a",
+              "inverse-primary": "#acc7ff"
+            },
+            fontFamily: {
+              "headline": ["Public Sans"],
+              "body": ["Work Sans"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        .glass-nav {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface font-body text-on-surface antialiased pb-24">
+<!-- Top App Bar -->
+<header class="flex justify-between items-center px-4 py-3 w-full fixed top-0 left-0 bg-[#F8F9FA] dark:bg-slate-900 z-50 shadow-sm dark:shadow-none">
+<div class="flex items-center gap-3">
+<button class="flex items-center justify-center p-2 text-slate-500 hover:bg-slate-100 transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="font-headline font-semibold text-lg tracking-tight text-[#1B3A6B]">Scholarship Portal</h1>
+</div>
+<div class="flex items-center">
+<div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center text-[10px] text-white font-bold" title="User Profile">AK</div>
+</div>
+</header>
+<main class="pt-14">
+<!-- Hero Section -->
+<section class="relative w-full h-[320px] flex items-end p-6 overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-br from-primary via-primary-container to-primary-fixed-dim"></div>
+<img class="absolute inset-0 w-full h-full object-cover mix-blend-overlay opacity-40" data-alt="academic library with warm sunbeams streaming through windows illuminating rows of books and study spaces" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAHAgWVpTRj4ClF8rDSlvf71CQvRHO3o_FA1bKROy1sGsJW5kiQgK-aTj6H31nLJavw8zrTXfbYDclcviX7O5UWAF12u7xM1BiKrzt39j7CIfuinOUG5U2dB00SrGkDX8ypWmf3m5KLJh_PQjVf3LVi8qiHVlpODab4X4tRhRCq1qhwDbA414QEoiS1XkqdfliD9aPnpTpRsxfXv2OvgZ3Z1CHUWLQUa_w3j6AijLe2YfvJknx8Fv_WSbGEwrBxdk5i6r2hFbQBiQs"/>
+<div class="relative z-10 w-full">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary-container/20 border border-secondary-container/30 mb-4">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-label text-xs font-semibold text-secondary-fixed-dim tracking-wider uppercase">Open for 2024</span>
+</div>
+<h2 class="font-headline font-extrabold text-3xl text-white leading-tight mb-2 tracking-tighter">Vidya Merit Scholarship 2024</h2>
+<p class="text-on-primary-container font-medium text-sm leading-relaxed max-w-[85%]">Empowering excellence through financial support for meritorious students across India.</p>
+</div>
+</section>
+<!-- Stats Quick View (Floating Bento Cards) -->
+<section class="px-4 -mt-8 relative z-20">
+<div class="grid grid-cols-2 gap-3">
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-sm border border-outline-variant/10">
+<div class="text-secondary mb-1">
+<span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">payments</span>
+</div>
+<div class="font-headline font-bold text-lg text-primary">₹50,000</div>
+<div class="font-label text-[10px] text-on-surface-variant uppercase tracking-widest">Grant Amount</div>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-sm border border-outline-variant/10">
+<div class="text-secondary mb-1">
+<span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">event</span>
+</div>
+<div class="font-headline font-bold text-lg text-primary">Oct 15</div>
+<div class="font-label text-[10px] text-on-surface-variant uppercase tracking-widest">Deadline</div>
+</div>
+</div>
+</section>
+<!-- Eligibility Section -->
+<section class="mt-8 px-6">
+<h3 class="font-headline font-bold text-xl text-primary mb-4">Eligibility Criteria</h3>
+<div class="space-y-4">
+<div class="flex items-start gap-4 p-4 rounded-xl bg-surface-container-low border-l-4 border-secondary">
+<div class="w-10 h-10 rounded-full bg-surface-container-lowest flex items-center justify-center shrink-0 shadow-sm text-secondary">
+<span class="material-symbols-outlined">school</span>
+</div>
+<div>
+<h4 class="font-headline font-semibold text-sm text-on-surface">Academic Excellence</h4>
+<p class="text-on-surface-variant text-xs leading-relaxed mt-1">Minimum 85% aggregate in 12th Board Examinations or equivalent.</p>
+</div>
+</div>
+<div class="flex items-start gap-4 p-4 rounded-xl bg-surface-container-low border-l-4 border-primary">
+<div class="w-10 h-10 rounded-full bg-surface-container-lowest flex items-center justify-center shrink-0 shadow-sm text-primary">
+<span class="material-symbols-outlined">family_restroom</span>
+</div>
+<div>
+<h4 class="font-headline font-semibold text-sm text-on-surface">Annual Income</h4>
+<p class="text-on-surface-variant text-xs leading-relaxed mt-1">Family annual income must be below ₹6,00,000 per annum.</p>
+</div>
+</div>
+<div class="flex items-start gap-4 p-4 rounded-xl bg-surface-container-low border-l-4 border-secondary">
+<div class="w-10 h-10 rounded-full bg-surface-container-lowest flex items-center justify-center shrink-0 shadow-sm text-secondary">
+<span class="material-symbols-outlined">location_on</span>
+</div>
+<div>
+<h4 class="font-headline font-semibold text-sm text-on-surface">Nationality</h4>
+<p class="text-on-surface-variant text-xs leading-relaxed mt-1">Must be a permanent resident and citizen of India.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Timeline Section -->
+<section class="mt-10 px-6 py-8 bg-primary rounded-t-[2.5rem]">
+<h3 class="font-headline font-bold text-xl text-white mb-6">Critical Dates</h3>
+<div class="relative pl-8 space-y-8 before:content-[''] before:absolute before:left-[11px] before:top-2 before:bottom-2 before:w-[2px] before:bg-primary-container">
+<div class="relative">
+<div class="absolute -left-10 w-6 h-6 rounded-full bg-secondary border-4 border-primary z-10"></div>
+<div>
+<div class="font-label text-[10px] text-on-primary-container font-bold uppercase tracking-widest mb-1">July 01, 2024</div>
+<h4 class="font-headline font-semibold text-white text-base">Applications Open</h4>
+<p class="text-on-primary-container text-xs mt-1">Portal begins accepting new registrations.</p>
+</div>
+</div>
+<div class="relative">
+<div class="absolute -left-10 w-6 h-6 rounded-full bg-primary-container border-4 border-primary z-10"></div>
+<div>
+<div class="font-label text-[10px] text-on-primary-container font-bold uppercase tracking-widest mb-1">Oct 15, 2024</div>
+<h4 class="font-headline font-semibold text-white text-base">Submission Deadline</h4>
+<p class="text-on-primary-container text-xs mt-1">Last date to complete documentation and submit.</p>
+</div>
+</div>
+<div class="relative">
+<div class="absolute -left-10 w-6 h-6 rounded-full bg-primary-container border-4 border-primary z-10"></div>
+<div>
+<div class="font-label text-[10px] text-on-primary-container font-bold uppercase tracking-widest mb-1">Dec 05, 2024</div>
+<h4 class="font-headline font-semibold text-white text-base">Result Declaration</h4>
+<p class="text-on-primary-container text-xs mt-1">Final list of selected scholars announced.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Success Stories -->
+<section class="mt-8 px-6">
+<div class="flex items-center justify-between mb-4">
+<h3 class="font-headline font-bold text-xl text-primary">Success Stories</h3>
+<button class="text-secondary font-headline font-semibold text-xs tracking-wider uppercase">View All</button>
+</div>
+<div class="relative overflow-hidden rounded-2xl bg-surface-container-low p-5 flex flex-col gap-4">
+<div class="flex items-center gap-4">
+<img class="w-16 h-16 rounded-full object-cover border-2 border-white shadow-md" data-alt="portrait of a young indian male student smiling confidently in front of a modern university building" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAF6Hvx4Ot2_dJMmt7DKv-TAdrtAcZ0ME_z3ViaYNVZVj86TBR9cbOyfUuk-JPxmF8fmb26WXjQo2IKKePIgoVL3s-KWdtl7_9B6xwplo_eWnWPFlqL_BenZdlVJZ14U4pxKERxyAiTdmDfhjFT7AkYI7EU7RFZzVktZ2kykKL0Cf_ObQjJK3BEWguHPtyQ7rqWuvNHhRKCnFK8A4J5LauLhT1pZyO6wDE_i5_Lyz7nMjkCHkbeVxSFdpDf8q1sq8Az_CBEMbxjL7o"/>
+<div>
+<h4 class="font-headline font-bold text-base text-primary">Rohan Sharma</h4>
+<p class="text-on-surface-variant text-xs">IIT Bombay, Batch of 2023</p>
+</div>
+</div>
+<p class="italic text-on-surface-variant text-sm leading-relaxed">
+                    "The Vidya Merit Scholarship didn't just provide funds; it provided the confidence to dream bigger. It cleared my path to an IIT education."
+                </p>
+<div class="flex items-center gap-1 text-secondary">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+</section>
+<!-- Trust Marker -->
+<section class="mt-10 mb-10 px-6 flex flex-col items-center justify-center text-center">
+<div class="w-12 h-12 rounded-full bg-surface-container-highest flex items-center justify-center mb-3">
+<span class="material-symbols-outlined text-secondary text-2xl" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+<h4 class="font-headline font-bold text-sm text-on-surface">Government Verified Program</h4>
+<p class="text-on-surface-variant text-xs mt-1">Affiliated with the National Scholarship Framework</p>
+</section>
+</main>
+<!-- Prominent CTA Bar (Fixed) -->
+<div class="fixed bottom-[64px] left-0 w-full px-6 py-4 bg-surface/80 glass-nav z-40 border-t border-outline-variant/10">
+<button class="w-full bg-secondary text-on-secondary font-headline font-bold py-4 rounded-xl shadow-lg shadow-secondary/20 flex items-center justify-center gap-3 active:scale-95 transition-transform">
+            Start Application
+            <span class="material-symbols-outlined">trending_flat</span>
+</button>
+</div>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 pb-safe pt-2 bg-white/85 dark:bg-slate-950/85 backdrop-blur-md shadow-[0px_-4px_12px_rgba(0,0,0,0.03)] rounded-t-2xl border-t border-slate-100 dark:border-slate-800">
+<a class="flex flex-col items-center justify-center text-[#904D00] dark:text-[#FE932C] bg-[#FE932C]/10 rounded-xl px-3 py-1.5 active:translate-y-0.5 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="search" style="font-variation-settings: 'FILL' 1;">search</span>
+<span class="font-['Inter'] text-[11px] font-medium uppercase tracking-wider mt-1">Explore</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-3 py-1.5 hover:text-[#1B3A6B] dark:hover:text-blue-300 active:translate-y-0.5 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="edit_note">edit_note</span>
+<span class="font-['Inter'] text-[11px] font-medium uppercase tracking-wider mt-1">My Apps</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-3 py-1.5 hover:text-[#1B3A6B] dark:hover:text-blue-300 active:translate-y-0.5 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="track_changes">track_changes</span>
+<span class="font-['Inter'] text-[11px] font-medium uppercase tracking-wider mt-1">Status</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-3 py-1.5 hover:text-[#1B3A6B] dark:hover:text-blue-300 active:translate-y-0.5 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+<span class="font-['Inter'] text-[11px] font-medium uppercase tracking-wider mt-1">Profile</span>
+</a>
+</nav>
+</body></html>

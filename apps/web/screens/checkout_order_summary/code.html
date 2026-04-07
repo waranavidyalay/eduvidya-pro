@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Checkout - Gurukul Academy</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700;800&amp;family=Work+Sans:wght@400;500;600&amp;family=Inter:wght@400;500;600&amp;family=Noto+Sans+Devanagari:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "outline": "#747780",
+              "on-tertiary": "#ffffff",
+              "surface-container-highest": "#e1e3e4",
+              "on-secondary": "#ffffff",
+              "on-primary": "#ffffff",
+              "surface-container": "#edeeef",
+              "tertiary": "#3c1e00",
+              "surface-tint": "#425e91",
+              "surface-bright": "#f8f9fa",
+              "outline-variant": "#c4c6d0",
+              "tertiary-fixed": "#ffdcc1",
+              "primary": "#002452",
+              "on-tertiary-fixed": "#2e1500",
+              "primary-container": "#1b3a6b",
+              "surface-container-lowest": "#ffffff",
+              "on-secondary-fixed-variant": "#6e3900",
+              "on-primary-fixed": "#001a40",
+              "surface-variant": "#e1e3e4",
+              "inverse-primary": "#acc7ff",
+              "primary-fixed-dim": "#acc7ff",
+              "secondary": "#904d00",
+              "background": "#f8f9fa",
+              "error-container": "#ffdad6",
+              "tertiary-container": "#5b3000",
+              "on-primary-container": "#89a5dd",
+              "on-error-container": "#93000a",
+              "primary-fixed": "#d7e2ff",
+              "on-primary-fixed-variant": "#294678",
+              "inverse-surface": "#2e3132",
+              "tertiary-fixed-dim": "#fcb87d",
+              "surface": "#f8f9fa",
+              "on-background": "#191c1d",
+              "on-surface": "#191c1d",
+              "surface-dim": "#d9dadb",
+              "secondary-container": "#fe932c",
+              "secondary-fixed": "#ffdcc3",
+              "on-error": "#ffffff",
+              "surface-container-low": "#f3f4f5",
+              "on-secondary-fixed": "#2f1500",
+              "surface-container-high": "#e7e8e9",
+              "on-secondary-container": "#663500",
+              "on-surface-variant": "#44474f",
+              "on-tertiary-container": "#d7985f",
+              "on-tertiary-fixed-variant": "#693c0a",
+              "inverse-on-surface": "#f0f1f2",
+              "secondary-fixed-dim": "#ffb77d",
+              "error": "#ba1a1a"
+            },
+            fontFamily: {
+              "headline": ["Public Sans"],
+              "body": ["Work Sans"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface min-h-screen flex flex-col">
+<!-- TopAppBar (Checkout Context) -->
+<header class="docked full-width top-0 sticky z-50 bg-[#F8F9FA] dark:bg-slate-900 border-b border-outline-variant/20">
+<div class="flex justify-between items-center w-full px-6 py-4 max-w-screen-2xl mx-auto font-['Public_Sans'] antialiased">
+<div class="text-xl font-bold tracking-tight text-[#1B3A6B] dark:text-blue-200">
+                Gurukul Academy
+            </div>
+<div class="flex items-center gap-6">
+<span class="hidden md:block text-slate-600 dark:text-slate-400 font-medium hover:text-[#904D00] transition-all duration-300 cursor-pointer">Help</span>
+<span class="hidden md:block text-slate-600 dark:text-slate-400 font-medium hover:text-[#904D00] transition-all duration-300 cursor-pointer">Support</span>
+<button class="text-[#1B3A6B] font-semibold flex items-center gap-2 hover:opacity-80 transition-opacity">
+                    Exit Checkout
+                    <span class="material-symbols-outlined text-sm">close</span>
+</button>
+</div>
+</div>
+</header>
+<main class="flex-grow max-w-screen-xl mx-auto w-full px-6 py-12">
+<!-- Progress Stepper -->
+<nav class="mb-16">
+<div class="flex items-center justify-center max-w-2xl mx-auto relative">
+<!-- Step 1: Active -->
+<div class="flex flex-col items-center z-10">
+<div class="w-10 h-10 rounded-full bg-secondary flex items-center justify-center text-on-secondary font-bold shadow-lg ring-4 ring-secondary/20">
+                        1
+                    </div>
+<span class="mt-2 font-label text-sm font-semibold text-secondary">Order Summary</span>
+</div>
+<!-- Connector 1-2 -->
+<div class="flex-grow h-0.5 bg-surface-container-highest mx-4 -mt-6"></div>
+<!-- Step 2: Inactive -->
+<div class="flex flex-col items-center z-10">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant font-medium">
+                        2
+                    </div>
+<span class="mt-2 font-label text-sm font-medium text-on-surface-variant">Payment</span>
+</div>
+<!-- Connector 2-3 -->
+<div class="flex-grow h-0.5 bg-surface-container-highest mx-4 -mt-6"></div>
+<!-- Step 3: Inactive -->
+<div class="flex flex-col items-center z-10">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant font-medium">
+                        3
+                    </div>
+<span class="mt-2 font-label text-sm font-medium text-on-surface-variant">Enrollment</span>
+</div>
+</div>
+</nav>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- Left Column: Course Summary -->
+<div class="lg:col-span-7 space-y-6">
+<h1 class="font-headline text-3xl font-extrabold text-primary mb-8 leading-tight">Review Your Order</h1>
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-sm flex flex-col md:flex-row gap-6 items-start">
+<div class="w-full md:w-48 aspect-video rounded-lg overflow-hidden flex-shrink-0 bg-surface-container">
+<img alt="Geometry Course" class="w-full h-full object-cover" data-alt="Modern educational digital art showing complex geometric formulas and diagrams floating over a blueprint texture in deep navy and gold" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCGSOVP8m5DzW5qmE1pMtMORRgMZlBGzyJpBgrUF4Au8s62k0GqaDQWXSZWlFgRxgaPP5ewoxWa1xDWSs_cNt9BenE2kGJN6hrn2k49Rcb-xBUzfaJPXadIVl7pjBGYKGG74x99jBOI2qqlANATMFKVZWfwoiJFNtYNHlpfG3AUeyEhgmRuUCNED8lYzK76jWnQq4NJXZYLEgF-Hvl_8JCrZuscmsJ_xyKEMrsrgKXcAFE2VbiYmZ96TfeVV32v9zVj9I7qdci4-Ls"/>
+</div>
+<div class="flex-grow">
+<div class="flex items-center gap-2 mb-2">
+<span class="bg-primary-container/10 text-primary text-[10px] font-bold px-2 py-0.5 rounded tracking-wider uppercase">Geometry Masterclass</span>
+<div class="flex items-center gap-1 bg-surface-container-highest rounded-full px-2 py-0.5">
+<span class="material-symbols-outlined text-xs text-secondary" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="text-[10px] font-medium text-on-surface-variant">Top Rated</span>
+</div>
+</div>
+<h2 class="font-headline text-xl font-bold text-primary mb-1">Mastering SSC Geometry in Marathi</h2>
+<p class="text-on-surface-variant text-sm mb-4">Instructor: Prof. Rajesh Deshmukh</p>
+<div class="flex flex-wrap gap-4 text-xs font-medium text-on-surface-variant">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-sm">schedule</span>
+                                45 Hours of Video
+                            </div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-sm">language</span>
+                                Marathi
+                            </div>
+<div class="flex items-center gap-1.5 text-secondary">
+<span class="material-symbols-outlined text-sm">workspace_premium</span>
+                                Certificate Included
+                            </div>
+</div>
+</div>
+</div>
+<!-- Trust Markers -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4">
+<div class="bg-surface-container-low rounded-xl p-4 flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-secondary/10 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">security</span>
+</div>
+<div>
+<p class="font-label font-bold text-sm text-primary">Secure Transaction</p>
+<p class="font-label text-xs text-on-surface-variant">256-bit SSL encrypted payment</p>
+</div>
+</div>
+<div class="bg-surface-container-low rounded-xl p-4 flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-secondary/10 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">verified_user</span>
+</div>
+<div>
+<p class="font-label font-bold text-sm text-primary">Money-Back Guarantee</p>
+<p class="font-label text-xs text-on-surface-variant">30-day no-questions-asked refund</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Pricing Breakdown -->
+<div class="lg:col-span-5 sticky top-24">
+<div class="bg-surface-container-low rounded-xl p-8 border border-outline-variant/10 shadow-sm">
+<h3 class="font-headline text-lg font-bold text-primary mb-6">Price Details</h3>
+<!-- Coupon Section -->
+<div class="mb-8">
+<label class="block text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-2 ml-1">Have a promo code?</label>
+<div class="flex gap-2">
+<div class="relative flex-grow">
+<input class="w-full bg-surface-container-lowest border-none ring-1 ring-outline-variant/20 rounded-md px-4 py-3 focus:ring-2 focus:ring-primary transition-all text-sm font-medium" placeholder="Enter code" type="text"/>
+</div>
+<button class="bg-primary text-on-primary px-6 py-3 rounded-md font-bold text-sm hover:bg-primary-container transition-colors">
+                                Apply
+                            </button>
+</div>
+</div>
+<!-- Pricing Table -->
+<div class="space-y-4 mb-8">
+<div class="flex justify-between items-center text-on-surface-variant">
+<span class="text-sm font-medium">Original Price</span>
+<span class="text-sm font-medium line-through">₹1,425.00</span>
+</div>
+<div class="flex justify-between items-center text-secondary">
+<span class="text-sm font-bold">Discount (65%)</span>
+<span class="text-sm font-bold">-₹926.00</span>
+</div>
+<div class="h-px bg-outline-variant/20 my-2"></div>
+<div class="flex justify-between items-center text-on-surface">
+<span class="text-sm font-medium">Subtotal</span>
+<span class="text-sm font-bold">₹499.00</span>
+</div>
+<div class="flex justify-between items-center text-on-surface-variant">
+<span class="text-sm font-medium">GST (18%)</span>
+<span class="text-sm font-medium">₹89.82</span>
+</div>
+<div class="h-[2px] bg-primary/10 my-2"></div>
+<div class="flex justify-between items-end">
+<div class="flex flex-col">
+<span class="font-headline font-extrabold text-primary text-2xl">₹588.82</span>
+<span class="text-[10px] text-on-surface-variant uppercase font-bold tracking-tighter">Total Amount</span>
+</div>
+<span class="text-xs font-bold text-secondary bg-secondary/10 px-2 py-1 rounded">Savings: ₹926</span>
+</div>
+</div>
+<!-- CTA -->
+<button class="w-full bg-secondary text-on-secondary font-headline font-bold py-4 rounded-md shadow-md hover:bg-tertiary transition-all active:scale-[0.99] flex items-center justify-center gap-2 text-lg">
+                        Proceed to Payment
+                        <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+<p class="text-center text-[10px] text-on-surface-variant mt-6 leading-relaxed">
+                        By clicking "Proceed to Payment", you agree to our <a class="underline hover:text-primary" href="#">Terms of Service</a> and <a class="underline hover:text-primary" href="#">Refund Policy</a>.
+                    </p>
+</div>
+<!-- Small Trust Badges -->
+<div class="mt-6 flex justify-center items-center gap-4 opacity-40 grayscale hover:grayscale-0 transition-all">
+<span class="material-symbols-outlined text-4xl">payments</span>
+<span class="material-symbols-outlined text-4xl">verified</span>
+<span class="material-symbols-outlined text-4xl">lock</span>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-[#F3F4F5] dark:bg-slate-950 full-width py-8 mt-auto border-t border-outline-variant/10">
+<div class="flex flex-col md:flex-row justify-between items-center px-8 gap-4 max-w-screen-2xl mx-auto font-['Inter'] text-sm text-slate-500">
+<div class="text-slate-500 dark:text-slate-500">
+                © 2024 Gurukul Academy. Secure Checkout Environment.
+            </div>
+<div class="flex gap-6">
+<a class="text-slate-500 dark:text-slate-500 hover:text-[#1B3A6B] transition-colors" href="#">Privacy Policy</a>
+<a class="text-slate-500 dark:text-slate-500 hover:text-[#1B3A6B] transition-colors" href="#">Terms of Service</a>
+<a class="text-slate-500 dark:text-slate-500 hover:text-[#1B3A6B] transition-colors" href="#">Refund Policy</a>
+</div>
+</div>
+</footer>
+</body></html>

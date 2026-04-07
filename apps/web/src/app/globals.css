@@ -1,0 +1,151 @@
+@import "tailwindcss";
+
+:root {
+  --surface: #F8F9FA;
+  --surface-container-low: #F3F4F5;
+  --surface-container-lowest: #FFFFFF;
+  --surface-container-high: #E7E8E9;
+  --surface-container-highest: #E1E3E4;
+  --on-surface: #191c1d;
+  --on-surface-variant: #44474F;
+  --primary: #002452;
+  --primary-container: #1B3A6B;
+  --on-primary: #FFFFFF;
+  --on-primary-container: #89A5DD;
+  --secondary: #904D00;
+  --secondary-container: #FE932C;
+  --on-secondary: #FFFFFF;
+  --on-secondary-container: #663500;
+  --tertiary: #3c1e00;
+  --tertiary-container: #5b3000;
+  --on-tertiary: #FFFFFF;
+  --on-tertiary-container: #d7985f;
+  --error: #BA1A1A;
+  --error-container: #FFDAD6;
+  --on-error: #FFFFFF;
+  --on-error-container: #93000A;
+  --outline: #747780;
+  --outline-variant: #C4C6D0;
+  --background: #F8F9FA;
+  --on-background: #191c1d;
+  --surface-dim: #D9DADB;
+  --surface-bright: #F8F9FA;
+  --surface-variant: #E1E3E4;
+  --surface-tint: #425e91;
+  --inverse-surface: #2E3132;
+  --inverse-on-surface: #F0F1F2;
+  --inverse-primary: #ACC7FF;
+  --tertiary-fixed: #FFDCC1;
+  --tertiary-fixed-dim: #FCB87D;
+  --on-tertiary-fixed: #2E1500;
+  --on-tertiary-fixed-variant: #693C0A;
+  --primary-fixed: #D7E2FF;
+  --primary-fixed-dim: #ACC7FF;
+  --on-primary-fixed: #001A40;
+  --on-primary-fixed-variant: #294678;
+  --secondary-fixed: #FFDCC3;
+  --secondary-fixed-dim: #FFB77D;
+  --on-secondary-fixed: #2F1500;
+  --on-secondary-fixed-variant: #6E3900;
+}
+
+@theme inline {
+  --color-surface: var(--surface);
+  --color-surface-container-low: var(--surface-container-low);
+  --color-surface-container-lowest: var(--surface-container-lowest);
+  --color-surface-container-high: var(--surface-container-high);
+  --color-surface-container-highest: var(--surface-container-highest);
+  --color-on-surface: var(--on-surface);
+  --color-on-surface-variant: var(--on-surface-variant);
+  --color-primary: var(--primary);
+  --color-primary-container: var(--primary-container);
+  --color-on-primary: var(--on-primary);
+  --color-on-primary-container: var(--on-primary-container);
+  --color-secondary: var(--secondary);
+  --color-secondary-container: var(--secondary-container);
+  --color-on-secondary: var(--on-secondary);
+  --color-on-secondary-container: var(--on-secondary-container);
+  --color-tertiary: var(--tertiary);
+  --color-tertiary-container: var(--tertiary-container);
+  --color-on-tertiary: var(--on-tertiary);
+  --color-on-tertiary-container: var(--on-tertiary-container);
+  --color-error: var(--error);
+  --color-error-container: var(--error-container);
+  --color-on-error: var(--on-error);
+  --color-on-error-container: var(--on-error-container);
+  --color-outline: var(--outline);
+  --color-outline-variant: var(--outline-variant);
+  --color-background: var(--background);
+  --color-on-background: var(--on-background);
+  --font-headline: var(--font-headline);
+  --font-body: var(--font-body);
+  --font-label: var(--font-label);
+}
+
+body {
+  background: var(--background);
+  color: var(--on-background);
+  font-family: var(--font-body), system-ui, sans-serif;
+}
+
+.font-headline {
+  font-family: var(--font-headline), system-ui, sans-serif;
+}
+
+.font-body {
+  font-family: var(--font-body), system-ui, sans-serif;
+}
+
+.font-label {
+  font-family: var(--font-label), system-ui, sans-serif;
+}
+
+.vidyabot-gradient {
+  background: linear-gradient(135deg, #002452 0%, #1b3a6b 100%);
+}
+
+.glass-nav {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+@layer base {
+  ::selection {
+    background-color: var(--primary-container);
+    color: var(--on-primary-container);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-25%);
+  }
+}
+
+.animate-bounce {
+  animation: bounce 1s infinite;
+}
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}

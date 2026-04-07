@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Digital Gurukul - Student Registration</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700;800;900&amp;family=Work+Sans:wght@400;500;600&amp;family=Inter:wght@400;500;600&amp;family=Noto+Sans+Devanagari:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-dim": "#d9dadb",
+              "surface-container-high": "#e7e8e9",
+              "secondary-fixed": "#ffdcc3",
+              "on-secondary": "#ffffff",
+              "surface-tint": "#425e91",
+              "on-tertiary-fixed-variant": "#693c0a",
+              "tertiary": "#3c1e00",
+              "primary-fixed": "#d7e2ff",
+              "on-primary-container": "#89a5dd",
+              "primary-container": "#1b3a6b",
+              "on-error-container": "#93000a",
+              "surface-container-low": "#f3f4f5",
+              "secondary": "#904d00",
+              "outline": "#747780",
+              "on-tertiary-fixed": "#2e1500",
+              "on-primary-fixed-variant": "#294678",
+              "on-secondary-fixed": "#2f1500",
+              "on-primary": "#ffffff",
+              "primary": "#002452",
+              "on-error": "#ffffff",
+              "on-background": "#191c1d",
+              "surface-container-lowest": "#ffffff",
+              "on-secondary-fixed-variant": "#6e3900",
+              "tertiary-container": "#5b3000",
+              "surface-variant": "#e1e3e4",
+              "secondary-fixed-dim": "#ffb77d",
+              "secondary-container": "#fe932c",
+              "surface-bright": "#f8f9fa",
+              "tertiary-fixed": "#ffdcc1",
+              "error": "#ba1a1a",
+              "surface": "#f8f9fa",
+              "inverse-surface": "#2e3132",
+              "outline-variant": "#c4c6d0",
+              "background": "#f8f9fa",
+              "surface-container": "#edeeef",
+              "inverse-primary": "#acc7ff",
+              "primary-fixed-dim": "#acc7ff",
+              "on-primary-fixed": "#001a40",
+              "inverse-on-surface": "#f0f1f2",
+              "on-surface-variant": "#44474f",
+              "error-container": "#ffdad6",
+              "surface-container-highest": "#e1e3e4",
+              "on-tertiary-container": "#d7985f",
+              "tertiary-fixed-dim": "#fcb87d",
+              "on-surface": "#191c1d",
+              "on-tertiary": "#ffffff",
+              "on-secondary-container": "#663500"
+            },
+            fontFamily: {
+              "headline": ["Public Sans"],
+              "body": ["Work Sans"],
+              "label": ["Inter"],
+              "devanagari": ["Noto Sans Devanagari"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+        }
+        input:focus {
+            outline: none;
+            border-bottom: 2px solid #002452 !important;
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface selection:bg-secondary-fixed">
+<!-- Top Navigation Bar -->
+<nav class="bg-[#F8F9FA] dark:bg-slate-950 flex justify-between items-center w-full px-6 py-4 fixed top-0 z-50">
+<div class="flex items-center gap-4">
+<span class="text-xl font-bold text-[#1B3A6B] dark:text-blue-200 font-headline tracking-tight">Digital Gurukul</span>
+<div class="hidden md:flex h-6 w-[1px] bg-outline-variant/30"></div>
+<span class="hidden md:block font-headline font-semibold text-[#1B3A6B] dark:text-blue-400">Registration</span>
+</div>
+<div class="flex items-center gap-6">
+<button class="hover:bg-[#F3F4F5] dark:hover:bg-slate-800 transition-colors p-2 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-[#1B3A6B]">help</span>
+</button>
+<button class="hover:bg-[#F3F4F5] dark:hover:bg-slate-800 transition-colors p-2 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-[#1B3A6B]">account_circle</span>
+</button>
+</div>
+</nav>
+<div class="flex min-h-screen pt-16 pb-24">
+<!-- Side Navigation (Registration Stepper) -->
+<aside class="hidden md:flex flex-col p-4 space-y-2 bg-[#F3F4F5] dark:bg-slate-900 h-screen w-64 border-r border-slate-200 dark:border-slate-800 sticky top-16">
+<div class="px-4 py-6">
+<h2 class="text-[#1B3A6B] font-black text-lg font-headline">Registration</h2>
+<p class="text-slate-600 text-sm font-label uppercase tracking-widest mt-1">Step 1 of 4</p>
+</div>
+<nav class="space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 bg-white dark:bg-slate-800 text-[#904D00] dark:text-orange-400 font-bold rounded-lg shadow-sm transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="font-label text-sm tracking-wide">Personal Info</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-[#1B3A6B] hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">school</span>
+<span class="font-label text-sm tracking-wide">Academic History</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-[#1B3A6B] hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">description</span>
+<span class="font-label text-sm tracking-wide">Documents</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-[#1B3A6B] hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-label text-sm tracking-wide">Payment</span>
+</a>
+</nav>
+<div class="mt-auto p-4 bg-surface-container-lowest/50 rounded-xl border border-outline-variant/10">
+<div class="flex items-center gap-3 mb-3">
+<div class="w-10 h-10 rounded-full bg-secondary-container/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary">verified_user</span>
+</div>
+<div>
+<p class="text-xs font-bold text-primary font-headline">Secure Enrollment</p>
+<p class="text-[10px] text-on-surface-variant font-label">256-bit Encryption</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 px-6 md:px-12 py-8 max-w-5xl mx-auto">
+<!-- Mobile Header -->
+<header class="md:hidden mb-8">
+<div class="flex items-center justify-between mb-4">
+<h1 class="text-3xl font-black text-primary font-headline">Account Creation</h1>
+<div class="flex items-center gap-1">
+<span class="text-secondary font-bold font-headline">01</span>
+<span class="text-outline-variant">/</span>
+<span class="text-on-surface-variant font-label text-xs">04</span>
+</div>
+</div>
+<div class="w-full h-1 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="w-1/4 h-full bg-secondary"></div>
+</div>
+</header>
+<!-- Desktop Editorial Header -->
+<div class="hidden md:block mb-12">
+<div class="flex items-end justify-between border-b border-outline-variant/10 pb-6">
+<div>
+<h1 class="text-5xl font-black text-primary font-headline tracking-tighter mb-2">Create Your Student Identity</h1>
+<p class="text-on-surface-variant text-lg max-w-xl">Begin your scholarly journey with Digital Gurukul. Fill in your primary details to set up your learning dashboard.</p>
+</div>
+<div class="text-right">
+<div class="relative inline-flex items-center justify-center p-1 bg-surface-container-low rounded-full mb-2">
+<svg class="w-16 h-16 transform -rotate-90">
+<circle class="text-secondary-container/20" cx="32" cy="32" fill="transparent" r="28" stroke="currentColor" stroke-width="6"></circle>
+<circle class="text-secondary" cx="32" cy="32" fill="transparent" r="28" stroke="currentColor" stroke-dasharray="175.9" stroke-dashoffset="131.9" stroke-width="6"></circle>
+</svg>
+<span class="absolute font-headline font-bold text-primary">25%</span>
+</div>
+<p class="text-[10px] uppercase font-bold text-secondary tracking-widest">Profile Completion</p>
+</div>
+</div>
+</div>
+<!-- Bento Form Grid -->
+<section class="grid grid-cols-1 md:grid-cols-12 gap-6">
+<!-- Primary Form Area -->
+<div class="md:col-span-8 bg-surface-container-lowest rounded-xl p-8 shadow-sm">
+<form class="space-y-8">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Full Name -->
+<div class="space-y-2 group">
+<label class="block text-xs font-bold text-on-surface-variant uppercase tracking-wider font-label" for="fullname">Full Name</label>
+<input class="w-full bg-surface-container-low border-0 border-b-2 border-transparent py-3 px-4 rounded-t-md transition-all font-body text-primary placeholder:text-outline/50" id="fullname" placeholder="e.g. Aarav Sharma" type="text"/>
+</div>
+<!-- Email -->
+<div class="space-y-2 group">
+<label class="block text-xs font-bold text-on-surface-variant uppercase tracking-wider font-label" for="email">Email Address</label>
+<input class="w-full bg-surface-container-low border-0 border-b-2 border-transparent py-3 px-4 rounded-t-md transition-all font-body text-primary placeholder:text-outline/50" id="email" placeholder="aarav.s@example.edu" type="email"/>
+</div>
+<!-- Phone -->
+<div class="space-y-2 group">
+<label class="block text-xs font-bold text-on-surface-variant uppercase tracking-wider font-label" for="phone">Phone Number</label>
+<div class="flex">
+<span class="bg-surface-container-low border-0 border-b-2 border-transparent py-3 px-3 rounded-tl-md text-on-surface-variant font-body">+91</span>
+<input class="flex-1 bg-surface-container-low border-0 border-b-2 border-transparent py-3 px-4 rounded-tr-md transition-all font-body text-primary placeholder:text-outline/50" id="phone" placeholder="98765 43210" type="tel"/>
+</div>
+</div>
+<!-- Password -->
+<div class="space-y-2 group">
+<label class="block text-xs font-bold text-on-surface-variant uppercase tracking-wider font-label" for="password">Create Password</label>
+<div class="relative">
+<input class="w-full bg-surface-container-low border-0 border-b-2 border-transparent py-3 px-4 rounded-t-md transition-all font-body text-primary placeholder:text-outline/50" id="password" placeholder="••••••••" type="password"/>
+<button class="absolute right-4 top-1/2 -translate-y-1/2 text-outline hover:text-primary" type="button">
+<span class="material-symbols-outlined text-sm">visibility</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Language Preference -->
+<div class="pt-6 border-t border-outline-variant/10">
+<h3 class="text-sm font-bold text-primary font-headline mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">language</span>
+                                Learning Language Preference
+                            </h3>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+<label class="relative cursor-pointer group">
+<input class="peer sr-only" name="lang" type="radio" value="marathi"/>
+<div class="p-4 rounded-xl bg-surface-container-low border-2 border-transparent peer-checked:border-secondary peer-checked:bg-white transition-all">
+<p class="text-lg font-devanagari font-bold text-primary group-hover:text-secondary">मराठी</p>
+<p class="text-xs text-on-surface-variant font-label">Marathi</p>
+</div>
+</label>
+<label class="relative cursor-pointer group">
+<input class="peer sr-only" name="lang" type="radio" value="hindi"/>
+<div class="p-4 rounded-xl bg-surface-container-low border-2 border-transparent peer-checked:border-secondary peer-checked:bg-white transition-all">
+<p class="text-lg font-devanagari font-bold text-primary group-hover:text-secondary">हिन्दी</p>
+<p class="text-xs text-on-surface-variant font-label">Hindi</p>
+</div>
+</label>
+<label class="relative cursor-pointer group">
+<input checked="" class="peer sr-only" name="lang" type="radio" value="english"/>
+<div class="p-4 rounded-xl bg-surface-container-low border-2 border-transparent peer-checked:border-secondary peer-checked:bg-white transition-all">
+<p class="text-lg font-headline font-bold text-primary group-hover:text-secondary">English</p>
+<p class="text-xs text-on-surface-variant font-label">Global Standard</p>
+</div>
+</label>
+</div>
+</div>
+</form>
+</div>
+<!-- Secondary Info Cards (Asymmetric Layout) -->
+<div class="md:col-span-4 space-y-6">
+<div class="bg-primary p-6 rounded-xl text-white relative overflow-hidden group">
+<div class="relative z-10">
+<span class="material-symbols-outlined text-secondary-fixed text-4xl mb-4">auto_awesome</span>
+<h4 class="text-xl font-headline font-bold mb-2">Smart Dashboard</h4>
+<p class="text-primary-fixed text-sm leading-relaxed">Your account grants access to personalized learning paths, AI-driven progress tracking, and curated Indian heritage modules.</p>
+</div>
+<!-- Background Pattern Decor -->
+<div class="absolute -bottom-6 -right-6 w-32 h-32 bg-white/5 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-700"></div>
+</div>
+<div class="bg-surface-container-low p-6 rounded-xl border border-outline-variant/10">
+<img class="w-full h-32 object-cover rounded-lg mb-4 opacity-80 mix-blend-multiply" data-alt="group of university students collaborating on laptops in a modern bright library space with warm sunlight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCo8En5ghHGaQEVIedjRZD3_tvXEKJqT04swAyuQwwjY5WikjKDpljZ3LuERltkOqNqqMRqulGUpjklLZC-K-bnbVwpnMWXG2DZbt-Yyuo1YivCr7PVUEmQ60DPmq5deWZmofdauSgifdlBtyQ86xG8Nk3-GBTiYqtzcK9oipMd3zmcDmhpDzJCmaJ8SayWatqWYuoihf_5dpG-wbxjdykzWGgFjRLLhVExXffSrCimi8s0VpIhOfW-CH6QMLZ_Bm6VOsNiEVy5QrQ"/>
+<div class="flex items-start gap-3">
+<div class="mt-1 w-2 h-2 rounded-full bg-secondary shrink-0"></div>
+<p class="text-xs text-on-surface-variant font-body">Join 50,000+ students from across the country in the Digital Gurukul network.</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+</div>
+<!-- Bottom Navigation Bar (Mandatory) -->
+<footer class="fixed bottom-0 left-0 w-full flex justify-between items-center px-8 py-4 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md z-50 border-t border-slate-200 dark:border-slate-800 shadow-[0px_-4px_12px_rgba(25,28,29,0.04)]">
+<button class="flex items-center justify-center text-[#1B3A6B] border border-slate-200 px-6 py-2 rounded-md font-['Inter'] font-medium text-xs hover:opacity-90 active:scale-98 transition-all">
+<span class="material-symbols-outlined mr-2 text-sm">login</span>
+            Already have an account? Login
+        </button>
+<div class="flex gap-4">
+<!-- Mobile Hidden Labels handled by style_active_navigation -->
+<button class="flex items-center justify-center bg-[#904D00] text-white rounded-md px-10 py-3 font-['Inter'] font-bold text-sm hover:opacity-90 active:scale-95 transition-all shadow-lg shadow-secondary/20">
+                Continue
+                <span class="material-symbols-outlined ml-2 text-sm">arrow_forward</span>
+</button>
+</div>
+</footer>
+</body></html>

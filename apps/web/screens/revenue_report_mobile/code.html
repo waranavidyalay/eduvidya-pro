@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Revenue &amp; Collection Report | Digital Gurukul Admin</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700;800&amp;family=Work+Sans:wght@400;500;600&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-tertiary-container": "#d7985f",
+                        "on-primary-fixed": "#001a40",
+                        "surface-tint": "#425e91",
+                        "primary-container": "#1b3a6b",
+                        "inverse-primary": "#acc7ff",
+                        "outline-variant": "#c4c6d0",
+                        "inverse-surface": "#2e3132",
+                        "on-secondary-container": "#663500",
+                        "tertiary-container": "#5b3000",
+                        "surface-variant": "#e1e3e4",
+                        "on-surface": "#191c1d",
+                        "on-secondary": "#ffffff",
+                        "inverse-on-surface": "#f0f1f2",
+                        "tertiary-fixed": "#ffdcc1",
+                        "on-error": "#ffffff",
+                        "on-surface-variant": "#44474f",
+                        "on-tertiary-fixed": "#2e1500",
+                        "surface-container-high": "#e7e8e9",
+                        "outline": "#747780",
+                        "on-secondary-fixed": "#2f1500",
+                        "on-primary-fixed-variant": "#294678",
+                        "background": "#f8f9fa",
+                        "on-background": "#191c1d",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-container": "#89a5dd",
+                        "on-error-container": "#93000a",
+                        "surface-container-low": "#f3f4f5",
+                        "surface-container": "#edeeef",
+                        "surface-bright": "#f8f9fa",
+                        "tertiary": "#3c1e00",
+                        "secondary-fixed-dim": "#ffb77d",
+                        "surface-container-highest": "#e1e3e4",
+                        "on-tertiary-fixed-variant": "#693c0a",
+                        "error-container": "#ffdad6",
+                        "surface-dim": "#d9dadb",
+                        "primary": "#002452",
+                        "secondary-container": "#fe932c",
+                        "on-secondary-fixed-variant": "#6e3900",
+                        "on-primary": "#ffffff",
+                        "secondary-fixed": "#ffdcc3",
+                        "primary-fixed": "#d7e2ff",
+                        "on-tertiary": "#ffffff",
+                        "secondary": "#904d00",
+                        "tertiary-fixed-dim": "#fcb87d",
+                        "surface": "#f8f9fa",
+                        "error": "#ba1a1a"
+                    },
+                    fontFamily: {
+                        "headline": ["Public Sans"],
+                        "body": ["Work Sans"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body select-none">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky z-50 bg-[#F8F9FA] dark:bg-slate-900 flex justify-between items-center px-6 py-4 w-full shadow-none">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center overflow-hidden">
+<img alt="Institutional Logo" class="w-full h-full object-cover" data-alt="professional minimalist school crest emblem in navy and gold tones for educational institution logo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWmc_LmDJz7fVIaR0RXWCOhfhB2NRtpKs0sMADvDhabHq_Dh-WLChjkInlwoRhcBraQ7VBg0N9PEHekUdQeXE5fxWFr-BLBcRPhtco_WIXAOsfTin00bdPBtutZRNQ6peKaYUngNLMOKM_OWAza8msaQkBAXbsbt6m_FEXvLJcYG91wVWppz-9FLzYYIK-1vSmYPgjzuKmISOtlAZBd1DHoCHuGKlAp_fEkCfVMPoOHfJCNZ7gnxWcS2fQsd0j3gh3aZVxtfAlTN8"/>
+</div>
+<h1 class="text-[#1B3A6B] dark:text-blue-200 font-bold tracking-tight font-headline text-lg">Digital Gurukul Admin</h1>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors text-slate-500 active:scale-95 duration-200">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</header>
+<main class="px-4 pb-32 pt-4">
+<!-- Section Header -->
+<div class="mb-6">
+<h2 class="font-headline font-bold text-2xl text-primary">Financial Reporting</h2>
+<p class="font-label text-sm text-on-surface-variant">Revenue &amp; Collection Insights • June 2024</p>
+</div>
+<!-- 1. Summary Cards (Horizontal Scroll) -->
+<section class="flex gap-4 overflow-x-auto hide-scrollbar -mx-4 px-4 mb-8">
+<div class="min-w-[280px] bg-primary text-on-primary rounded-xl p-6 shadow-none">
+<div class="flex justify-between items-start mb-4">
+<span class="font-label text-xs uppercase tracking-widest opacity-80">Total Projected Revenue</span>
+<span class="material-symbols-outlined opacity-60">trending_up</span>
+</div>
+<div class="font-headline text-3xl font-extrabold mb-1">₹4.28 Cr</div>
+<div class="font-label text-[10px] bg-white/10 px-2 py-1 rounded w-fit">Academic Year 2024-25</div>
+</div>
+<div class="min-w-[280px] bg-secondary text-on-secondary rounded-xl p-6 shadow-none">
+<div class="flex justify-between items-start mb-4">
+<span class="font-label text-xs uppercase tracking-widest opacity-80">Actual Collection</span>
+<span class="material-symbols-outlined opacity-60">payments</span>
+</div>
+<div class="font-headline text-3xl font-extrabold mb-1">₹3.54 Cr</div>
+<div class="font-label text-[10px] bg-black/10 px-2 py-1 rounded w-fit">To Date (92% target reach)</div>
+</div>
+<div class="min-w-[280px] bg-surface-container-lowest border border-outline-variant/20 rounded-xl p-6 shadow-none">
+<div class="flex justify-between items-start mb-4">
+<span class="font-label text-xs uppercase tracking-widest text-on-surface-variant">Collection Efficiency</span>
+<span class="material-symbols-outlined text-secondary">analytics</span>
+</div>
+<div class="font-headline text-3xl font-extrabold text-primary mb-1">82.7%</div>
+<div class="flex items-center gap-1 text-[10px] text-green-600 font-bold">
+<span class="material-symbols-outlined text-xs">arrow_upward</span>
+<span>+4.2% vs Last Month</span>
+</div>
+</div>
+</section>
+<!-- 2. VidyaBot Financial Insights -->
+<section class="mb-8">
+<div class="bg-[#1B3A6B] rounded-xl overflow-hidden relative">
+<!-- Abstract Texture Overlay -->
+<div class="absolute top-0 right-0 w-32 h-32 bg-secondary opacity-10 rounded-full blur-3xl -mr-10 -mt-10"></div>
+<div class="p-6 relative z-10">
+<div class="flex items-center gap-2 mb-4">
+<div class="w-8 h-8 rounded-lg bg-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-sm" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+</div>
+<h3 class="font-headline font-bold text-white text-lg">VidyaBot Insights</h3>
+</div>
+<ul class="space-y-4">
+<li class="flex items-start gap-3">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary mt-2 shrink-0"></span>
+<p class="text-white/90 text-sm leading-relaxed">Grade 10 is at <span class="text-secondary font-bold">92.4%</span> collection efficiency, the highest across all segments.</p>
+</li>
+<li class="flex items-start gap-3">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary mt-2 shrink-0"></span>
+<p class="text-white/90 text-sm leading-relaxed">Early payment discounts have improved cash flow by <span class="text-secondary font-bold">12%</span> this quarter.</p>
+</li>
+<li class="flex items-start gap-3">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary mt-2 shrink-0"></span>
+<p class="text-white/90 text-sm leading-relaxed">Caution: Grade 11 collection has dipped by <span class="text-error-container text-red-400 font-bold">5%</span> due to late exam fee submissions.</p>
+</li>
+</ul>
+</div>
+</div>
+</section>
+<!-- 3 & 4. Charts Section -->
+<section class="grid grid-cols-1 gap-6 mb-8">
+<!-- Mini-Chart: Collected vs Outstanding -->
+<div class="bg-surface-container-low rounded-xl p-6">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-headline font-bold text-primary">Revenue Breakdown</h3>
+<span class="text-[10px] font-label font-semibold text-on-surface-variant uppercase tracking-wider">G5 - G12</span>
+</div>
+<div class="flex items-end justify-between h-32 gap-3 mb-2">
+<!-- Bar Group 1 (G5) -->
+<div class="flex flex-col items-center gap-2 flex-1">
+<div class="w-full flex flex-col justify-end gap-0.5 h-full">
+<div class="bg-primary/20 w-full h-[30%] rounded-t-sm"></div>
+<div class="bg-primary w-full h-[60%] rounded-sm"></div>
+</div>
+<span class="text-[9px] font-label text-on-surface-variant">G5</span>
+</div>
+<!-- Bar Group 2 (G6) -->
+<div class="flex flex-col items-center gap-2 flex-1">
+<div class="w-full flex flex-col justify-end gap-0.5 h-full">
+<div class="bg-primary/20 w-full h-[25%] rounded-t-sm"></div>
+<div class="bg-primary w-full h-[70%] rounded-sm"></div>
+</div>
+<span class="text-[9px] font-label text-on-surface-variant">G6</span>
+</div>
+<!-- Bar Group 3 (G7) -->
+<div class="flex flex-col items-center gap-2 flex-1">
+<div class="w-full flex flex-col justify-end gap-0.5 h-full">
+<div class="bg-primary/20 w-full h-[15%] rounded-t-sm"></div>
+<div class="bg-primary w-full h-[80%] rounded-sm"></div>
+</div>
+<span class="text-[9px] font-label text-on-surface-variant">G7</span>
+</div>
+<!-- Bar Group 4 (G8) -->
+<div class="flex flex-col items-center gap-2 flex-1">
+<div class="w-full flex flex-col justify-end gap-0.5 h-full">
+<div class="bg-primary/20 w-full h-[40%] rounded-t-sm"></div>
+<div class="bg-primary w-full h-[55%] rounded-sm"></div>
+</div>
+<span class="text-[9px] font-label text-on-surface-variant">G8</span>
+</div>
+<!-- Bar Group 5 (G10) -->
+<div class="flex flex-col items-center gap-2 flex-1">
+<div class="w-full flex flex-col justify-end gap-0.5 h-full">
+<div class="bg-primary/20 w-full h-[5%] rounded-t-sm"></div>
+<div class="bg-primary w-full h-[92%] rounded-sm"></div>
+</div>
+<span class="text-[9px] font-label text-on-surface-variant">G10</span>
+</div>
+<!-- Bar Group 6 (G12) -->
+<div class="flex flex-col items-center gap-2 flex-1">
+<div class="w-full flex flex-col justify-end gap-0.5 h-full">
+<div class="bg-primary/20 w-full h-[20%] rounded-t-sm"></div>
+<div class="bg-primary w-full h-[75%] rounded-sm"></div>
+</div>
+<span class="text-[9px] font-label text-on-surface-variant">G12</span>
+</div>
+</div>
+<div class="flex justify-center gap-4 mt-4">
+<div class="flex items-center gap-1.5">
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+<span class="text-[10px] text-on-surface-variant">Collected</span>
+</div>
+<div class="flex items-center gap-1.5">
+<div class="w-2 h-2 rounded-full bg-primary/20"></div>
+<span class="text-[10px] text-on-surface-variant">Outstanding</span>
+</div>
+</div>
+</div>
+<!-- Donut Chart: Fee Type Distribution -->
+<div class="bg-surface-container-low rounded-xl p-6">
+<h3 class="font-headline font-bold text-primary mb-6">Fee Distribution</h3>
+<div class="flex items-center gap-6">
+<div class="relative w-28 h-28 flex items-center justify-center">
+<!-- SVG Donut Chart Simulation -->
+<svg class="w-full h-full transform -rotate-90">
+<circle class="text-secondary/10" cx="56" cy="56" fill="transparent" r="48" stroke="currentColor" stroke-width="8"></circle>
+<circle class="text-secondary" cx="56" cy="56" fill="transparent" r="48" stroke="currentColor" stroke-dasharray="301" stroke-dashoffset="105" stroke-width="8"></circle>
+<circle class="text-primary" cx="56" cy="56" fill="transparent" r="48" stroke="currentColor" stroke-dasharray="301" stroke-dashoffset="246" stroke-width="8"></circle>
+</svg>
+<div class="absolute font-headline font-extrabold text-primary text-sm">Fees</div>
+</div>
+<div class="flex-1 space-y-2">
+<div class="flex items-center justify-between text-xs">
+<span class="flex items-center gap-1.5"><div class="w-2 h-2 rounded-full bg-secondary"></div> Tuition</span>
+<span class="font-bold">65%</span>
+</div>
+<div class="flex items-center justify-between text-xs">
+<span class="flex items-center gap-1.5"><div class="w-2 h-2 rounded-full bg-primary"></div> Exam</span>
+<span class="font-bold">18%</span>
+</div>
+<div class="flex items-center justify-between text-xs">
+<span class="flex items-center gap-1.5"><div class="w-2 h-2 rounded-full bg-tertiary-container"></div> Library</span>
+<span class="font-bold">12%</span>
+</div>
+<div class="flex items-center justify-between text-xs">
+<span class="flex items-center gap-1.5"><div class="w-2 h-2 rounded-full bg-outline"></div> Other</span>
+<span class="font-bold">5%</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 5. Grade-wise Table (Mobile List) -->
+<section class="mb-8">
+<div class="flex justify-between items-center mb-4">
+<h3 class="font-headline font-bold text-primary">Grade Performance</h3>
+<button class="text-secondary font-label text-xs font-semibold">View All</button>
+</div>
+<div class="space-y-3">
+<!-- Grade Item -->
+<div class="bg-surface-container-lowest p-4 rounded-xl border border-outline-variant/10">
+<div class="flex justify-between items-center mb-3">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center font-bold text-primary">10</div>
+<div>
+<h4 class="font-headline font-semibold text-sm">Grade 10</h4>
+<p class="font-label text-[10px] text-on-surface-variant">248 Students</p>
+</div>
+</div>
+<div class="text-right">
+<div class="font-headline font-bold text-green-600">92.4%</div>
+<p class="font-label text-[10px] text-on-surface-variant">Target met</p>
+</div>
+</div>
+<div class="w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-green-500 rounded-full" style="width: 92.4%;"></div>
+</div>
+</div>
+<!-- Grade Item -->
+<div class="bg-surface-container-lowest p-4 rounded-xl border border-outline-variant/10">
+<div class="flex justify-between items-center mb-3">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center font-bold text-primary">11</div>
+<div>
+<h4 class="font-headline font-semibold text-sm">Grade 11</h4>
+<p class="font-label text-[10px] text-on-surface-variant">212 Students</p>
+</div>
+</div>
+<div class="text-right">
+<div class="font-headline font-bold text-error">78.0%</div>
+<p class="font-label text-[10px] text-on-surface-variant">Under-performing</p>
+</div>
+</div>
+<div class="w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-error rounded-full" style="width: 78%;"></div>
+</div>
+</div>
+<!-- Grade Item -->
+<div class="bg-surface-container-lowest p-4 rounded-xl border border-outline-variant/10">
+<div class="flex justify-between items-center mb-3">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center font-bold text-primary">09</div>
+<div>
+<h4 class="font-headline font-semibold text-sm">Grade 9</h4>
+<p class="font-label text-[10px] text-on-surface-variant">265 Students</p>
+</div>
+</div>
+<div class="text-right">
+<div class="font-headline font-bold text-secondary">85.2%</div>
+<p class="font-label text-[10px] text-on-surface-variant">On track</p>
+</div>
+</div>
+<div class="w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-secondary rounded-full" style="width: 85.2%;"></div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- 6. Action Center (Floating Buttons) -->
+<div class="fixed bottom-24 right-6 flex flex-col gap-3 z-40">
+<button class="w-12 h-12 rounded-full bg-surface-container-lowest shadow-lg border border-outline-variant/20 flex items-center justify-center text-primary active:scale-90 transition-transform">
+<span class="material-symbols-outlined">table_view</span>
+</button>
+<button class="w-14 h-14 rounded-full bg-secondary text-white shadow-xl flex items-center justify-center active:scale-90 transition-transform">
+<span class="material-symbols-outlined">picture_as_pdf</span>
+</button>
+</div>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-3 bg-[#FFFFFF]/85 dark:bg-slate-900/85 backdrop-blur-md rounded-t-2xl shadow-[0px_-8px_24px_rgba(25,28,29,0.06)]">
+<div class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-4 py-1 hover:text-[#904D00] dark:hover:text-orange-300 transition-all duration-300 ease-in-out">
+<span class="material-symbols-outlined mb-1">dashboard</span>
+<span class="font-['Inter'] text-[11px] font-medium tracking-wide">Overview</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-[#FE932C]/10 text-[#904D00] dark:text-orange-400 rounded-xl px-4 py-1 hover:text-[#904D00] dark:hover:text-orange-300 transition-all duration-300 ease-in-out">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">payments</span>
+<span class="font-['Inter'] text-[11px] font-medium tracking-wide">Finances</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-4 py-1 hover:text-[#904D00] dark:hover:text-orange-300 transition-all duration-300 ease-in-out">
+<span class="material-symbols-outlined mb-1">group</span>
+<span class="font-['Inter'] text-[11px] font-medium tracking-wide">Students</span>
+</div>
+</nav>
+</body></html>

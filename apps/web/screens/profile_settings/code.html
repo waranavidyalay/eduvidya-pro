@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Profile Settings | EduVidya Pro</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800&amp;family=Work+Sans:wght@300;400;500;600&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "surface-container-low": "#f3f4f5",
+                "on-tertiary-fixed": "#2e1500",
+                "outline": "#747780",
+                "on-background": "#191c1d",
+                "secondary-container": "#fe932c",
+                "on-tertiary-container": "#d7985f",
+                "on-error": "#ffffff",
+                "secondary-fixed": "#ffdcc3",
+                "primary": "#002452",
+                "error-container": "#ffdad6",
+                "on-tertiary-fixed-variant": "#693c0a",
+                "surface-container": "#edeeef",
+                "surface-container-high": "#e7e8e9",
+                "primary-container": "#1b3a6b",
+                "secondary-fixed-dim": "#ffb77d",
+                "tertiary-container": "#5b3000",
+                "on-secondary": "#ffffff",
+                "on-surface-variant": "#44474f",
+                "primary-fixed-dim": "#acc7ff",
+                "surface-dim": "#d9dadb",
+                "outline-variant": "#c4c6d0",
+                "surface": "#f8f9fa",
+                "surface-tint": "#425e91",
+                "on-primary-fixed": "#001a40",
+                "on-primary": "#ffffff",
+                "surface-container-highest": "#e1e3e4",
+                "on-primary-fixed-variant": "#294678",
+                "on-tertiary": "#ffffff",
+                "on-secondary-container": "#663500",
+                "inverse-on-surface": "#f0f1f2",
+                "surface-variant": "#e1e3e4",
+                "on-error-container": "#93000a",
+                "surface-bright": "#f8f9fa",
+                "on-secondary-fixed-variant": "#6e3900",
+                "on-surface": "#191c1d",
+                "inverse-surface": "#2e3132",
+                "tertiary-fixed": "#ffdcc1",
+                "inverse-primary": "#acc7ff",
+                "surface-container-lowest": "#ffffff",
+                "tertiary-fixed-dim": "#fcb87d",
+                "background": "#f8f9fa",
+                "on-secondary-fixed": "#2f1500",
+                "tertiary": "#3c1e00",
+                "primary-fixed": "#d7e2ff",
+                "on-primary-container": "#89a5dd",
+                "error": "#ba1a1a",
+                "secondary": "#904d00"
+              },
+              fontFamily: {
+                "headline": ["Public Sans"],
+                "body": ["Work Sans"],
+                "label": ["Inter"]
+              },
+              borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+            },
+          },
+        }
+      </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Work Sans', sans-serif; }
+        h1, h2, h3, .brand-logo { font-family: 'Public Sans', sans-serif; }
+        .label-text { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface antialiased">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-[#F8F9FA] dark:bg-slate-950/85 backdrop-blur-md shadow-sm dark:shadow-none font-['Public_Sans'] antialiased">
+<div class="flex items-center justify-between px-6 h-16 w-full">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold text-[#1B3A6B] dark:text-blue-200">EduVidya Pro</span>
+<div class="hidden md:flex items-center gap-6">
+<a class="text-[#1B3A6B] dark:text-slate-400 hover:bg-[#F3F4F5] px-3 py-2 rounded-lg transition-colors" href="#">Dashboard</a>
+<a class="text-[#1B3A6B] dark:text-slate-400 hover:bg-[#F3F4F5] px-3 py-2 rounded-lg transition-colors" href="#">Courses</a>
+<a class="text-[#904D00] border-b-2 border-[#904D00] px-1 py-2 font-semibold" href="#">Settings</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline-variant text-sm">search</span>
+<input class="bg-surface-container-low border-none rounded-full pl-10 pr-4 py-2 text-sm w-64 focus:ring-2 focus:ring-primary/20" placeholder="Search resources..." type="text"/>
+</div>
+<button class="p-2 text-[#1B3A6B] hover:bg-[#F3F4F5] rounded-full transition-colors active:scale-95 duration-200">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-[#1B3A6B] hover:bg-[#F3F4F5] rounded-full transition-colors active:scale-95 duration-200">
+<span class="material-symbols-outlined">help</span>
+</button>
+<div class="h-8 w-8 rounded-full overflow-hidden border border-outline-variant/30">
+<img alt="User profile avatar" data-alt="Close-up professional headshot of a young student with a friendly expression, soft natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD8QKbf_cTHtmKLxDAK6LsjHeoqKgxRzKQYEPbSBtenc_Lx4zioZBnEEqxxpBRxK5gLAcnzzKeQcfMNcJQ5RLzh64cSv3OsmNDTnxGDr-GtcONosbaBlqrhQdNB7F4EAttGzsRrgAJApLnmTtV_HfAOxCy8dLd8ZENPpCJL-UxJOJxOIH2aFdhrH82mlJA2aANqXETzszSTRrM0Mkss0LX23IhlJj0mIop73oQyxLYSvKhu4FGbBrg-__xuzwHKvEs7MJCIodbpn7Q"/>
+</div>
+</div>
+</div>
+</nav>
+<div class="pt-16 flex min-h-screen">
+<!-- SideNavBar -->
+<aside class="h-screen w-64 sticky left-0 top-16 bg-[#F3F4F5] dark:bg-slate-900 flex flex-col gap-2 p-4 transition-all duration-300 ease-in-out">
+<div class="mb-6 px-2">
+<h2 class="text-[#1B3A6B] font-headline font-bold text-lg leading-tight">Settings</h2>
+<p class="text-on-surface-variant text-xs font-label">Manage your account</p>
+</div>
+<nav class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-4 py-3 bg-[#FFFFFF] dark:bg-slate-800 text-[#904D00] dark:text-orange-400 rounded-lg shadow-sm font-['Public_Sans'] font-medium transition-all" href="#personal">
+<span class="material-symbols-outlined text-[20px]">person</span>
+<span class="text-sm">Personal Info</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#1B3A6B] dark:text-slate-400 hover:text-[#904D00] hover:bg-[#FFFFFF]/50 dark:hover:bg-slate-800/50 rounded-lg font-['Public_Sans'] font-medium transition-all" href="#academic">
+<span class="material-symbols-outlined text-[20px]">school</span>
+<span class="text-sm">Academic Goals</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#1B3A6B] dark:text-slate-400 hover:text-[#904D00] hover:bg-[#FFFFFF]/50 dark:hover:bg-slate-800/50 rounded-lg font-['Public_Sans'] font-medium transition-all" href="#payments">
+<span class="material-symbols-outlined text-[20px]">payments</span>
+<span class="text-sm">Payments</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#1B3A6B] dark:text-slate-400 hover:text-[#904D00] hover:bg-[#FFFFFF]/50 dark:hover:bg-slate-800/50 rounded-lg font-['Public_Sans'] font-medium transition-all" href="#security">
+<span class="material-symbols-outlined text-[20px]">verified_user</span>
+<span class="text-sm">Security</span>
+</a>
+</nav>
+<div class="mt-auto p-4 bg-primary-container rounded-xl">
+<p class="text-primary-fixed text-xs mb-2 font-medium">Unlock all premium lectures and mock tests.</p>
+<button class="w-full py-2 bg-secondary text-on-secondary rounded-md text-sm font-bold active:scale-95 transition-transform">
+                    Upgrade to Premium
+                </button>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 p-8 lg:p-12 bg-surface">
+<div class="max-w-4xl mx-auto space-y-12">
+<!-- Personal Info Section -->
+<section class="scroll-mt-24" id="personal">
+<header class="mb-8">
+<h1 class="text-3xl font-extrabold text-primary tracking-tight mb-2">Personal Profile</h1>
+<p class="text-on-surface-variant">Update your photo and personal details here.</p>
+</header>
+<div class="bg-surface-container-lowest rounded-xl p-8 shadow-sm">
+<!-- Profile Image Upload -->
+<div class="flex flex-col md:flex-row items-center gap-8 mb-10 pb-10 border-b border-surface-container">
+<div class="relative group">
+<div class="w-24 h-24 rounded-full overflow-hidden border-4 border-surface-container-low">
+<img alt="User Profile" data-alt="Close-up professional headshot of a young student with a friendly expression, soft natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBpFDBeHAJ1CBBXnxwkdHi_VO1HnX_aG1dmGdXqfxLEF51nb2RFoIgVrgvJhPhnIp6c8ZgTKqVwb-0objSCoCFz18kZCyVsyxqdlUzMZlQVQ221oq6xicqqIjWRKSms34p1D0AFJb4FWe8CpuOBAXVAJPMOvcs_0TEAm4g8OdU-2c1FLyUG5YlVlL7tU6ucDmWpYYRU9lRvj4Bbtfx2-h9bOHOiILC7lVBoSlOyA_Mx2NOrAklUQ6Fsrxbo2eQg3B_R6U8YkgwsO1U"/>
+</div>
+<button class="absolute bottom-0 right-0 p-1.5 bg-secondary text-on-secondary rounded-full shadow-lg hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-sm">edit</span>
+</button>
+</div>
+<div class="text-center md:text-left">
+<h3 class="font-headline font-bold text-lg text-primary">Your Avatar</h3>
+<p class="text-on-surface-variant text-sm mb-4">JPG, GIF or PNG. Max size of 800K</p>
+<div class="flex gap-3 justify-center md:justify-start">
+<button class="px-4 py-2 bg-secondary text-on-secondary text-sm font-bold rounded-md">Upload New</button>
+<button class="px-4 py-2 text-primary border border-outline-variant/20 text-sm font-semibold rounded-md hover:bg-surface-container-low">Remove</button>
+</div>
+</div>
+</div>
+<!-- Form Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="space-y-1.5">
+<label class="text-xs font-bold text-on-surface-variant uppercase tracking-wider">Full Name</label>
+<input class="w-full bg-surface-container-low border-none rounded-md px-4 py-3 text-on-surface focus:ring-2 focus:ring-primary/20 focus:border-b-2 focus:border-primary" type="text" value="Aditya Deshmukh"/>
+</div>
+<div class="space-y-1.5">
+<label class="text-xs font-bold text-on-surface-variant uppercase tracking-wider">Email Address</label>
+<div class="relative">
+<input class="w-full bg-surface-container-low border-none rounded-md px-4 py-3 text-on-surface focus:ring-2 focus:ring-primary/20" type="email" value="aditya.d@edupro.in"/>
+<div class="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-1.5 px-2 py-0.5 bg-surface-container-highest rounded-full">
+<span class="material-symbols-outlined text-[14px] text-secondary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="text-[10px] font-bold text-on-surface-variant">VERIFIED</span>
+</div>
+</div>
+</div>
+<div class="space-y-1.5">
+<label class="text-xs font-bold text-on-surface-variant uppercase tracking-wider">Phone Number</label>
+<input class="w-full bg-surface-container-low border-none rounded-md px-4 py-3 text-on-surface focus:ring-2 focus:ring-primary/20" type="tel" value="+91 98765 43210"/>
+</div>
+<div class="space-y-1.5">
+<label class="text-xs font-bold text-on-surface-variant uppercase tracking-wider">Address</label>
+<input class="w-full bg-surface-container-low border-none rounded-md px-4 py-3 text-on-surface focus:ring-2 focus:ring-primary/20" type="text" value="Pune, Maharashtra, India"/>
+</div>
+</div>
+<!-- Language Preference -->
+<div class="mt-10 pt-10 border-t border-surface-container">
+<h3 class="font-headline font-bold text-primary mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">translate</span>
+                                Language Preferences
+                            </h3>
+<div class="flex flex-wrap gap-4">
+<label class="flex-1 min-w-[120px] cursor-pointer group">
+<input checked="" class="hidden peer" name="lang" type="radio"/>
+<div class="p-4 rounded-xl border-2 border-surface-container peer-checked:border-secondary peer-checked:bg-secondary-container/5 transition-all text-center">
+<p class="font-headline font-bold text-primary">Marathi</p>
+<p class="text-xs text-on-surface-variant mt-1">मराठी</p>
+</div>
+</label>
+<label class="flex-1 min-w-[120px] cursor-pointer group">
+<input class="hidden peer" name="lang" type="radio"/>
+<div class="p-4 rounded-xl border-2 border-surface-container peer-checked:border-secondary peer-checked:bg-secondary-container/5 transition-all text-center">
+<p class="font-headline font-bold text-primary">Hindi</p>
+<p class="text-xs text-on-surface-variant mt-1">हिन्दी</p>
+</div>
+</label>
+<label class="flex-1 min-w-[120px] cursor-pointer group">
+<input class="hidden peer" name="lang" type="radio"/>
+<div class="p-4 rounded-xl border-2 border-surface-container peer-checked:border-secondary peer-checked:bg-secondary-container/5 transition-all text-center">
+<p class="font-headline font-bold text-primary">English</p>
+<p class="text-xs text-on-surface-variant mt-1">Default</p>
+</div>
+</label>
+</div>
+</div>
+</div>
+</section>
+<!-- Academic Goals Section -->
+<section class="scroll-mt-24" id="academic">
+<header class="mb-6">
+<h2 class="text-2xl font-bold text-primary">Academic Track</h2>
+</header>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="bg-surface-container-low p-6 rounded-xl border-l-4 border-secondary">
+<span class="material-symbols-outlined text-primary mb-3">account_balance</span>
+<p class="text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-1">Selected Board</p>
+<p class="text-lg font-bold text-primary">Maharashtra SSC</p>
+</div>
+<div class="bg-surface-container-low p-6 rounded-xl border-l-4 border-primary">
+<span class="material-symbols-outlined text-primary mb-3">military_tech</span>
+<p class="text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-1">Current Grade</p>
+<p class="text-lg font-bold text-primary">Class 10</p>
+</div>
+<div class="bg-primary-container p-6 rounded-xl relative overflow-hidden group">
+<div class="absolute -right-4 -bottom-4 opacity-10 transition-transform group-hover:scale-110">
+<span class="material-symbols-outlined text-8xl text-surface">star</span>
+</div>
+<span class="material-symbols-outlined text-secondary-container mb-3" style="font-variation-settings: 'FILL' 1;">target</span>
+<p class="text-xs font-bold text-primary-fixed uppercase tracking-widest mb-1">Target Exam</p>
+<p class="text-lg font-bold text-white">JEE Advanced 2026</p>
+</div>
+</div>
+</section>
+<!-- Payments Section -->
+<section class="scroll-mt-24" id="payments">
+<header class="mb-6 flex justify-between items-end">
+<div>
+<h2 class="text-2xl font-bold text-primary">Payment Management</h2>
+<p class="text-on-surface-variant text-sm">Manage your billing and subscription history.</p>
+</div>
+<div class="px-4 py-2 bg-secondary-container/10 border border-secondary/20 rounded-full flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-secondary animate-pulse"></div>
+<span class="text-sm font-bold text-secondary">Active Subscription: Premium</span>
+</div>
+</header>
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm">
+<div class="p-6 bg-surface-container-low flex justify-between items-center">
+<h3 class="font-headline font-bold text-primary">Recent Transactions</h3>
+<button class="text-primary font-semibold text-sm hover:underline">Download Invoices</button>
+</div>
+<div class="divide-y divide-surface-container">
+<!-- Transaction Row -->
+<div class="p-6 flex items-center justify-between hover:bg-surface transition-colors">
+<div class="flex items-center gap-4">
+<div class="h-10 w-10 rounded-lg bg-surface-container flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">receipt_long</span>
+</div>
+<div>
+<p class="font-bold text-on-surface">Annual Premium Plan</p>
+<p class="text-xs text-on-surface-variant">Order #EV-9921 • Oct 12, 2023</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-bold text-primary">₹4,999.00</p>
+<p class="text-[10px] font-bold text-secondary uppercase tracking-tighter">Success</p>
+</div>
+</div>
+<!-- Transaction Row -->
+<div class="p-6 flex items-center justify-between hover:bg-surface transition-colors">
+<div class="flex items-center gap-4">
+<div class="h-10 w-10 rounded-lg bg-surface-container flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">receipt_long</span>
+</div>
+<div>
+<p class="font-bold text-on-surface">Mock Test Series Add-on</p>
+<p class="text-xs text-on-surface-variant">Order #EV-8102 • Aug 05, 2023</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-bold text-primary">₹999.00</p>
+<p class="text-[10px] font-bold text-secondary uppercase tracking-tighter">Success</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Save Footer -->
+<footer class="pt-8 border-t border-surface-container-high flex justify-end gap-4">
+<button class="px-6 py-2.5 text-primary font-bold hover:bg-surface-container-low rounded-md transition-colors">Discard Changes</button>
+<button class="px-10 py-2.5 bg-secondary text-on-secondary font-bold rounded-md shadow-lg shadow-secondary/20 active:scale-95 transition-transform">
+                        Save Preferences
+                    </button>
+</footer>
+</div>
+</main>
+</div>
+</body></html>

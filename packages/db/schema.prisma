@@ -1,0 +1,1470 @@
+// ============================================================================
+// EduVidya Pro - Prisma Schema
+// Version: 1.0
+// Description: Complete database schema for EduVidya Pro tutoring platform
+// ============================================================================
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ============================================================================
+// ENUMS
+// ============================================================================
+
+enum Role {
+  STUDENT
+  TUTOR
+  PARENT
+  SCHOOL
+  ADMIN
+}
+
+enum Language {
+  MARATHI
+  HINDI
+  ENGLISH
+  TAMIL
+  TELUGU
+  KANNADA
+  GUJARATI
+  BENGALI
+  PUNJABI
+  MALAYALAM
+  ODIA
+  ASSAMESE
+}
+
+enum Board {
+  CBSE
+  ICSE
+  SSC
+  HSC
+  KARNATAKA
+  TAMILNADU
+  MAHARASHTRA
+  UP
+  RAJASTHAN
+  OTHER
+}
+
+enum SessionType {
+  ONE_ON_ONE
+  GROUP
+  WEBINAR
+}
+
+enum SessionStatus {
+  SCHEDULED
+  LIVE
+  COMPLETED
+  CANCELLED
+  NO_SHOW
+}
+
+enum PaymentMethod {
+  UPI
+  CREDIT_CARD
+  DEBIT_CARD
+  NETBANKING
+  EMI
+  WALLET
+}
+
+enum PaymentStatus {
+  PENDING
+  PROCESSING
+  CAPTURED
+  FAILED
+  REFUNDED
+}
+
+enum SubscriptionPlan {
+  FREE
+  BASIC
+  STANDARD
+  PREMIUM
+  COMPETITIVE
+}
+
+enum SubscriptionStatus {
+  ACTIVE
+  EXPIRED
+  CANCELLED
+  PAUSED
+}
+
+enum ExamType {
+  JEE
+  NEET
+  MPSC
+  UPSC
+  SSC
+  IBPS
+  CLAT
+  CAT
+  BOARD_10
+  BOARD_12
+}
+
+enum LicenseType {
+  BASIC
+  PREMIUM
+  ENTERPRISE
+}
+
+enum NotificationType {
+  SESSION_REMINDER
+  SESSION_CANCELLED
+  SESSION_RESCHEDULED
+  PAYMENT_RECEIVED
+  PAYMENT_FAILED
+  REFUND_PROCESSED
+  TUTOR_APPROVED
+  TUTOR_REJECTED
+  BADGE_EARNED
+  LEVEL_UP
+  STREAK_MILESTONE
+  REVIEW_RECEIVED
+  MESSAGE_RECEIVED
+  SUBSCRIPTION_EXPIRING
+  SUBSCRIPTION_EXPIRED
+  PARENT_WEEKLY_REPORT
+  AI_DAILY_LIMIT_REACHED
+  NEW_MESSAGE
+  TOURNAMENT_STARTING
+  SYSTEM_ANNOUNCEMENT
+}
+
+enum NotificationChannel {
+  IN_APP
+  EMAIL
+  SMS
+  WHATSAPP
+  PUSH
+}
+
+// ============================================================================
+// USER & AUTHENTICATION MODELS
+// ============================================================================
+
+model User {
+  id             String    @id @default(cuid())
+  name           String
+  email          String    @unique
+  phone          String    @unique
+  passwordHash   String
+  role           Role
+  languagePref   Language  @default(MARATHI)
+  board          Board?
+  grade          Int?
+  state          String?
+  city           String?
+  avatarUrl      String?
+  isPhoneVerified Boolean   @default(false)
+  isEmailVerified Boolean   @default(false)
+  isActive       Boolean   @default(true)
+  lastLoginAt    DateTime?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  // Relations
+  tutorProfile        TutorProfile?
+  parentProfile       ParentProfile?
+  studentProfile      StudentProfile?
+  schoolProfile       SchoolProfile?
+  sentNotifications   Notification[] @relation("NotificationRecipient")
+  payments            Payment[]
+  subscription        Subscription?
+  xpTransactions      XPTransaction[]
+  sessionsAsStudent   Session[]     @relation("StudentSessions")
+  sessionsAsTutor     Session[]     @relation("TutorSessions")
+  sessionFeedbackFrom SessionFeedback[] @relation("FeedbackFrom")
+  sessionFeedbackTo   SessionFeedback[] @relation("FeedbackTo")
+  courseEnrollments   Enrollment[]  @relation("StudentEnrollments")
+  coursesCreated      Course[]      @relation("TutorCourses")
+  testAttempts        TestAttempt[]
+  childLinks          ParentChildLink[] @relation("ParentRelation")
+  parentOf            ParentChildLink[] @relation("ChildRelation")
+
+  @@index([email])
+  @@index([phone])
+  @@index([role])
+  @@index([isActive])
+  @@index([createdAt])
+}
+
+model TutorProfile {
+  id                  String   @id @default(cuid())
+  userId              String   @unique
+  user                User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  // Professional Info
+  bio                 String?
+  headline            String?
+  videoIntroUrl       String?
+  yearsOfExperience   Int      @default(0)
+  
+  // Subjects & Boards
+  subjects            String[] // JSON array stored as string[]
+  boards              Board[]
+  languages           Language[]
+  
+  // Pricing
+  hourlyRate          Int      @default(0) // in paisa
+  groupRate           Int      @default(0) // per seat
+  trialMinutes        Int      @default(15)
+  
+  // Stats
+  rating              Float    @default(0)
+  totalRatings        Int      @default(0)
+  totalSessions       Int      @default(0)
+  totalEarnings       Int      @default(0) // in paisa
+  
+  // Verification
+  isVerified          Boolean  @default(false)
+  isBackgroundChecked Boolean  @default(false)
+  verificationStatus  String   @default("PENDING")
+  verificationDocs    Json?    // Store document URLs
+  
+  // Availability
+  maxStudentsPerSlot  Int      @default(1)
+  
+  // Earnings
+  pendingPayout       Int      @default(0)
+  lastPayoutAt        DateTime?
+  
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  availabilities      TutorAvailability[]
+  payouts            TutorPayout[]
+
+  @@index([userId])
+  @@index([isVerified])
+  @@index([rating])
+  @@index([hourlyRate])
+}
+
+model TutorAvailability {
+  id          String   @id @default(cuid())
+  tutorId     String
+  tutor       TutorProfile @relation(fields: [tutorId], references: [id], onDelete: Cascade)
+  
+  dayOfWeek   Int      // 0 = Sunday, 1 = Monday, etc.
+  startTime   String   // "09:00"
+  endTime     String   // "17:00"
+  isRecurring Boolean  @default(true)
+  effectiveFrom DateTime?
+  effectiveTo   DateTime?
+  isActive    Boolean  @default(true)
+  
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([tutorId])
+  @@index([dayOfWeek])
+  @@index([isActive])
+}
+
+model ParentProfile {
+  id           String   @id @default(cuid())
+  userId       String   @unique
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  occupation   String?
+  monthlyIncome String?
+  
+  // Preferences
+  preferWhatsapp Boolean @default(true)
+  preferEmail    Boolean @default(true)
+  weeklyReportDay Int   @default(6) // Saturday
+  
+  // Spending
+  spendingLimit    Int?  // Monthly limit in paisa
+  
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([userId])
+}
+
+model StudentProfile {
+  id           String   @id @default(cuid())
+  userId       String   @unique
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  // Academic
+  schoolName   String?
+  stream       String?  // SCIENCE, COMMERCE, ARTS
+  
+  // Learning
+  weakAreas    String[] // JSON array
+  strongAreas  String[]
+  learningStyle String? // VISUAL, AUDITORY, READING, KINESTHETIC
+  
+  // Gamification
+  xpPoints     Int      @default(0)
+  level        Int      @default(1)
+  streakDays   Int      @default(0)
+  lastActiveAt DateTime?
+  
+  // AI Usage
+  aiQueriesToday Int    @default(0)
+  aiDailyLimit  Int     @default(5)
+  
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([userId])
+  @@index([xpPoints])
+  @@index([level])
+}
+
+model SchoolProfile {
+  id           String   @id @default(cuid())
+  userId       String   @unique
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  // Institution Info
+  institutionName String
+  institutionType String // GOVT, PRIVATE, AIDED, INTERNATIONAL
+  affiliation     String?
+  
+  // Contact
+  address       String
+  city          String
+  state         String
+  pincode       String
+  principalName String
+  contactPerson String?
+  
+  // License
+  licenseType   LicenseType @default(BASIC)
+  maxStudents   Int         @default(100)
+  currentStudents Int        @default(0)
+  licenseExpiry DateTime?
+  
+  // Branding
+  customDomain  String?
+  logoUrl       String?
+  primaryColor  String   @default("#1B3A6B")
+  secondaryColor String  @default("#D97706")
+  
+  // Batches
+  batches       Batch[]
+  
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@index([userId])
+  @@index([licenseType])
+  @@index([city])
+  @@index([state])
+}
+
+model Batch {
+  id           String   @id @default(cuid())
+  schoolId     String
+  school       SchoolProfile @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  
+  name         String
+  description  String?
+  subject      String
+  grade        Int
+  assignedTutorId String?
+  
+  studentIds   String[] // Array of student user IDs
+  schedule     Json?    // [{dayOfWeek, startTime, endTime}]
+  
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([schoolId])
+  @@index([assignedTutorId])
+  @@index([isActive])
+}
+
+model ParentChildLink {
+  id           String   @id @default(cuid())
+  parentId     String
+  parent       User     @relation("ParentRelation", fields: [parentId], references: [id], onDelete: Cascade)
+  childId      String
+  child        User     @relation("ChildRelation", fields: [childId], references: [id], onDelete: Cascade)
+  
+  isPrimary    Boolean  @default(true)
+  createdAt    DateTime @default(now())
+
+  @@unique([parentId, childId])
+  @@index([parentId])
+  @@index([childId])
+}
+
+// ============================================================================
+// SESSION MODELS
+// ============================================================================
+
+model Session {
+  id             String        @id @default(cuid())
+  
+  // Participants
+  tutorId        String
+  tutor          User          @relation("TutorSessions", fields: [tutorId], references: [id], onDelete: Cascade)
+  studentId      String?
+  student        User?         @relation("StudentSessions", fields: [studentId], references: [id], onDelete: SetNull)
+  
+  // Session Details
+  type           SessionType
+  subject        String
+  board          Board?
+  grade          Int?
+  language       Language      @default(MARATHI)
+  
+  // Schedule
+  startTime      DateTime
+  endTime        DateTime
+  duration       Int           // in minutes
+  timezone       String        @default("Asia/Kolkata")
+  
+  // Status
+  status         SessionStatus @default(SCHEDULED)
+  
+  // Agora Video
+  agoraChannel   String?
+  agoraUid       Int?
+  recordingUrl   String?
+  recordingAvailableUntil DateTime?
+  
+  // Pricing
+  amount         Int           @default(0) // in paisa
+  currency       String        @default("INR")
+  
+  // Content
+  title          String
+  description    String?
+  notes          String?
+  
+  // Limits
+  maxStudents    Int           @default(1)
+  currentStudents Int          @default(0)
+  
+  // Metadata
+  whiteboardSnapshot String?
+  resources      Json?         // [{type, title, url}]
+  
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+
+  // Relations
+  feedback       SessionFeedback[]
+  bookings       SessionBooking[]
+  groupEnrollments SessionGroupEnrollment[]
+
+  @@index([tutorId])
+  @@index([studentId])
+  @@index([status])
+  @@index([startTime])
+  @@index([subject])
+  @@index([board])
+  @@index([createdAt])
+}
+
+model SessionBooking {
+  id           String   @id @default(cuid())
+  sessionId    String
+  session      Session  @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  studentId    String
+  
+  status       SessionStatus @default(SCHEDULED)
+  
+  // Payment
+  paymentId    String?
+  amount       Int      @default(0)
+  
+  // Trial
+  isTrial      Boolean  @default(false)
+  
+  // Attendance
+  joinedAt     DateTime?
+  leftAt       DateTime?
+  attended     Boolean?
+  
+  // Reschedule
+  rescheduleCount Int   @default(0)
+  lastRescheduleAt DateTime?
+  
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@unique([sessionId, studentId])
+  @@index([sessionId])
+  @@index([studentId])
+  @@index([status])
+}
+
+model SessionGroupEnrollment {
+  id           String   @id @default(cuid())
+  sessionId    String
+  session      Session  @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  studentId    String
+  
+  enrolledAt   DateTime @default(now())
+  paymentId    String?
+  amount       Int      @default(0)
+  attended     Boolean?
+  completionPercent Int @default(0)
+  
+  @@unique([sessionId, studentId])
+  @@index([sessionId])
+  @@index([studentId])
+}
+
+model SessionFeedback {
+  id           String   @id @default(cuid())
+  sessionId    String
+  session      Session  @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  
+  fromUserId   String
+  fromUser     User     @relation("FeedbackFrom", fields: [fromUserId], references: [id], onDelete: Cascade)
+  toUserId     String
+  toUser       User     @relation("FeedbackTo", fields: [toUserId], references: [id], onDelete: Cascade)
+  
+  rating       Int      // 1-5
+  comment      String?
+  strengths    String[] // ["explains clearly", "patient"]
+  improvements String[] // ["could be faster", "more examples"]
+  wouldRecommend Boolean @default(true)
+  
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@unique([sessionId, fromUserId])
+  @@index([sessionId])
+  @@index([fromUserId])
+  @@index([toUserId])
+  @@index([rating])
+}
+
+// ============================================================================
+// PAYMENT MODELS
+// ============================================================================
+
+model Payment {
+  id             String        @id @default(cuid())
+  userId         String
+  user           User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  // Amount
+  amount         Int           // in paisa
+  currency       String        @default("INR")
+  
+  // Gateway
+  method         PaymentMethod
+  gateway        String        @default("RAZORPAY")
+  gatewayOrderId String?
+  gatewayPaymentId String?
+  gatewaySignature String?
+  
+  // Status
+  status         PaymentStatus @default(PENDING)
+  
+  // GST
+  gstAmount      Int?
+  gstPercent     Float         @default(18)
+  gstNumber      String?
+  invoiceUrl     String?
+  
+  // Description
+  description    String?
+  
+  // Type
+  type           String        @default("SESSION") // SESSION, SUBSCRIPTION, COURSE, TEST
+  
+  // Metadata
+  metadata       Json?
+  
+  // Tutor Share (for session payments)
+  tutorId        String?
+  tutorShare     Int?
+  platformFee    Int?
+  
+  // Refund
+  refundId       String?
+  refundAmount   Int?
+  refundReason   String?
+  refundedAt     DateTime?
+  
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+
+  @@index([userId])
+  @@index([status])
+  @@index([gatewayOrderId])
+  @@index([gatewayPaymentId])
+  @@index([createdAt])
+  @@index([tutorId])
+  @@index([type])
+}
+
+model TutorPayout {
+  id             String   @id @default(cuid())
+  tutorId        String
+  tutorProfile   TutorProfile @relation(fields: [tutorId], references: [id], onDelete: Cascade)
+  
+  amount         Int      // in paisa
+  currency       String   @default("INR")
+  status         String   @default("PENDING") // PENDING, PROCESSING, COMPLETED, FAILED
+  
+  // Bank Details
+  bankName       String?
+  accountNumber  String?
+  ifscCode       String?
+  
+  // Transaction
+  transactionId  String?
+  scheduledDate  DateTime
+  processedDate  DateTime?
+  
+  // TDS
+  grossAmount    Int
+  tdsAmount      Int      @default(0)
+  netAmount      Int
+  
+  failureReason  String?
+  
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@index([tutorId])
+  @@index([status])
+  @@index([scheduledDate])
+}
+
+model Wallet {
+  id             String   @id @default(cuid())
+  userId         String   @unique
+  
+  balance        Int      @default(0) // in paisa
+  currency       String   @default("INR")
+  
+  // Breakdown
+  referralCredits Int     @default(0)
+  cashbackBalance Int     @default(0)
+  
+  // Stats
+  totalSpent     Int      @default(0)
+  totalEarned    Int      @default(0)
+  
+  // Transactions
+  transactions    WalletTransaction[]
+  
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@index([userId])
+}
+
+model WalletTransaction {
+  id           String   @id @default(cuid())
+  walletId     String
+  wallet       Wallet   @relation(fields: [walletId], references: [id], onDelete: Cascade)
+  
+  type         String   // CREDIT, DEBIT
+  amount       Int      // in paisa
+  balanceAfter Int
+  
+  source       String   // REFERRAL, CASHBACK, REFUND, SUBSCRIPTION, SESSION, PURCHASE, PAYOUT
+  description  String
+  
+  referenceId  String?  // payment id, session id, etc.
+  
+  createdAt   DateTime @default(now())
+
+  @@index([walletId])
+  @@index([type])
+  @@index([createdAt])
+}
+
+// ============================================================================
+// SUBSCRIPTION MODELS
+// ============================================================================
+
+model Subscription {
+  id             String             @id @default(cuid())
+  userId         String             @unique
+  user           User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  plan           SubscriptionPlan
+  status         SubscriptionStatus @default(ACTIVE)
+  
+  // Billing
+  razorpaySubId  String?            // Razorpay subscription ID
+  currentPeriodStart DateTime
+  currentPeriodEnd   DateTime
+  
+  // Auto-renew
+  autoRenew      Boolean            @default(true)
+  cancelAtPeriodEnd Boolean         @default(false)
+  cancelledAt    DateTime?
+  
+  // Trial
+  isTrial        Boolean            @default(false)
+  trialEnd       DateTime?
+  
+  // Features
+  features       Json?              // {aiDoubtLimit, liveSessionLimit, etc.}
+  
+  createdAt      DateTime           @default(now())
+  updatedAt      DateTime           @updatedAt
+
+  @@index([userId])
+  @@index([status])
+  @@index([plan])
+  @@index([currentPeriodEnd])
+}
+
+// ============================================================================
+// COURSE MODELS
+// ============================================================================
+
+model Course {
+  id           String   @id @default(cuid())
+  tutorId      String
+  tutor        User     @relation("TutorCourses", fields: [tutorId], references: [id], onDelete: Cascade)
+  
+  title        String
+  titleMr      String?  // Marathi
+  titleHi      String?  // Hindi
+  
+  description  String
+  descriptionMr String?
+  descriptionHi String?
+  
+  language     Language @default(MARATHI)
+  board        Board?
+  subject      String
+  grade        Int?
+  
+  // Exam Prep
+  examType     ExamType?
+  
+  // Pricing
+  price        Int      @default(0) // in paisa, 0 = free
+  currency     String   @default("INR")
+  isPaid       Boolean  @default(false)
+  
+  // Media
+  thumbnailUrl String?
+  previewVideoUrl String?
+  
+  // Stats
+  totalEnrollments Int  @default(0)
+  totalRatings     Int  @default(0)
+  averageRating    Float @default(0)
+  totalDuration    Int  @default(0) // in seconds
+  totalLessons     Int  @default(0)
+  
+  // Content
+  chapters      CourseChapter[]
+  enrollments   Enrollment[]
+  
+  // Status
+  isPublished   Boolean @default(false)
+  isFeatured    Boolean @default(false)
+  isRejected    Boolean @default(false)
+  rejectionReason String?
+  
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([tutorId])
+  @@index([subject])
+  @@index([board])
+  @@index([language])
+  @@index([isPublished])
+  @@index([isFeatured])
+  @@index([examType])
+  @@index([createdAt])
+}
+
+model CourseChapter {
+  id           String   @id @default(cuid())
+  courseId     String
+  course       Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  
+  title        String
+  titleMr      String?
+  titleHi      String?
+  
+  description  String?
+  descriptionMr String?
+  descriptionHi String?
+  
+  position     Int      @default(0)
+  totalDuration Int     @default(0) // in seconds
+  
+  // Preview
+  isPreview    Boolean  @default(false)
+  previewVideoUrl String?
+  
+  lessons      CourseLesson[]
+  
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([courseId])
+  @@index([position])
+}
+
+model CourseLesson {
+  id           String   @id @default(cuid())
+  chapterId   String
+  chapter      CourseChapter @relation(fields: [chapterId], references: [id], onDelete: Cascade)
+  
+  title        String
+  titleMr      String?
+  titleHi      String?
+  
+  description  String?
+  
+  videoUrl     String?
+  videoDuration Int     @default(0) // in seconds
+  
+  position     Int      @default(0)
+  
+  // Resources
+  resources    Json?    // [{type, title, url, size}]
+  
+  // Preview
+  isFree       Boolean  @default(false)
+  isPreview    Boolean  @default(false)
+  
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([chapterId])
+  @@index([position])
+}
+
+model Enrollment {
+  id           String   @id @default(cuid())
+  studentId    String
+  student      User     @relation("StudentEnrollments", fields: [studentId], references: [id], onDelete: Cascade)
+  courseId     String
+  course       Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  
+  // Progress
+  completedChapters Int @default(0)
+  completedLessons  Int @default(0)
+  progressPercent    Int @default(0) // 0-100
+  lastWatchedAt      DateTime?
+  
+  // Payment
+  paymentId    String?
+  amountPaid   Int      @default(0)
+  
+  // Status
+  isActive     Boolean  @default(true)
+  isRefunded   Boolean  @default(false)
+  
+  // Completion
+  completedAt  DateTime?
+  certificateUrl String?
+  
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@unique([studentId, courseId])
+  @@index([studentId])
+  @@index([courseId])
+  @@index([isActive])
+}
+
+model LessonProgress {
+  id           String   @id @default(cuid())
+  studentId    String
+  lessonId     String
+  courseId     String
+  
+  watchedSeconds Int    @default(0)
+  totalSeconds  Int
+  progressPercent Int   @default(0) // 0-100
+  
+  isCompleted   Boolean  @default(false)
+  completedAt  DateTime?
+  
+  lastWatchedAt DateTime @default(now())
+
+  @@unique([studentId, lessonId])
+  @@index([studentId])
+  @@index([lessonId])
+  @@index([courseId])
+}
+
+// ============================================================================
+// TEST MODELS
+// ============================================================================
+
+model TestSeries {
+  id           String   @id @default(cuid())
+  
+  title        String
+  titleMr      String?
+  titleHi      String?
+  
+  description  String?
+  descriptionMr String?
+  descriptionHi String?
+  
+  examType     ExamType?
+  subject      String?
+  board        Board?
+  grade        Int?
+  language     Language @default(MARATHI)
+  
+  // Pricing
+  price        Int      @default(0) // in paisa
+  currency     String   @default("INR")
+  
+  // Stats
+  totalTests   Int      @default(0)
+  totalEnrollments Int  @default(0)
+  
+  // Content
+  tests        MockTest[]
+  
+  isPublished  Boolean  @default(false)
+  isFeatured   Boolean  @default(false)
+  
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([examType])
+  @@index([subject])
+  @@index([isPublished])
+  @@index([isFeatured])
+}
+
+model MockTest {
+  id           String   @id @default(cuid())
+  testSeriesId String?
+  testSeries   TestSeries? @relation(fields: [testSeriesId], references: [id], onDelete: SetNull)
+  
+  title        String
+  titleMr      String?
+  titleHi      String?
+  
+  // Questions
+  questions    Json     // [{id, type, question, options, correctAnswer, marks, explanation}]
+  
+  // Settings
+  timeLimit    Int      @default(60) // in minutes
+  totalMarks   Int      @default(100)
+  negativeMarking Float @default(0)
+  
+  // Difficulty
+  difficulty   String   @default("MEDIUM") // EASY, MEDIUM, HARD
+  
+  // Stats
+  attemptCount Int      @default(0)
+  averageScore Float?
+  
+  // Visibility
+  isFree       Boolean  @default(false)
+  isPublished  Boolean  @default(false)
+  
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([testSeriesId])
+  @@index([isPublished])
+  @@index([difficulty])
+}
+
+model TestAttempt {
+  id           String   @id @default(cuid())
+  studentId    String
+  student      User     @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  testId       String
+  
+  // Answers
+  answers      Json     // [{questionId, answer, isCorrect, timeSpent}]
+  
+  // Results
+  score        Int
+  totalMarks   Int
+  percentage   Float
+  
+  // Time
+  timeTaken    Int      // in seconds
+  startedAt    DateTime
+  completedAt  DateTime
+  
+  // Analysis
+  strengths    String[]
+  weaknesses   String[]
+  timePerTopic Json?     // {topic: seconds}
+  
+  // Rank
+  rank         Int?
+  percentile   Float?
+  
+  // Review
+  isReviewed   Boolean  @default(false)
+  
+  createdAt    DateTime @default(now())
+
+  @@index([studentId])
+  @@index([testId])
+  @@index([score])
+  @@index([completedAt])
+}
+
+// ============================================================================
+// NOTIFICATION MODELS
+// ============================================================================
+
+model Notification {
+  id           String             @id @default(cuid())
+  userId       String
+  user         User               @relation("NotificationRecipient", fields: [userId], references: [id], onDelete: Cascade)
+  
+  type         NotificationType
+  channel      NotificationChannel @default(IN_APP)
+  
+  title        String
+  titleMr      String?
+  titleHi      String?
+  
+  body         String
+  bodyMr       String?
+  bodyHi       String?
+  
+  // Data
+  data         Json?              // {actionUrl, sessionId, etc.}
+  
+  // Status
+  isRead       Boolean            @default(false)
+  isSent       Boolean            @default(false)
+  sentAt       DateTime?
+  
+  // Delivery
+  deliveryAttempts Int            @default(0)
+  lastAttemptAt    DateTime?
+  failureReason    String?
+  
+  createdAt    DateTime           @default(now())
+
+  @@index([userId])
+  @@index([type])
+  @@index([isRead])
+  @@index([createdAt])
+}
+
+// ============================================================================
+// GAMIFICATION MODELS
+// ============================================================================
+
+model XPTransaction {
+  id           String   @id @default(cuid())
+  userId       String
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  points       Int
+  action       String   // LESSON_COMPLETED, SESSION_ATTENDED, TEST_PASSED, STREAK_BONUS, etc.
+  description  String
+  
+  // Source
+  referenceId  String?  // session id, lesson id, etc.
+  referenceType String? // SESSION, LESSON, TEST, STREAK
+  
+  createdAt    DateTime @default(now())
+
+  @@index([userId])
+  @@index([action])
+  @@index([createdAt])
+}
+
+model Badge {
+  id           String   @id @default(cuid())
+  
+  name         String
+  nameMr       String?
+  nameHi       String?
+  
+  description  String
+  descriptionMr String?
+  descriptionHi String?
+  
+  icon         String   // emoji or URL
+  rarity       String   @default("COMMON") // COMMON, RARE, EPIC, LEGENDARY
+  category     String   // ACADEMIC, STREAK, SOCIAL, SPECIAL
+  
+  // Criteria
+  criteriaType String   // SESSIONS_COMPLETED, PERFECT_SCORE, STREAK_DAYS, etc.
+  criteriaValue Int     @default(1)
+  criteriaSubject String? // For subject-specific badges
+  
+  xpReward     Int      @default(0)
+  
+  isActive     Boolean  @default(true)
+  
+  createdAt    DateTime @default(now())
+
+  earnedBadges EarnedBadge[]
+
+  @@index([category])
+  @@index([rarity])
+  @@index([isActive])
+}
+
+model EarnedBadge {
+  id           String   @id @default(cuid())
+  userId       String
+  badgeId      String
+  badge        Badge    @relation(fields: [badgeId], references: [id], onDelete: Cascade)
+  
+  earnedAt     DateTime @default(now())
+  
+  // Context
+  referenceId  String?
+  referenceType String?
+  
+  @@unique([userId, badgeId])
+  @@index([userId])
+  @@index([badgeId])
+}
+
+// ============================================================================
+// AI TUTOR (VIDYABOT) MODELS
+// ============================================================================
+
+model VidyaBotConversation {
+  id           String   @id @default(cuid())
+  userId       String
+  
+  subject      String?
+  board        Board?
+  grade        Int?
+  language     Language @default(MARATHI)
+  
+  messages     VidyaBotMessage[]
+  
+  // Stats
+  messageCount Int      @default(0)
+  
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([userId])
+  @@index([createdAt])
+}
+
+model VidyaBotMessage {
+  id           String   @id @default(cuid())
+  conversationId String
+  conversation  VidyaBotConversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  
+  role         String   // user, assistant
+  content      String
+  
+  // Attachments
+  attachments  Json?    // [{type, url, name}]
+  
+  // AI Analysis
+  topic        String?
+  confidence   Float?
+  
+  // Tokens
+  inputTokens  Int?
+  outputTokens Int?
+  
+  createdAt    DateTime @default(now())
+
+  @@index([conversationId])
+  @@index([createdAt])
+}
+
+model AIDoubtSubmission {
+  id           String   @id @default(cuid())
+  userId       String
+  
+  type         String   // TEXT, IMAGE, VOICE
+  
+  content      String   // text or transcript
+  imageUrl     String?
+  
+  // Context
+  subject      String?
+  chapter      String?
+  board        Board?
+  grade        Int?
+  
+  // Response
+  response     String?
+  responseTime Int?     // milliseconds
+  
+  // Feedback
+  wasHelpful   Boolean?
+  
+  // Tokens
+  tokensUsed   Int?
+  
+  createdAt    DateTime @default(now())
+
+  @@index([userId])
+  @@index([subject])
+  @@index([board])
+  @@index([createdAt])
+}
+
+// ============================================================================
+// CONTENT MODELS
+// ============================================================================
+
+model VideoContent {
+  id           String   @id @default(cuid())
+  
+  title        String
+  titleMr      String?
+  titleHi      String?
+  
+  description  String?
+  
+  subject      String
+  board        Board
+  grade        Int
+  chapter      String
+  
+  videoUrl     String
+  thumbnailUrl String?
+  duration     Int      // in seconds
+  
+  language     Language @default(MARATHI)
+  
+  difficulty   String   @default("MEDIUM")
+  
+  // Stats
+  views        Int      @default(0)
+  likes        Int      @default(0)
+  completionRate Float  @default(0)
+  
+  tags         String[]
+  
+  transcriptUrl String?
+  
+  isPublished  Boolean  @default(false)
+  isFeatured   Boolean  @default(false)
+  
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([subject])
+  @@index([board])
+  @@index([grade])
+  @@index([language])
+  @@index([isPublished])
+  @@index([views])
+}
+
+model PracticeQuestion {
+  id           String   @id @default(cuid())
+  
+  subject      String
+  board        Board
+  grade        Int
+  chapter      String
+  
+  type         String   // MCQ, SHORT_ANSWER, LONG_ANSWER, NUMERICAL
+  difficulty   String   @default("MEDIUM")
+  
+  question     String
+  questionMr   String?
+  questionHi   String?
+  
+  // Options (for MCQ)
+  options      Json?    // [{id, text, textMr, textHi, isCorrect}]
+  
+  // Answer
+  correctAnswer String
+  correctAnswerMr String?
+  correctAnswerHi String?
+  
+  explanation  String?
+  explanationMr String?
+  explanationHi String?
+  
+  marks        Int      @default(1)
+  
+  language     Language @default(MARATHI)
+  
+  hint         String?
+  
+  // Solution Video
+  solutionVideoUrl String?
+  
+  tags         String[]
+  
+  usageCount   Int      @default(0)
+  correctCount Int      @default(0)
+  
+  isPublished  Boolean  @default(false)
+  
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([subject])
+  @@index([board])
+  @@index([grade])
+  @@index([type])
+  @@index([difficulty])
+  @@index([language])
+}
+
+// ============================================================================
+// REVIEW MODELS
+// ============================================================================
+
+model Review {
+  id           String   @id @default(cuid())
+  tutorId      String
+  
+  studentId    String
+  sessionId    String?
+  
+  rating       Int      // 1-5
+  comment      String?
+  
+  strengths    String[]
+  improvements String[]
+  
+  isPublic     Boolean  @default(true)
+  isVerified   Boolean  @default(true) // Only after attending session
+  
+  reportCount  Int      @default(0)
+  
+  tutorResponse String?
+  tutorResponseAt DateTime?
+  
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([tutorId])
+  @@index([studentId])
+  @@index([rating])
+  @@index([createdAt])
+}
+
+// ============================================================================
+// ANALYTICS MODELS
+// ============================================================================
+
+model DailyActivity {
+  id           String   @id @default(cuid())
+  userId       String
+  date         DateTime @db.Date
+  
+  learningMinutes Int   @default(0)
+  xpEarned     Int      @default(0)
+  sessionsAttended Int  @default(0)
+  lessonsWatched Int    @default(0)
+  questionsAnswered Int @default(0)
+  aiQueries    Int      @default(0)
+  
+  createdAt    DateTime @default(now())
+  
+  @@unique([userId, date])
+  @@index([userId])
+  @@index([date])
+}
+
+model TutorDailyStats {
+  id           String   @id @default(cuid())
+  tutorId      String
+  date         DateTime @db.Date
+  
+  sessionsHeld Int      @default(0)
+  studentsTaught Int    @default(0)
+  earnings     Int      @default(0)
+  avgRating    Float?
+  
+  createdAt    DateTime @default(now())
+
+  @@unique([tutorId, date])
+  @@index([tutorId])
+  @@index([date])
+}
+
+// ============================================================================
+// SYSTEM MODELS
+// ============================================================================
+
+model AuditLog {
+  id           String   @id @default(cuid())
+  
+  userId       String?
+  action       String
+  entityType   String
+  entityId     String?
+  
+  oldData      Json?
+  newData      Json?
+  
+  ipAddress    String?
+  userAgent    String?
+  
+  createdAt    DateTime @default(now())
+
+  @@index([userId])
+  @@index([action])
+  @@index([entityType])
+  @@index([entityId])
+  @@index([createdAt])
+}
+
+model OtpVerification {
+  id           String   @id @default(cuid())
+  
+  phone        String
+  email        String?
+  
+  otp          String
+  type         String   @default("LOGIN") // LOGIN, VERIFICATION, PASSWORD_RESET
+  
+  expiresAt    DateTime
+  verifiedAt   DateTime?
+  
+  attempts     Int      @default(0)
+  
+  createdAt    DateTime @default(now())
+
+  @@index([phone])
+  @@index([email])
+  @@index([expiresAt])
+}
+
+model RefreshToken {
+  id           String   @id @default(cuid())
+  
+  userId       String
+  token        String   @unique
+  
+  expiresAt    DateTime
+  deviceInfo   String?
+  ipAddress    String?
+  
+  isRevoked    Boolean  @default(false)
+  revokedAt    DateTime?
+  
+  createdAt    DateTime @default(now())
+
+  @@index([userId])
+  @@index([token])
+  @@index([expiresAt])
+}

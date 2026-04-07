@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EduVidya Pro | Test Analysis</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700;900&amp;family=Work+Sans:wght@400;500;600&amp;family=Inter:wght@400;600;700&amp;family=Noto+Sans+Devanagari:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "secondary": "#904d00",
+              "surface-bright": "#f8f9fa",
+              "outline": "#747780",
+              "on-primary-container": "#89a5dd",
+              "on-tertiary-fixed": "#2e1500",
+              "on-tertiary-fixed-variant": "#693c0a",
+              "on-tertiary-container": "#d7985f",
+              "tertiary-fixed": "#ffdcc1",
+              "on-secondary-fixed-variant": "#6e3900",
+              "primary": "#002452",
+              "on-error-container": "#93000a",
+              "on-primary": "#ffffff",
+              "primary-fixed": "#d7e2ff",
+              "on-background": "#191c1d",
+              "error-container": "#ffdad6",
+              "surface-container-high": "#e7e8e9",
+              "on-primary-fixed-variant": "#294678",
+              "error": "#ba1a1a",
+              "inverse-on-surface": "#f0f1f2",
+              "surface-container": "#edeeef",
+              "on-surface": "#191c1d",
+              "on-secondary-fixed": "#2f1500",
+              "inverse-surface": "#2e3132",
+              "on-tertiary": "#ffffff",
+              "outline-variant": "#c4c6d0",
+              "inverse-primary": "#acc7ff",
+              "on-secondary": "#ffffff",
+              "surface-dim": "#d9dadb",
+              "surface-container-lowest": "#ffffff",
+              "surface": "#f8f9fa",
+              "primary-container": "#1b3a6b",
+              "surface-container-highest": "#e1e3e4",
+              "secondary-container": "#fe932c",
+              "on-surface-variant": "#44474f",
+              "surface-variant": "#e1e3e4",
+              "tertiary-fixed-dim": "#fcb87d",
+              "on-primary-fixed": "#001a40",
+              "tertiary-container": "#5b3000",
+              "surface-tint": "#425e91",
+              "on-secondary-container": "#663500",
+              "background": "#f8f9fa",
+              "surface-container-low": "#f3f4f5",
+              "on-error": "#ffffff",
+              "tertiary": "#3c1e00",
+              "secondary-fixed-dim": "#ffb77d",
+              "secondary-fixed": "#ffdcc3",
+              "primary-fixed-dim": "#acc7ff"
+            },
+            fontFamily: {
+              "headline": ["Public Sans"],
+              "body": ["Work Sans"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .glass-effect {
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+      }
+      body {
+        font-family: 'Work Sans', sans-serif;
+        -webkit-tap-highlight-color: transparent;
+      }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface selection:bg-secondary-container selection:text-on-secondary-container min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-[#F8F9FA]/85 backdrop-blur-xl shadow-[0px_8px_24px_rgba(25,28,29,0.04)] flex items-center justify-between px-6 py-4">
+<div class="flex items-center gap-4">
+<button class="text-[#1B3A6B] active:scale-95 duration-200 hover:opacity-80 transition-opacity">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="font-headline font-bold tracking-tight text-lg text-[#1B3A6B]">Test Analysis</h1>
+</div>
+<button class="text-[#1B3A6B] active:scale-95 duration-200 hover:opacity-80 transition-opacity">
+<span class="material-symbols-outlined">info</span>
+</button>
+</header>
+<main class="pt-20 px-4 space-y-6">
+<!-- Performance Summary Hero Card -->
+<section class="relative overflow-hidden rounded-xl bg-gradient-to-br from-primary to-primary-container p-6 text-on-primary shadow-lg">
+<div class="absolute top-0 right-0 -mr-8 -mt-8 w-32 h-32 bg-secondary opacity-10 rounded-full blur-2xl"></div>
+<div class="relative z-10 flex flex-col items-center text-center">
+<span class="font-label text-[10px] uppercase tracking-[0.2em] text-on-primary-container mb-2">Overall Performance</span>
+<div class="flex items-baseline gap-1">
+<span class="font-headline font-black text-5xl">92.5</span>
+<span class="text-xl font-bold text-secondary-container">th</span>
+</div>
+<p class="font-body text-sm mt-1 text-on-primary-container">Percentile Rank</p>
+<div class="mt-6 w-full bg-white/10 backdrop-blur-md rounded-full p-4 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+</div>
+<div class="text-left">
+<p class="font-label text-[10px] text-on-primary-container leading-none mb-1">TOPPER COMPARISON</p>
+<p class="font-headline font-bold text-sm text-white leading-none">Top 0.5% in Region</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-secondary-container">trending_up</span>
+</div>
+</div>
+</section>
+<!-- Subject-wise Mastery (Asymmetric Layout) -->
+<section>
+<h2 class="font-headline font-bold text-lg mb-4 px-2 flex items-center gap-2">
+                Subject Mastery
+                <div class="h-1 flex-grow bg-surface-container rounded-full"></div>
+</h2>
+<div class="grid grid-cols-2 gap-4">
+<!-- Physics -->
+<div class="col-span-2 bg-surface-container-lowest p-5 rounded-xl border-l-4 border-primary shadow-sm flex items-center justify-between">
+<div class="flex gap-4 items-center">
+<div class="w-12 h-12 rounded-full bg-surface-container-low flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">bolt</span>
+</div>
+<div>
+<h3 class="font-headline font-bold text-primary">Physics</h3>
+<p class="font-label text-xs text-on-surface-variant">42/50 Correct</p>
+</div>
+</div>
+<div class="relative w-14 h-14 flex items-center justify-center">
+<svg class="w-full h-full transform -rotate-90">
+<circle class="text-surface-container-high" cx="28" cy="28" fill="transparent" r="24" stroke="currentColor" stroke-width="6"></circle>
+<circle class="text-secondary" cx="28" cy="28" fill="transparent" r="24" stroke="currentColor" stroke-dasharray="150" stroke-dashoffset="24" stroke-width="6"></circle>
+</svg>
+<span class="absolute font-label text-[10px] font-bold">84%</span>
+</div>
+</div>
+<!-- Chemistry -->
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-sm border-b-4 border-secondary/20">
+<div class="w-10 h-10 mb-3 rounded-lg bg-secondary/10 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">science</span>
+</div>
+<h3 class="font-headline font-bold text-sm mb-1">Chemistry</h3>
+<div class="flex items-center gap-2">
+<span class="font-label text-xl font-bold text-secondary">92%</span>
+<span class="material-symbols-outlined text-[16px] text-secondary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</div>
+<!-- Mathematics -->
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-sm border-b-4 border-primary/20">
+<div class="w-10 h-10 mb-3 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">calculate</span>
+</div>
+<h3 class="font-headline font-bold text-sm mb-1">Mathematics</h3>
+<div class="flex items-center gap-2">
+<span class="font-label text-xl font-bold text-primary">76%</span>
+<span class="material-symbols-outlined text-[16px] text-primary">analytics</span>
+</div>
+</div>
+</div>
+</section>
+<!-- VidyaBot Insights Card (Marathi & English) -->
+<section class="bg-secondary-fixed text-on-secondary-fixed p-6 rounded-xl relative overflow-hidden">
+<div class="absolute right-[-10px] top-[-10px] opacity-10">
+<span class="material-symbols-outlined text-[80px]" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+</div>
+<div class="relative z-10">
+<div class="flex items-center gap-2 mb-4">
+<div class="bg-white p-1 rounded-full">
+<span class="material-symbols-outlined text-secondary text-sm" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</div>
+<h2 class="font-headline font-black text-sm uppercase tracking-wider">VidyaBot Insights</h2>
+</div>
+<div class="space-y-3">
+<div class="bg-white/40 p-3 rounded-lg border border-white/50">
+<p class="font-body text-xs font-semibold uppercase opacity-60 mb-1">Priority Weakness</p>
+<p class="font-headline font-bold text-lg mb-1">Rotational Mechanics</p>
+<p class="font-body text-sm leading-tight text-on-secondary-fixed-variant">
+                            परिवलन बलशास्त्र (Rotational Mechanics) विषयावर लक्ष केंद्रित करा. 
+                        </p>
+</div>
+<p class="font-body text-xs leading-relaxed italic">
+                        "You spent 4 mins longer on Question 12 compared to the topper. Revisit angular momentum conservation."
+                    </p>
+</div>
+</div>
+</section>
+<!-- Time Management Chart (Mobile List Style) -->
+<section class="bg-surface-container-low p-5 rounded-xl">
+<h2 class="font-headline font-bold text-sm mb-5 flex items-center justify-between">
+                Time Management
+                <span class="font-label text-[10px] text-on-surface-variant bg-surface-container-high px-2 py-1 rounded">Subject-wise (sec)</span>
+</h2>
+<div class="space-y-6">
+<!-- Physics Time -->
+<div class="space-y-2">
+<div class="flex justify-between text-xs font-bold">
+<span class="text-primary">Physics</span>
+<span class="text-on-surface-variant">45m vs 38m (Topper)</span>
+</div>
+<div class="relative h-2 w-full bg-surface-container-high rounded-full overflow-hidden">
+<div class="absolute h-full bg-primary rounded-full z-10" style="width: 85%;"></div>
+<div class="absolute h-full bg-secondary-container opacity-40 rounded-full z-0" style="width: 70%;"></div>
+</div>
+</div>
+<!-- Chemistry Time -->
+<div class="space-y-2">
+<div class="flex justify-between text-xs font-bold">
+<span class="text-primary">Chemistry</span>
+<span class="text-on-surface-variant">30m vs 32m (Topper)</span>
+</div>
+<div class="relative h-2 w-full bg-surface-container-high rounded-full overflow-hidden">
+<div class="absolute h-full bg-primary rounded-full z-10" style="width: 60%;"></div>
+<div class="absolute h-full bg-secondary-container opacity-40 rounded-full z-0" style="width: 65%;"></div>
+</div>
+</div>
+<!-- Mathematics Time -->
+<div class="space-y-2">
+<div class="flex justify-between text-xs font-bold">
+<span class="text-primary">Mathematics</span>
+<span class="text-on-surface-variant">55m vs 42m (Topper)</span>
+</div>
+<div class="relative h-2 w-full bg-surface-container-high rounded-full overflow-hidden">
+<div class="absolute h-full bg-primary rounded-full z-10" style="width: 95%;"></div>
+<div class="absolute h-full bg-secondary-container opacity-40 rounded-full z-0" style="width: 80%;"></div>
+</div>
+</div>
+</div>
+<div class="mt-6 flex justify-center gap-4 text-[10px] font-label font-bold uppercase tracking-tighter">
+<div class="flex items-center gap-1">
+<div class="w-3 h-3 bg-primary rounded-sm"></div>
+<span>Your Time</span>
+</div>
+<div class="flex items-center gap-1">
+<div class="w-3 h-3 bg-secondary-container/40 rounded-sm"></div>
+<span>Topper Time</span>
+</div>
+</div>
+</section>
+<!-- Question Review CTA -->
+<section class="pb-8">
+<button class="w-full bg-secondary text-on-secondary font-headline font-bold py-4 rounded-xl shadow-lg active:scale-95 duration-150 flex items-center justify-center gap-2 group">
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">find_in_page</span>
+                Review 18 Flagged Questions
+            </button>
+<p class="text-center mt-3 font-label text-[11px] text-on-surface-variant uppercase tracking-widest">3 Incorrect • 15 Unattempted</p>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full bg-[#FFFFFF]/90 backdrop-blur-md shadow-[0px_-4px_16px_rgba(0,0,0,0.04)] flex justify-around items-center px-4 pb-6 pt-3 z-50 rounded-t-[2rem]">
+<a class="flex flex-col items-center justify-center text-slate-500 hover:bg-slate-50 rounded-2xl transition-all px-5 py-2 active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-['Inter'] text-[11px] font-semibold uppercase tracking-wider mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 hover:bg-slate-50 rounded-2xl transition-all px-5 py-2 active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined">menu_book</span>
+<span class="font-['Inter'] text-[11px] font-semibold uppercase tracking-wider mt-1">Practice</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-[#FE932C]/15 text-[#904D00] rounded-2xl px-5 py-2 active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">analytics</span>
+<span class="font-['Inter'] text-[11px] font-semibold uppercase tracking-wider mt-1">Tests</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 hover:bg-slate-50 rounded-2xl transition-all px-5 py-2 active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-['Inter'] text-[11px] font-semibold uppercase tracking-wider mt-1">Profile</span>
+</a>
+</nav>
+</body></html>

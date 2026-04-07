@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EduVidya Pro - Student Onboarding</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700;900&amp;family=Work+Sans:wght@400;500;600&amp;family=Inter:wght@400;500;600&amp;family=Noto+Sans+Devanagari:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "inverse-on-surface": "#f0f1f2",
+              "outline-variant": "#c4c6d0",
+              "surface-variant": "#e1e3e4",
+              "on-secondary": "#ffffff",
+              "primary-container": "#1b3a6b",
+              "on-primary-fixed": "#001a40",
+              "on-tertiary-fixed": "#2e1500",
+              "background": "#f8f9fa",
+              "primary": "#002452",
+              "on-tertiary-container": "#d7985f",
+              "surface-bright": "#f8f9fa",
+              "on-tertiary": "#ffffff",
+              "primary-fixed-dim": "#acc7ff",
+              "on-surface": "#191c1d",
+              "on-primary": "#ffffff",
+              "on-tertiary-fixed-variant": "#693c0a",
+              "on-surface-variant": "#44474f",
+              "secondary-container": "#fe932c",
+              "secondary": "#904d00",
+              "on-secondary-fixed": "#2f1500",
+              "surface-container-highest": "#e1e3e4",
+              "secondary-fixed-dim": "#ffb77d",
+              "error": "#ba1a1a",
+              "tertiary-container": "#5b3000",
+              "error-container": "#ffdad6",
+              "tertiary-fixed-dim": "#fcb87d",
+              "outline": "#747780",
+              "on-primary-container": "#89a5dd",
+              "secondary-fixed": "#ffdcc3",
+              "surface-tint": "#425e91",
+              "surface-container-low": "#f3f4f5",
+              "on-secondary-fixed-variant": "#6e3900",
+              "on-secondary-container": "#663500",
+              "on-error-container": "#93000a",
+              "on-error": "#ffffff",
+              "inverse-primary": "#acc7ff",
+              "surface-container-high": "#e7e8e9",
+              "tertiary-fixed": "#ffdcc1",
+              "inverse-surface": "#2e3132",
+              "surface-container-lowest": "#ffffff",
+              "surface-dim": "#d9dadb",
+              "on-background": "#191c1d",
+              "tertiary": "#3c1e00",
+              "surface-container": "#edeeef",
+              "surface": "#f8f9fa",
+              "primary-fixed": "#d7e2ff",
+              "on-primary-fixed-variant": "#294678"
+            },
+            fontFamily: {
+              "headline": ["Public Sans"],
+              "body": ["Work Sans"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .scholarly-pattern {
+            background-color: transparent;
+            background-image: radial-gradient(#1b3a6b22 0.5px, transparent 0.5px), radial-gradient(#1b3a6b22 0.5px, #f8f9fa 0.5px);
+            background-size: 20px 20px;
+            background-position: 0 0,10px 10px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface font-body text-on-surface antialiased">
+<!-- TopAppBar Shell -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-6 h-16 bg-[#F8F9FA] dark:bg-slate-950">
+<div class="flex items-center gap-4">
+<button class="text-[#1B3A6B] dark:text-blue-400 hover:bg-[#F3F4F5] p-2 rounded-full transition-colors active:scale-95 duration-200">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<h1 class="font-public-sans font-bold text-lg tracking-tight text-[#1B3A6B] dark:text-blue-400">Digital Gurukul</h1>
+</div>
+<div class="h-10 w-10 rounded-full overflow-hidden border-2 border-primary-container">
+<img alt="Student Profile Avatar" data-alt="a professional headshot of a young male student wearing a neat shirt, with a clean neutral background and soft studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDO8RLIlID9Ri0A_nVP5oewhahvR3RewAi3bM7uNvXesfTvLEXmcFAsXAnC4UkkEv90wPDCbXIav8rX0uddY0VuBt_EAXS1_OsiPmU_NhMtrGglqFYFTRGvfD-1fl3ocXAh_fQTk2keW6aY6_jQy1Dit-P9Jv-HBznkZQ0yWQA-E6LfVVvlS3lJ5db0b6iN3DmUZbXYCkMnlLrA3nQNMQ2jCBCmi3hZEbRQzVZeIlBXW1XSUetFCKl5szCqZP3UOnccZFCrYuxerOI"/>
+</div>
+</header>
+<main class="pt-20 pb-32 px-6 max-w-lg mx-auto">
+<!-- Hero Section: Warm Greeting -->
+<section class="mt-4 mb-8 scholarly-pattern p-8 rounded-full border border-outline-variant/10 text-center">
+<h2 class="font-headline font-black text-3xl text-primary leading-tight tracking-tighter mb-2">Welcome to Your Scholarly Journey, Aditya!</h2>
+<p class="text-on-surface-variant text-sm font-medium opacity-80">Step into the future of learning with EduVidya Pro.</p>
+</section>
+<!-- Recommended: Diagnostic Test Card -->
+<section class="mb-8">
+<div class="bg-surface-container-lowest rounded-full p-6 shadow-[0px_8px_24px_rgba(25,28,29,0.06)] border border-outline-variant/20">
+<div class="flex justify-between items-start mb-4">
+<span class="bg-secondary-fixed text-on-secondary-fixed text-[10px] font-bold px-3 py-1 rounded-full tracking-widest uppercase">Recommended</span>
+<span class="material-symbols-outlined text-secondary" data-icon="auto_awesome">auto_awesome</span>
+</div>
+<h3 class="font-headline font-bold text-xl text-primary mb-2">Take a Diagnostic Test</h3>
+<p class="text-on-surface-variant text-sm leading-relaxed mb-6">Determine your baseline proficiency across subjects to unlock a personalized learning path tailored just for you.</p>
+<button class="w-full bg-secondary text-on-secondary py-3 rounded-md font-semibold text-sm flex items-center justify-center gap-2 hover:opacity-90 active:scale-95 duration-200">
+                    Start Assessment
+                    <span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</section>
+<!-- Bento-inspired Grid: Setup Actions -->
+<div class="grid grid-cols-2 gap-4 mb-8">
+<div class="bg-surface-container-low p-5 rounded-full hover:bg-surface-container transition-colors group">
+<div class="bg-primary-fixed-dim w-10 h-10 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-primary" data-icon="calendar_today">calendar_today</span>
+</div>
+<h4 class="font-headline font-bold text-sm text-primary leading-tight mb-1">Set Your Study Schedule</h4>
+<p class="text-[10px] text-on-surface-variant">Sync your routine</p>
+</div>
+<div class="bg-surface-container-low p-5 rounded-full hover:bg-surface-container transition-colors group">
+<div class="bg-tertiary-fixed w-10 h-10 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-tertiary" data-icon="explore">explore</span>
+</div>
+<h4 class="font-headline font-bold text-sm text-primary leading-tight mb-1">Explore the Library</h4>
+<p class="text-[10px] text-on-surface-variant">5000+ Resources</p>
+</div>
+</div>
+<!-- Meet VidyaBot Card -->
+<section class="mb-10">
+<div class="relative overflow-hidden bg-primary rounded-full p-8 text-on-primary">
+<!-- Decorative element -->
+<div class="absolute -right-10 -top-10 w-40 h-40 bg-primary-container rounded-full blur-3xl opacity-50"></div>
+<div class="relative z-10">
+<div class="flex items-center gap-3 mb-4">
+<div class="bg-on-primary/10 p-2 rounded-lg backdrop-blur-sm">
+<span class="material-symbols-outlined" data-icon="smart_toy">smart_toy</span>
+</div>
+<h3 class="font-headline font-bold text-xl">Meet VidyaBot</h3>
+</div>
+<p class="text-on-primary-container text-sm leading-relaxed mb-6 opacity-90 italic">"I'm your 24/7 AI tutor, ready to solve doubts and guide your progress in real-time."</p>
+<button class="bg-surface-container-lowest text-primary px-6 py-2 rounded-md font-bold text-xs hover:bg-on-primary transition-colors active:scale-95">
+                        Say Hello
+                    </button>
+</div>
+</div>
+</section>
+<!-- Onboarding Progress Tracker -->
+<section class="bg-surface-container-high/30 p-4 rounded-full border border-outline-variant/10">
+<div class="flex justify-between items-center mb-3 px-1">
+<span class="font-label font-bold text-[10px] uppercase tracking-widest text-on-surface-variant">Onboarding Progress</span>
+<span class="font-label font-bold text-[10px] text-secondary">20% Complete</span>
+</div>
+<div class="w-full bg-secondary-container/20 h-2 rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-[20%] rounded-full shadow-[0_0_8px_rgba(144,77,0,0.4)]"></div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar Shell -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-3 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md rounded-t-3xl border-t border-[#C4C6D0]/20 shadow-[0px_-8px_24px_rgba(25,28,29,0.06)]">
+<!-- Home (Active) -->
+<a class="flex flex-col items-center justify-center bg-[#FE932C]/20 text-[#904D00] dark:text-[#FE932C] rounded-2xl px-4 py-1 active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="home" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-inter text-[10px] font-medium uppercase tracking-wider mt-1">Home</span>
+</a>
+<!-- VidyaBot -->
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-4 py-1 hover:text-[#904D00] dark:hover:text-[#FE932C] active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="smart_toy">smart_toy</span>
+<span class="font-inter text-[10px] font-medium uppercase tracking-wider mt-1">VidyaBot</span>
+</a>
+<!-- Live -->
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-4 py-1 hover:text-[#904D00] dark:hover:text-[#FE932C] active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="live_tv">live_tv</span>
+<span class="font-inter text-[10px] font-medium uppercase tracking-wider mt-1">Live</span>
+</a>
+<!-- Library -->
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-4 py-1 hover:text-[#904D00] dark:hover:text-[#FE932C] active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="local_library">local_library</span>
+<span class="font-inter text-[10px] font-medium uppercase tracking-wider mt-1">Library</span>
+</a>
+</nav>
+</body></html>

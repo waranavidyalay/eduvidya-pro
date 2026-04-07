@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EduVidya Pro | Course Marketplace</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700;800&amp;family=Work+Sans:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;family=Noto+Sans+Devanagari:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-container-lowest": "#ffffff",
+              "primary-fixed": "#d7e2ff",
+              "primary": "#002452",
+              "on-primary-fixed": "#001a40",
+              "secondary-container": "#fe932c",
+              "on-surface": "#191c1d",
+              "tertiary-container": "#5b3000",
+              "surface": "#f8f9fa",
+              "on-tertiary-container": "#d7985f",
+              "surface-container": "#edeeef",
+              "on-tertiary-fixed": "#2e1500",
+              "on-primary-container": "#89a5dd",
+              "surface-tint": "#425e91",
+              "tertiary": "#3c1e00",
+              "secondary": "#904d00",
+              "inverse-surface": "#2e3132",
+              "surface-container-highest": "#e1e3e4",
+              "background": "#f8f9fa",
+              "secondary-fixed-dim": "#ffb77d",
+              "on-surface-variant": "#44474f",
+              "on-background": "#191c1d",
+              "inverse-primary": "#acc7ff",
+              "surface-container-low": "#f3f4f5",
+              "on-secondary-fixed": "#2f1500",
+              "on-primary": "#ffffff",
+              "surface-variant": "#e1e3e4",
+              "on-secondary": "#ffffff",
+              "on-primary-fixed-variant": "#294678",
+              "tertiary-fixed": "#ffdcc1",
+              "outline-variant": "#c4c6d0",
+              "surface-container-high": "#e7e8e9",
+              "tertiary-fixed-dim": "#fcb87d",
+              "on-error-container": "#93000a",
+              "primary-fixed-dim": "#acc7ff",
+              "secondary-fixed": "#ffdcc3",
+              "inverse-on-surface": "#f0f1f2",
+              "on-secondary-container": "#663500",
+              "primary-container": "#1b3a6b",
+              "on-tertiary": "#ffffff",
+              "on-secondary-fixed-variant": "#6e3900",
+              "outline": "#747780",
+              "on-tertiary-fixed-variant": "#693c0a",
+              "surface-dim": "#d9dadb",
+              "on-error": "#ffffff",
+              "error-container": "#ffdad6",
+              "surface-bright": "#f8f9fa",
+              "error": "#ba1a1a"
+            },
+            fontFamily: {
+              "headline": ["Public Sans"],
+              "body": ["Work Sans"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      body {
+        font-family: 'Work Sans', 'Noto Sans Devanagari', sans-serif;
+        background-color: #f8f9fa;
+      }
+      .glass-nav {
+        background-color: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(12px);
+      }
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+    </style>
+</head>
+<body class="text-on-surface bg-background">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 flex justify-between items-center px-6 h-16 w-full bg-white/85 dark:bg-slate-900/85 backdrop-blur-md shadow-[0px_8px_24px_rgba(25,28,29,0.06)] font-['Public_Sans'] antialiased">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold text-[#1B3A6B] dark:text-blue-200">Digital Gurukul</span>
+<div class="hidden md:flex gap-6">
+<a class="text-[#1B3A6B] font-medium hover:text-[#904D00] transition-colors duration-200 active:scale-95 transition-transform" href="#">My Courses</a>
+<a class="text-[#1B3A6B] font-medium hover:text-[#904D00] transition-colors duration-200 active:scale-95 transition-transform" href="#">Tutors</a>
+<a class="text-[#1B3A6B] font-medium hover:text-[#904D00] transition-colors duration-200 active:scale-95 transition-transform" href="#">Resources</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden lg:block">
+<input class="bg-surface-container-low border-none rounded-md px-4 py-2 w-64 focus:ring-2 focus:ring-primary text-sm" placeholder="Search courses..." type="text"/>
+<span class="material-symbols-outlined absolute right-3 top-2 text-outline" data-icon="search">search</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 text-[#1B3A6B] hover:text-[#904D00] transition-colors"><span class="material-symbols-outlined" data-icon="notifications">notifications</span></button>
+<button class="p-2 text-[#1B3A6B] hover:text-[#904D00] transition-colors"><span class="material-symbols-outlined" data-icon="shopping_cart">shopping_cart</span></button>
+<div class="h-8 w-8 rounded-full bg-surface-container-highest ml-2 overflow-hidden border-2 border-primary/10">
+<img alt="User profile" data-alt="professional portrait of a male student wearing a white shirt with a soft office background in natural morning light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDpKKgeH3XROQQ1gl9HUViIaMAhahPSUfKSOJ3fxMyJh_XU2h8dOl3J-J_AwVsfQyWEYfCR9mtH7nOjeM-FdmD6waRHtxVh_A-T_pqIbc3agHWU20L94yGy130CLSxfhR4rNSFeZBWyhwAY6dXrUfxLCQiAHVnqTSRlY-b5rc9Tn0BvJu9Et6_KZXod1h_YdQC9STyyN3RIYmqQxCjBM31M4zfdDjSuUFVGr07m3BnYx9hQ8_0k-vxicU_yKnIzd6MDF1AcFNfFyHM"/>
+</div>
+</div>
+</div>
+</nav>
+<div class="flex pt-16 min-h-screen">
+<!-- SideNavBar -->
+<aside class="h-screen w-64 fixed left-0 top-16 bg-[#F3F4F5] dark:bg-slate-900 border-r border-[#C4C6D0]/20 flex flex-col py-4 gap-2 font-['Work_Sans'] text-sm hidden md:flex">
+<div class="px-6 mb-6">
+<h2 class="text-lg font-bold text-[#1B3A6B]">Course Filters</h2>
+<p class="text-slate-500 text-xs">Refine your search</p>
+</div>
+<nav class="flex flex-col gap-1 pr-4">
+<a class="flex items-center gap-3 py-3 px-6 text-slate-600 dark:text-slate-400 hover:bg-white/50 hover:translate-x-1 transition-transform duration-200 active:opacity-80" href="#">
+<span class="material-symbols-outlined" data-icon="category">category</span> Categories
+                </a>
+<a class="flex items-center gap-3 py-3 px-6 bg-white dark:bg-slate-800 text-[#904D00] font-bold rounded-l-lg ml-2 hover:translate-x-1 transition-transform duration-200 active:opacity-80" href="#">
+<span class="material-symbols-outlined" data-icon="school">school</span> Academic Boards
+                </a>
+<a class="flex items-center gap-3 py-3 px-6 text-slate-600 dark:text-slate-400 hover:bg-white/50 hover:translate-x-1 transition-transform duration-200 active:opacity-80" href="#">
+<span class="material-symbols-outlined" data-icon="book">book</span> Subjects
+                </a>
+<a class="flex items-center gap-3 py-3 px-6 text-slate-600 dark:text-slate-400 hover:bg-white/50 hover:translate-x-1 transition-transform duration-200 active:opacity-80" href="#">
+<span class="material-symbols-outlined" data-icon="language">language</span> Language
+                </a>
+<a class="flex items-center gap-3 py-3 px-6 text-slate-600 dark:text-slate-400 hover:bg-white/50 hover:translate-x-1 transition-transform duration-200 active:opacity-80" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span> Price Range
+                </a>
+</nav>
+<div class="mt-auto px-6 py-8">
+<button class="w-full bg-[#904D00] text-white py-3 rounded-md font-semibold text-sm shadow-md hover:bg-[#a65d00] transition-colors">Apply Filters</button>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 md:ml-64 p-6 lg:p-10 space-y-12">
+<!-- Hero Banner -->
+<section class="relative h-[400px] rounded-xl overflow-hidden shadow-xl bg-primary">
+<img alt="Students studying" class="absolute inset-0 w-full h-full object-cover mix-blend-overlay opacity-40" data-alt="a diverse group of focused students studying together with laptops and books in a modern, bright library with large windows" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCEIUCMEDg2Ijsp_rBaplZl3W8_3B6O5YZl9BTw9c4IgYAcpCho45HW2iBadRSiBTp7YjdQoIYSbWvPnZrkpPEduoDEzawQyBMZqktr3oYvFiEasgLB5v65Noa-6kp9D7QpSksTmnkQAhGNmJhxL9v41uop3obI2gviUOHR53vTsDioEzpR5Q6aH3GdRr0uaGrmwtyWGQ7oy-DEBF0PDhoswQ-Jn77DM9SyOU33ispQGeABU33QBynItemDJvbjSEY6F9r5DUK-1ek"/>
+<div class="absolute inset-0 bg-gradient-to-r from-primary to-transparent"></div>
+<div class="relative h-full flex flex-col justify-center px-12 max-w-2xl text-white space-y-6">
+<span class="bg-secondary-container/20 text-secondary-fixed px-3 py-1 rounded-full text-xs font-bold tracking-wider uppercase">Bestseller</span>
+<h1 class="text-4xl lg:text-5xl font-extrabold font-headline leading-tight">Mastering SSC Geometry in Marathi</h1>
+<p class="text-lg text-primary-fixed font-body">Expert-led masterclass tailored for Maharashtra Board students. Achieve top scores with our proven Digital Gurukul method.</p>
+<div class="flex gap-4">
+<button class="bg-secondary text-white px-8 py-3 rounded-md font-bold hover:scale-105 transition-transform">Enroll Now</button>
+<button class="bg-white/10 backdrop-blur-md text-white border border-white/20 px-8 py-3 rounded-md font-bold hover:bg-white/20 transition-all">View Details</button>
+</div>
+</div>
+</section>
+<!-- Search & Sort Controls (Mobile Friendly) -->
+<div class="flex flex-col md:flex-row justify-between items-center gap-4 bg-surface-container-low p-4 rounded-xl">
+<div class="flex items-center gap-4 w-full md:w-auto overflow-x-auto no-scrollbar pb-2 md:pb-0">
+<span class="text-on-surface-variant font-semibold whitespace-nowrap">Academic Board:</span>
+<button class="px-4 py-1 bg-white rounded-full text-xs font-medium border border-outline-variant/20 hover:border-primary transition-all">CBSE</button>
+<button class="px-4 py-1 bg-primary text-white rounded-full text-xs font-medium shadow-sm">Maharashtra SSC</button>
+<button class="px-4 py-1 bg-white rounded-full text-xs font-medium border border-outline-variant/20 hover:border-primary transition-all">ICSE</button>
+</div>
+<div class="flex items-center gap-3 w-full md:w-auto">
+<label class="text-on-surface-variant text-sm font-medium whitespace-nowrap">Sort by:</label>
+<select class="bg-white border-none rounded-md text-sm px-4 py-2 focus:ring-2 focus:ring-primary w-full md:w-48 shadow-sm">
+<option>Best Match</option>
+<option>Price: Low to High</option>
+<option>Price: High to Low</option>
+<option>Highest Rated</option>
+</select>
+</div>
+</div>
+<!-- Trending Section -->
+<section>
+<div class="flex justify-between items-end mb-6">
+<div>
+<h2 class="text-2xl font-bold text-primary font-headline">Trending Now</h2>
+<p class="text-on-surface-variant">Most popular courses among your peers</p>
+</div>
+<button class="text-primary font-bold hover:underline flex items-center gap-1">View All <span class="material-symbols-outlined" style="font-size: 18px;">chevron_right</span></button>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+<!-- Course Card 1 -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden hover:shadow-[0px_12px_32px_rgba(25,28,29,0.1)] transition-all flex flex-col group">
+<div class="relative aspect-video">
+<img alt="Course thumbnail" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="abstract mathematical equations glowing in blue light over a dark background, high-tech educational aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-XNQVUm3ul5qE7mCOsCR7yzFVUsUFA30hd8IMfiJL72l86ARBXrIVuAS95kv2evNrWr5cnAm91edTDKlSfDbbJvFZqS9BbT8h_DlajKMeGEeiuv4AN2t_ZkoB5A822zKww-Wca-2RVBwvClDFe7sKNoBZc_JkG7owpYFY-7L-KWPczh_MoSRyzg1UGR0vbrzEG-EuYUmFgWPRTCSjTWOydUiW_TZ0QFnS9MGHwlw_plWo47fZjExs0L-EI2egHUdYfDqoLlgKzb4"/>
+<div class="absolute top-3 left-3 flex gap-2">
+<span class="bg-primary-container text-white px-2 py-0.5 rounded-lg text-[10px] font-bold uppercase tracking-tight">SSC</span>
+<span class="bg-secondary-container text-on-secondary-container px-2 py-0.5 rounded-lg text-[10px] font-bold uppercase tracking-tight">Geometry</span>
+</div>
+</div>
+<div class="p-5 flex flex-col flex-1">
+<h3 class="text-base font-bold text-primary mb-2 line-clamp-2">Mastering SSC Geometry in Marathi</h3>
+<div class="flex items-center gap-2 mb-4">
+<div class="h-6 w-6 rounded-full bg-surface-container-high overflow-hidden">
+<img alt="Tutor" data-alt="close up headshot of a smiling indian teacher wearing professional attire with a neutral background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCyYS-Q_i3NbA_52Kk7N6BC7Ic3m53rXXMoePn-BDRiTviOYqNI955wLNnWBjaTfiCAp-C5MaPtzO3SACrWEb3t9k59GK9Hawjrbd1AYmAfvA08WiRsXkesJ7zSTEJdfFgQx9vIl6iUlv2PgvznlT6f9FKu0LnSKSXsIJT8cN2d_kBeRjjkLYWCMewIUmj3N1OjuCb0CyJkTfiFUlGutpgJgygAQXXxg3HpDbwdyxvCrIWTGRaRw1Fppb9_e9yRQ83YI4UkRlUt9Ek"/>
+</div>
+<span class="text-xs font-medium text-on-surface-variant flex items-center gap-1">
+                                    Prof. Rajesh Deshmukh
+                                    <span class="material-symbols-outlined text-secondary text-[14px]" data-icon="verified" style="font-variation-settings: 'FILL' 1;">verified</span>
+</span>
+</div>
+<div class="flex items-center gap-3 mb-4">
+<div class="flex items-center text-yellow-500">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-xs font-bold text-on-surface ml-1">4.8</span>
+</div>
+<span class="text-xs text-outline">(1,240 students)</span>
+</div>
+<div class="mt-auto flex justify-between items-center border-t border-surface-container pt-4">
+<span class="text-xl font-bold text-secondary">₹ 499</span>
+<button class="text-primary font-bold text-sm flex items-center gap-1 hover:translate-x-1 transition-transform">Enroll Now <span class="material-symbols-outlined text-[18px]">arrow_forward</span></button>
+</div>
+</div>
+</div>
+<!-- Course Card 2 -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden hover:shadow-[0px_12px_32px_rgba(25,28,29,0.1)] transition-all flex flex-col group">
+<div class="relative aspect-video">
+<img alt="Physics course" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="stylized 3D rendering of an atom model with glowing electron paths on a deep indigo background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBLuVxV-70ostxiryuhd0GHaU9BnoFXcaZVoWMK418ua-lbl20FttmfjqnPxD61jf-qrdhnkIDVd6NJmPvCUltTMOMvd0Hjo34bnq3Gq7nIAdbdNO1sz_-E8P0jhRaqpeNe3tIIxc2THIez14BhyfEB-jeR_IKxeih8O73F-GpUB1-NH369rgydV7pmqcX_Ln9j8lTbHAHH6CtF_gT6S-lu7jtZjfu3lTxodaVLuPBwu6e_mOcEXBgjf6Y9zGHY70tynPJSzv3ZwZw"/>
+<div class="absolute top-3 left-3 flex gap-2">
+<span class="bg-primary-container text-white px-2 py-0.5 rounded-lg text-[10px] font-bold uppercase tracking-tight">CBSE</span>
+<span class="bg-secondary-container text-on-secondary-container px-2 py-0.5 rounded-lg text-[10px] font-bold uppercase tracking-tight">Physics</span>
+</div>
+</div>
+<div class="p-5 flex flex-col flex-1">
+<h3 class="text-base font-bold text-primary mb-2 line-clamp-2">JEE Main: Physics Crash Course 2024</h3>
+<div class="flex items-center gap-2 mb-4">
+<div class="h-6 w-6 rounded-full bg-surface-container-high overflow-hidden">
+<img alt="Tutor" data-alt="headshot of a female educator with a friendly expression in a modern study environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBT5HU1Cms6scqRagHKxtUE-KUMVs_qAYUvWA1O_SG_BpwjOvwJYORvwSGM0r_zMg7Brg-JuCZis6UGuVK8t_awBJWzA0jpb520rIc68MtgbG8Hf1BIUGAs-CJ-KNTWHZiDUHDEz80DqZvPlEK8rOUHtmjxNZQSpGPUqOiNKMa0BPiI3FG2lnWvIryVgksH2mIohFUP4leyOb4wqcXYS10wG_N549r5kP7gaGKyGftIVkhej_Q8k3-zDeKkpH2zx5Y_Co5o7FDYsuY"/>
+</div>
+<span class="text-xs font-medium text-on-surface-variant flex items-center gap-1">
+                                    Dr. Ananya Sharma
+                                    <span class="material-symbols-outlined text-secondary text-[14px]" data-icon="verified" style="font-variation-settings: 'FILL' 1;">verified</span>
+</span>
+</div>
+<div class="flex items-center gap-3 mb-4">
+<div class="flex items-center text-yellow-500">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-xs font-bold text-on-surface ml-1">4.9</span>
+</div>
+<span class="text-xs text-outline">(3,450 students)</span>
+</div>
+<div class="mt-auto flex justify-between items-center border-t border-surface-container pt-4">
+<span class="text-xl font-bold text-secondary">₹ 2,999</span>
+<button class="text-primary font-bold text-sm flex items-center gap-1 hover:translate-x-1 transition-transform">Enroll Now <span class="material-symbols-outlined text-[18px]">arrow_forward</span></button>
+</div>
+</div>
+</div>
+<!-- Course Card 3 -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden hover:shadow-[0px_12px_32px_rgba(25,28,29,0.1)] transition-all flex flex-col group">
+<div class="relative aspect-video">
+<img alt="Hindi course" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="stack of vintage books and a classic ink pen on a wooden table with soft focused library background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCogt5GI4RrMVfMDjVb-s2gatK13ox8Mns0ky0BePSBiIOoEzkhRKoIsNNOWpUEYJIQchcp4MeZI69f-djDDdiwk3hrWci9enL3V3k57o2laC0FvVhKnMi8x8ysFvH0O2DEU5kQTToFD_K38ntuNhQ8mNoBrPy2NR0tT0YKhFOw6oObw7Kkg7Fgri1jhkCOt9zf3lThUI9XX1p0SB5CxF5xbnBKOeHt00lzgG4QIJDYvxPHQXapuugUkSgkpDistoNtJBY59FVDNk0"/>
+<div class="absolute top-3 left-3 flex gap-2">
+<span class="bg-primary-container text-white px-2 py-0.5 rounded-lg text-[10px] font-bold uppercase tracking-tight">SSC</span>
+<span class="bg-secondary-container text-on-secondary-container px-2 py-0.5 rounded-lg text-[10px] font-bold uppercase tracking-tight">Hindi</span>
+</div>
+</div>
+<div class="p-5 flex flex-col flex-1">
+<h3 class="text-base font-bold text-primary mb-2 line-clamp-2">Hindi Vyakaran: Full Grammar Guide</h3>
+<div class="flex items-center gap-2 mb-4">
+<div class="h-6 w-6 rounded-full bg-surface-container-high overflow-hidden">
+<img alt="Tutor" data-alt="close up photo of a teacher smiling warmly, holding a textbook, in a brightly lit classroom" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBBLGV97Y2T8QzamWKUQjzGiHSUEGL3WX1g2_GmyQBAQHgYHnK7aXx7luZC1LtwRlNAWq7tlpS0wox9SJ8V604JlFae6YL47IHi2gKp138P3g50eCHLXz-3oVUxCp7swpltdW7dLlSY0OeRzrfQotRws5tfBggl9BsMnKzFS8-5peIl6jp3szm9Ro2dtS04QnZc5Al6s2b-b64E7fIKvbpLOg_WbBf9BvQtmZrBFbIrJd8p1ts1ZOXzjw9bStU6A8xJ4NHtf0qbL4c"/>
+</div>
+<span class="text-xs font-medium text-on-surface-variant flex items-center gap-1">
+                                    Meena Kulkarni
+                                    <span class="material-symbols-outlined text-secondary text-[14px]" data-icon="verified" style="font-variation-settings: 'FILL' 1;">verified</span>
+</span>
+</div>
+<div class="flex items-center gap-3 mb-4">
+<div class="flex items-center text-yellow-500">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-xs font-bold text-on-surface ml-1">4.7</span>
+</div>
+<span class="text-xs text-outline">(890 students)</span>
+</div>
+<div class="mt-auto flex justify-between items-center border-t border-surface-container pt-4">
+<span class="text-xl font-bold text-secondary">₹ 799</span>
+<button class="text-primary font-bold text-sm flex items-center gap-1 hover:translate-x-1 transition-transform">Enroll Now <span class="material-symbols-outlined text-[18px]">arrow_forward</span></button>
+</div>
+</div>
+</div>
+<!-- Course Card 4 -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden hover:shadow-[0px_12px_32px_rgba(25,28,29,0.1)] transition-all flex flex-col group">
+<div class="relative aspect-video">
+<img alt="Biology course" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="microscopic view of plant cell structures with vibrant green and purple bioluminescence effects" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_PnBETrsexo4mH0qkRjP0vBZ0hzdbYy_L0Fuc6IP8nlKLsGDkym45XM199luIE_nUwbaJfXFT4z46pe9ofNVdI0Tc0XDEBC3I4_5c2DxMwTu_qy8eZkw1PRVJx-uWBaPn3BYMGyTIh7j1b2SV1yOnApa1DphxUdh6Aq9sdCH1VznNGepExkIe4YAz8QT5-fAfGaVECQ7o-C10x80CnF0e9o4WPDJCrVyU_0UKbI32JF7HTcfsH14ekLqgFklpF9Nko43uS6e8Ng4"/>
+<div class="absolute top-3 left-3 flex gap-2">
+<span class="bg-primary-container text-white px-2 py-0.5 rounded-lg text-[10px] font-bold uppercase tracking-tight">ICSE</span>
+<span class="bg-secondary-container text-on-secondary-container px-2 py-0.5 rounded-lg text-[10px] font-bold uppercase tracking-tight">Biology</span>
+</div>
+</div>
+<div class="p-5 flex flex-col flex-1">
+<h3 class="text-base font-bold text-primary mb-2 line-clamp-2">The Human Brain: ICSE Class 10 Biology</h3>
+<div class="flex items-center gap-2 mb-4">
+<div class="h-6 w-6 rounded-full bg-surface-container-high overflow-hidden">
+<img alt="Tutor" data-alt="professional portrait of a biologist educator in a science lab setting with soft lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBYtz9Xue-6nByQUisxxsareO4lBQ8SLoBE5ijUTTu0chGV64WArtALAkVJI7gmcydFBKAFhUFNzem9nHDLVq9xLyvwFqIKVmuOFzLc4vO8W8G6hf0f00WCXIaytGGPw1kM9lagUOlbhOSXQQYCG25YrMsADq92R0CghcWY3HbtF5yDkyZimM2nyaPwesyq3jf5rHHjJOnYS5EV-yGimpzxp_gtbOlU5MQjB2a6-9mAOJi62R798f5UmX_excJFu5QL1ecttTMZf3k"/>
+</div>
+<span class="text-xs font-medium text-on-surface-variant flex items-center gap-1">
+                                    Dr. Sameer Patil
+                                    <span class="material-symbols-outlined text-secondary text-[14px]" data-icon="verified" style="font-variation-settings: 'FILL' 1;">verified</span>
+</span>
+</div>
+<div class="flex items-center gap-3 mb-4">
+<div class="flex items-center text-yellow-500">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-xs font-bold text-on-surface ml-1">4.6</span>
+</div>
+<span class="text-xs text-outline">(560 students)</span>
+</div>
+<div class="mt-auto flex justify-between items-center border-t border-surface-container pt-4">
+<span class="text-xl font-bold text-secondary">₹ 1,299</span>
+<button class="text-primary font-bold text-sm flex items-center gap-1 hover:translate-x-1 transition-transform">Enroll Now <span class="material-symbols-outlined text-[18px]">arrow_forward</span></button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Categories Horizontal Scroll -->
+<section class="bg-surface-container-low rounded-2xl p-8">
+<div class="mb-8">
+<h2 class="text-2xl font-bold text-primary font-headline">Top Rated in Mathematics</h2>
+<p class="text-on-surface-variant">Master numbers with the best teachers in India</p>
+</div>
+<div class="flex gap-6 overflow-x-auto no-scrollbar pb-6">
+<!-- Math Category Card 1 -->
+<div class="flex-shrink-0 w-80 bg-white rounded-xl p-6 shadow-sm border border-outline-variant/10 group cursor-pointer hover:border-secondary transition-all">
+<div class="w-12 h-12 bg-secondary/10 text-secondary rounded-lg flex items-center justify-center mb-4 group-hover:bg-secondary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined">calculate</span>
+</div>
+<h4 class="text-lg font-bold text-primary mb-2">Algebra Mastery</h4>
+<p class="text-sm text-on-surface-variant mb-4">From basic linear equations to complex quadratic functions.</p>
+<div class="flex items-center justify-between">
+<span class="text-xs font-bold text-outline uppercase tracking-widest">12 Courses</span>
+<span class="material-symbols-outlined text-primary group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</div>
+</div>
+<!-- Math Category Card 2 -->
+<div class="flex-shrink-0 w-80 bg-white rounded-xl p-6 shadow-sm border border-outline-variant/10 group cursor-pointer hover:border-secondary transition-all">
+<div class="w-12 h-12 bg-secondary/10 text-secondary rounded-lg flex items-center justify-center mb-4 group-hover:bg-secondary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined">architecture</span>
+</div>
+<h4 class="text-lg font-bold text-primary mb-2">Trigonometry &amp; Geometry</h4>
+<p class="text-sm text-on-surface-variant mb-4">Visualize angles and shapes like never before with 3D models.</p>
+<div class="flex items-center justify-between">
+<span class="text-xs font-bold text-outline uppercase tracking-widest">18 Courses</span>
+<span class="material-symbols-outlined text-primary group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</div>
+</div>
+<!-- Math Category Card 3 -->
+<div class="flex-shrink-0 w-80 bg-white rounded-xl p-6 shadow-sm border border-outline-variant/10 group cursor-pointer hover:border-secondary transition-all">
+<div class="w-12 h-12 bg-secondary/10 text-secondary rounded-lg flex items-center justify-center mb-4 group-hover:bg-secondary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined">analytics</span>
+</div>
+<h4 class="text-lg font-bold text-primary mb-2">Probability &amp; Stats</h4>
+<p class="text-sm text-on-surface-variant mb-4">Understand data patterns and frequency distributions clearly.</p>
+<div class="flex items-center justify-between">
+<span class="text-xs font-bold text-outline uppercase tracking-widest">8 Courses</span>
+<span class="material-symbols-outlined text-primary group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Recently Added -->
+<section>
+<div class="mb-8">
+<h2 class="text-2xl font-bold text-primary font-headline">Recently Added</h2>
+<p class="text-on-surface-variant">Stay ahead with the latest syllabus updates</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Wide Card 1 -->
+<div class="bg-surface-container-lowest rounded-xl flex overflow-hidden border border-outline-variant/10 group hover:shadow-lg transition-all">
+<div class="w-1/3 relative overflow-hidden">
+<img alt="Latest course" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="close up of a pencil writing on a notebook next to a calculator and coffee cup in a minimalist desk setup" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBSFJBmnBx_UCdPqisf6sliWV12WZgXXBRZvJj2nFmYqSPC3JyUypdsddZut2OKKQ7bwSnvdHlsbIFrkPXKuJvqNUwmBjYGuG5nXMFfYI0OmTZikiJ7tllltWXpPiuqvOSjct9xuT1l6Cgs3TtME2Tv8D1bOj73Wx1JuYTWjfg4IVYGALyvZfTCeTdZc9yoUYx9fDaQKxS7iaSd32FibIrljUnPRGuU7DzS-LEjKCoOFgpfUblx9GZIvLiHunD2Dv-ZCgALLEiRwRI"/>
+</div>
+<div class="w-2/3 p-6 flex flex-col justify-center">
+<div class="flex gap-2 mb-2">
+<span class="bg-surface-container px-2 py-0.5 rounded text-[10px] text-on-surface-variant font-bold uppercase">New</span>
+<span class="text-secondary text-[10px] font-bold uppercase tracking-widest">Chemistry</span>
+</div>
+<h3 class="text-lg font-bold text-primary mb-1">Organic Chemistry: Basic Concepts</h3>
+<p class="text-sm text-on-surface-variant mb-4">A complete foundation course for CBSE Class 11.</p>
+<div class="flex items-center justify-between">
+<span class="text-lg font-bold text-secondary">₹ 1,199</span>
+<button class="p-2 bg-primary text-white rounded-lg hover:bg-primary-container transition-colors"><span class="material-symbols-outlined">add_shopping_cart</span></button>
+</div>
+</div>
+</div>
+<!-- Wide Card 2 -->
+<div class="bg-surface-container-lowest rounded-xl flex overflow-hidden border border-outline-variant/10 group hover:shadow-lg transition-all">
+<div class="w-1/3 relative overflow-hidden">
+<img alt="Latest course" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="colorful school supplies and books neatly arranged on a bright surface, symbolizing readiness for learning" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC8N0syPT9nY7EGpIfgfeDcqpRrKfxLuNpuHHZDA1VPcHrImCN9wWaXgkjHhUU_IflHVooI7zaaXzJa-l6vZKSlHecrgeKdhPbu7DaBlLyXUiQEZRUe-8DjPxKG7bfPBU7t14VYRntp8oucN1_m-n9il76_-32n_MMAn5bAVgI6JfvURLmVgxPCfWrLFXbu3_Zt271mIEaLoH4doQCgjy-PyPh62YChy5-AD8gwVqqkK-6TBaK-lxim6r_OO4W4wnQqH__OmsgEnJ0"/>
+</div>
+<div class="w-2/3 p-6 flex flex-col justify-center">
+<div class="flex gap-2 mb-2">
+<span class="bg-surface-container px-2 py-0.5 rounded text-[10px] text-on-surface-variant font-bold uppercase">New</span>
+<span class="text-secondary text-[10px] font-bold uppercase tracking-widest">History</span>
+</div>
+<h3 class="text-lg font-bold text-primary mb-1">The Indian Freedom Struggle</h3>
+<p class="text-sm text-on-surface-variant mb-4">Chronological masterclass for ICSE Class 10.</p>
+<div class="flex items-center justify-between">
+<span class="text-lg font-bold text-secondary">₹ 599</span>
+<button class="p-2 bg-primary text-white rounded-lg hover:bg-primary-container transition-colors"><span class="material-symbols-outlined">add_shopping_cart</span></button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+</div>
+<!-- Bottom Navigation (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 bg-white/85 backdrop-blur-md shadow-[0px_-4px_16px_rgba(0,0,0,0.05)] h-16 flex items-center justify-around z-50">
+<button class="flex flex-col items-center gap-1 text-primary">
+<span class="material-symbols-outlined" data-icon="home" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="text-[10px] font-bold">Home</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-[#904D00]">
+<span class="material-symbols-outlined" data-icon="explore" style="font-variation-settings: 'FILL' 1;">explore</span>
+<span class="text-[10px] font-bold">Explore</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-outline">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+<span class="text-[10px] font-medium">My Courses</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-outline">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="text-[10px] font-medium">Profile</span>
+</button>
+</nav>
+<!-- Floating Action Button -->
+<button class="fixed bottom-20 right-6 md:bottom-8 md:right-8 bg-secondary text-white w-14 h-14 rounded-full shadow-2xl flex items-center justify-center hover:scale-110 active:scale-95 transition-all z-40">
+<span class="material-symbols-outlined text-[32px]" data-icon="chat_bubble">chat_bubble</span>
+</button>
+</body></html>

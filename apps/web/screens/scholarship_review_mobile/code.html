@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Application Review | Scholarship Portal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700;800;900&amp;family=Work+Sans:wght@400;500&amp;family=Inter:wght@400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary-fixed-dim": "#acc7ff",
+              "on-tertiary-fixed": "#2e1500",
+              "on-tertiary-container": "#d7985f",
+              "tertiary-fixed": "#ffdcc1",
+              "surface-container-lowest": "#ffffff",
+              "error-container": "#ffdad6",
+              "inverse-surface": "#2e3132",
+              "tertiary-container": "#5b3000",
+              "surface-bright": "#f8f9fa",
+              "background": "#f8f9fa",
+              "secondary": "#904d00",
+              "primary": "#002452",
+              "on-background": "#191c1d",
+              "surface-container-highest": "#e1e3e4",
+              "outline-variant": "#c4c6d0",
+              "on-surface-variant": "#44474f",
+              "on-surface": "#191c1d",
+              "on-secondary-fixed-variant": "#6e3900",
+              "on-error": "#ffffff",
+              "surface-container": "#edeeef",
+              "primary-fixed": "#d7e2ff",
+              "error": "#ba1a1a",
+              "on-primary": "#ffffff",
+              "tertiary": "#3c1e00",
+              "on-primary-fixed": "#001a40",
+              "inverse-on-surface": "#f0f1f2",
+              "surface": "#f8f9fa",
+              "secondary-container": "#fe932c",
+              "on-primary-fixed-variant": "#294678",
+              "surface-container-low": "#f3f4f5",
+              "on-secondary-container": "#663500",
+              "on-primary-container": "#89a5dd",
+              "on-secondary": "#ffffff",
+              "secondary-fixed": "#ffdcc3",
+              "outline": "#747780",
+              "tertiary-fixed-dim": "#fcb87d",
+              "surface-container-high": "#e7e8e9",
+              "on-secondary-fixed": "#2f1500",
+              "on-tertiary": "#ffffff",
+              "surface-tint": "#425e91",
+              "secondary-fixed-dim": "#ffb77d",
+              "surface-dim": "#d9dadb",
+              "surface-variant": "#e1e3e4",
+              "on-error-container": "#93000a",
+              "primary-container": "#1b3a6b",
+              "on-tertiary-fixed-variant": "#693c0a",
+              "inverse-primary": "#acc7ff"
+            },
+            fontFamily: {
+              "headline": ["Public Sans"],
+              "body": ["Work Sans"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .ripple-effect-on-click:active {
+            background-color: rgba(0,0,0,0.1);
+        }
+        .tonal-layering-surface-container-low {
+            background-color: #f3f4f5;
+        }
+        body {
+            -webkit-tap-highlight-color: transparent;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface font-body text-on-surface selection:bg-secondary-fixed selection:text-on-secondary-fixed">
+<!-- TopAppBar Shell -->
+<header class="bg-[#F8F9FA] dark:bg-slate-900 flex justify-between items-center px-4 py-3 w-full fixed top-0 left-0 docked full-width z-50 shadow-sm dark:shadow-none">
+<div class="flex items-center gap-3">
+<button class="text-[#1B3A6B] dark:text-blue-400 active:scale-95 duration-150 p-1">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="font-['Public_Sans'] font-semibold text-lg tracking-tight text-[#1B3A6B] dark:text-blue-400">Review Application</h1>
+</div>
+<div class="w-8 h-8 rounded-full bg-surface-container-highest overflow-hidden border border-outline-variant/20">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="Professional headshot of a young student for a profile avatar, clean background, soft lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAqBhkBcrvkBPO21S9Drd91fH33z7BIY0HYhwxwbldXAE5ZRcmSlM6ec4RQWV88G9RPlSfYiGrp4wbtjSdB61oxCzqtkYfdjueMZLf-KKdDnqKd6f8t6bMWMozLxyti4EeA8qN1pYksVFPFmIyxW4k30rqr9NEDTpqJi-tW3LgF8kQjgM5rYcizAOfsUq4QPYw_7VAWIWVI29bVJrMm7xEae-zvn2p4HyADqVMY3gQ0Edp7W0NgH2qVKIQTTj5wdoNvmCjR1q_NRZg"/>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="mt-16 mb-24 px-4 pb-12 space-y-6">
+<!-- Welcome/Hero Context -->
+<section class="pt-6">
+<div class="bg-gradient-to-br from-primary to-primary-container p-6 rounded-xl shadow-lg relative overflow-hidden">
+<div class="relative z-10">
+<span class="font-label text-xs font-semibold uppercase tracking-widest text-on-primary-container mb-2 block">Step 4 of 4</span>
+<h2 class="font-headline font-bold text-2xl text-white leading-tight">Review &amp; Submit</h2>
+<p class="text-white/80 mt-2 text-sm leading-relaxed">Please verify all details carefully. Once submitted, academic records cannot be modified for this cycle.</p>
+</div>
+<!-- Abstract Texture -->
+<div class="absolute top-0 right-0 w-32 h-32 bg-secondary opacity-10 rounded-full -mr-16 -mt-16 blur-3xl"></div>
+</div>
+</section>
+<!-- Personal Information Section -->
+<section class="space-y-3">
+<div class="flex items-center justify-between px-1">
+<h3 class="font-headline font-bold text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary" data-icon="person">person</span>
+                    Personal Details
+                </h3>
+<button class="text-primary text-xs font-semibold hover:bg-surface-container rounded-lg px-2 py-1 transition-colors">Edit</button>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-5 space-y-4 shadow-[0px_2px_8px_rgba(0,0,0,0.02)]">
+<div class="grid grid-cols-2 gap-4">
+<div>
+<p class="font-label text-[10px] uppercase tracking-wider text-on-surface-variant">Full Name</p>
+<p class="font-medium text-on-surface">Aditya Kumar</p>
+</div>
+<div>
+<p class="font-label text-[10px] uppercase tracking-wider text-on-surface-variant">Gender</p>
+<p class="font-medium text-on-surface">Male</p>
+</div>
+<div>
+<p class="font-label text-[10px] uppercase tracking-wider text-on-surface-variant">Date of Birth</p>
+<p class="font-medium text-on-surface">15 May 2003</p>
+</div>
+<div>
+<p class="font-label text-[10px] uppercase tracking-wider text-on-surface-variant">Contact</p>
+<p class="font-medium text-on-surface">+91 98XXX XXX09</p>
+</div>
+</div>
+<div class="pt-3 border-t border-outline-variant/10">
+<p class="font-label text-[10px] uppercase tracking-wider text-on-surface-variant">Permanent Address</p>
+<p class="font-medium text-on-surface leading-snug">42, Green Valley Residency, Sector 12, Pune, Maharashtra - 411001</p>
+</div>
+</div>
+</section>
+<!-- Academic Information Section -->
+<section class="space-y-3">
+<div class="flex items-center justify-between px-1">
+<h3 class="font-headline font-bold text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary" data-icon="school">school</span>
+                    Academic Records
+                </h3>
+<button class="text-primary text-xs font-semibold hover:bg-surface-container rounded-lg px-2 py-1 transition-colors">Edit</button>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-5 space-y-5 shadow-[0px_2px_8px_rgba(0,0,0,0.02)]">
+<div class="flex items-start gap-4 bg-surface-container-low p-4 rounded-lg">
+<div class="bg-primary-container p-2 rounded-lg text-white">
+<span class="material-symbols-outlined" data-icon="history_edu">history_edu</span>
+</div>
+<div>
+<p class="font-label text-[10px] uppercase tracking-wider text-on-surface-variant">Current Pursuit</p>
+<p class="font-bold text-primary">B.Tech in Computer Science</p>
+<p class="text-sm text-on-surface-variant">Year 3 • Semester 5</p>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-y-4">
+<div>
+<p class="font-label text-[10px] uppercase tracking-wider text-on-surface-variant">Last Result</p>
+<p class="font-medium text-on-surface">8.92 CGPA</p>
+</div>
+<div>
+<p class="font-label text-[10px] uppercase tracking-wider text-on-surface-variant">Passing Year</p>
+<p class="font-medium text-on-surface">2025 (Expected)</p>
+</div>
+<div class="col-span-2">
+<p class="font-label text-[10px] uppercase tracking-wider text-on-surface-variant">Institution</p>
+<p class="font-medium text-on-surface">Maharashtra Institute of Technology (MIT)</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Socio-Economic Section -->
+<section class="space-y-3">
+<div class="flex items-center justify-between px-1">
+<h3 class="font-headline font-bold text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary" data-icon="account_balance_wallet">account_balance_wallet</span>
+                    Socio-Economic Info
+                </h3>
+<button class="text-primary text-xs font-semibold hover:bg-surface-container rounded-lg px-2 py-1 transition-colors">Edit</button>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-5 space-y-4 shadow-[0px_2px_8px_rgba(0,0,0,0.02)]">
+<div class="grid grid-cols-1 gap-4">
+<div class="flex justify-between items-center bg-tertiary-fixed/30 p-3 rounded-lg">
+<div>
+<p class="font-label text-[10px] uppercase tracking-wider text-on-tertiary-fixed-variant">Annual Family Income</p>
+<p class="font-bold text-tertiary">₹ 2,40,000</p>
+</div>
+<span class="material-symbols-outlined text-secondary" data-icon="verified" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+<div class="flex justify-between border-b border-outline-variant/10 pb-2">
+<p class="text-sm text-on-surface-variant">Category</p>
+<p class="text-sm font-semibold text-on-surface">General (EWS)</p>
+</div>
+<div class="flex justify-between border-b border-outline-variant/10 pb-2">
+<p class="text-sm text-on-surface-variant">Occupation (Guardian)</p>
+<p class="text-sm font-semibold text-on-surface">Self-Employed</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Document Checklist -->
+<section class="space-y-3">
+<h3 class="font-headline font-bold text-primary px-1 flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary" data-icon="description">description</span>
+                Uploaded Documents
+            </h3>
+<div class="bg-surface-container-low rounded-xl p-4 flex flex-wrap gap-2">
+<div class="bg-surface-container-lowest px-3 py-2 rounded-lg flex items-center gap-2 border border-outline-variant/10">
+<span class="material-symbols-outlined text-primary text-sm" data-icon="picture_as_pdf">picture_as_pdf</span>
+<span class="text-xs font-medium">Income_Cert.pdf</span>
+</div>
+<div class="bg-surface-container-lowest px-3 py-2 rounded-lg flex items-center gap-2 border border-outline-variant/10">
+<span class="material-symbols-outlined text-primary text-sm" data-icon="picture_as_pdf">picture_as_pdf</span>
+<span class="text-xs font-medium">Marksheet_Sem4.pdf</span>
+</div>
+<div class="bg-surface-container-lowest px-3 py-2 rounded-lg flex items-center gap-2 border border-outline-variant/10">
+<span class="material-symbols-outlined text-primary text-sm" data-icon="picture_as_pdf">picture_as_pdf</span>
+<span class="text-xs font-medium">Identity_Proof.pdf</span>
+</div>
+</div>
+</section>
+<!-- Undertaking Checkbox -->
+<section class="pt-4 border-t border-outline-variant/20">
+<label class="flex items-start gap-4 group cursor-pointer">
+<div class="relative flex items-center mt-0.5">
+<input class="peer h-6 w-6 rounded border-outline-variant text-secondary focus:ring-secondary/20 transition-all" type="checkbox"/>
+</div>
+<div class="space-y-1">
+<p class="font-bold text-primary text-sm">Undertaking</p>
+<p class="text-xs text-on-surface-variant leading-relaxed">
+                        I hereby declare that all the information provided above is true and correct to the best of my knowledge. I understand that any false declaration will lead to immediate disqualification and legal action.
+                    </p>
+</div>
+</label>
+</section>
+<!-- Final Submit Action -->
+<div class="pt-6">
+<button class="w-full bg-secondary text-on-secondary py-4 rounded-xl font-headline font-bold shadow-lg shadow-secondary/20 active:scale-[0.98] transition-all flex items-center justify-center gap-3">
+                Submit Application
+                <span class="material-symbols-outlined" data-icon="send">send</span>
+</button>
+<p class="text-center text-[10px] text-on-surface-variant mt-4 font-label uppercase tracking-tighter">
+                Submitting for: National Merit Scholarship 2024-25
+            </p>
+</div>
+</main>
+<!-- BottomNavBar Shell -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 pb-safe pt-2 bg-white/85 dark:bg-slate-950/85 backdrop-blur-md shadow-[0px_-4px_12px_rgba(0,0,0,0.03)] border-t border-slate-100 dark:border-slate-800 rounded-t-2xl">
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-3 py-1.5 hover:text-[#1B3A6B] dark:hover:text-blue-300 active:translate-y-0.5 transition-transform" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="search">search</span>
+<span class="font-['Inter'] text-[11px] font-medium uppercase tracking-wider">Explore</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#904D00] dark:text-[#FE932C] bg-[#FE932C]/10 rounded-xl px-3 py-1.5 active:translate-y-0.5 transition-transform" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="edit_note" style="font-variation-settings: 'FILL' 1;">edit_note</span>
+<span class="font-['Inter'] text-[11px] font-medium uppercase tracking-wider">My Apps</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-3 py-1.5 hover:text-[#1B3A6B] dark:hover:text-blue-300 active:translate-y-0.5 transition-transform" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="track_changes">track_changes</span>
+<span class="font-['Inter'] text-[11px] font-medium uppercase tracking-wider">Status</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-3 py-1.5 hover:text-[#1B3A6B] dark:hover:text-blue-300 active:translate-y-0.5 transition-transform" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="account_circle">account_circle</span>
+<span class="font-['Inter'] text-[11px] font-medium uppercase tracking-wider">Profile</span>
+</a>
+</nav>
+</body></html>

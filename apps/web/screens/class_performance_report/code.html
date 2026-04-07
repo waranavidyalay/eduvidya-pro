@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Class Performance Report | Vidya Enterprise</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800&amp;family=Work+Sans:wght@300;400;500;600&amp;family=Inter:wght@400;500;600&amp;family=Noto+Sans+Devanagari:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-tint": "#425e91",
+                        "secondary-fixed": "#ffdcc3",
+                        "on-surface-variant": "#44474f",
+                        "background": "#f8f9fa",
+                        "on-error-container": "#93000a",
+                        "on-background": "#191c1d",
+                        "on-secondary": "#ffffff",
+                        "surface-dim": "#d9dadb",
+                        "secondary-container": "#fe932c",
+                        "on-tertiary-container": "#d7985f",
+                        "on-secondary-fixed-variant": "#6e3900",
+                        "surface-container-highest": "#e1e3e4",
+                        "surface": "#f8f9fa",
+                        "primary-fixed-dim": "#acc7ff",
+                        "surface-container-high": "#e7e8e9",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed-variant": "#693c0a",
+                        "on-surface": "#191c1d",
+                        "on-primary-container": "#89a5dd",
+                        "primary": "#002452",
+                        "primary-fixed": "#d7e2ff",
+                        "on-error": "#ffffff",
+                        "surface-bright": "#f8f9fa",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-container": "#5b3000",
+                        "secondary": "#904d00",
+                        "primary-container": "#1b3a6b",
+                        "on-primary-fixed": "#001a40",
+                        "surface-variant": "#e1e3e4",
+                        "surface-container": "#edeeef",
+                        "surface-container-low": "#f3f4f5",
+                        "outline": "#747780",
+                        "on-secondary-fixed": "#2f1500",
+                        "inverse-surface": "#2e3132",
+                        "on-primary-fixed-variant": "#294678",
+                        "on-secondary-container": "#663500",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed-dim": "#fcb87d",
+                        "tertiary": "#3c1e00",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed": "#ffdcc1",
+                        "inverse-primary": "#acc7ff",
+                        "secondary-fixed-dim": "#ffb77d",
+                        "inverse-on-surface": "#f0f1f2",
+                        "on-primary": "#ffffff",
+                        "outline-variant": "#c4c6d0",
+                        "on-tertiary-fixed": "#2e1500"
+                    },
+                    fontFamily: {
+                        "headline": ["Public Sans"],
+                        "body": ["Work Sans"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Work Sans', sans-serif; }
+        h1, h2, h3 { font-family: 'Public Sans', sans-serif; }
+        .label-text { font-family: 'Inter', sans-serif; }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen">
+<!-- Top Navigation Bar -->
+<nav class="fixed top-0 w-full z-40 bg-slate-50/85 dark:bg-slate-950/85 backdrop-blur-md shadow-sm dark:shadow-none h-16 px-8 flex justify-between items-center w-full">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold text-blue-900 dark:text-blue-100 italic">Vidya Enterprise</span>
+<div class="hidden md:flex gap-6 items-center">
+<a class="font-['Public_Sans'] font-semibold text-sm tracking-tight text-slate-500 dark:text-slate-400 hover:text-blue-800" href="#">Dashboard</a>
+<a class="font-['Public_Sans'] font-semibold text-sm tracking-tight text-slate-500 dark:text-slate-400 hover:text-blue-800" href="#">Analytics</a>
+<a class="font-['Public_Sans'] font-semibold text-sm tracking-tight text-blue-900 dark:text-blue-400 border-b-2 border-amber-600 pb-1" href="#">Reports</a>
+<a class="font-['Public_Sans'] font-semibold text-sm tracking-tight text-slate-500 dark:text-slate-400 hover:text-blue-800" href="#">Settings</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center bg-slate-100 dark:bg-slate-900 rounded-full px-3 py-1.5 gap-2">
+<span class="material-symbols-outlined text-slate-500 text-sm">notifications</span>
+<span class="material-symbols-outlined text-slate-500 text-sm">help_outline</span>
+</div>
+<button class="bg-primary text-on-primary px-4 py-2 rounded-md font-['Public_Sans'] text-sm font-semibold active:scale-95 transition-transform duration-200">Export Data</button>
+<img alt="Administrator Profile" class="w-8 h-8 rounded-full bg-surface-container-high" data-alt="professional headshot of a school administrator in a bright office setting with soft natural light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBuqTKWjZ6NjLZxJuE1ZvuRxVK0COy6Bm8pghZonGHuto-Lv8n62rE9IVHnexb5HsYSHv9rlEK9QsFQIaV1fZ4EcdO7fgiZpOHDvZhA2QuikGmxvwcWKyKcpqCuio6QjJ-KTemQMUo52xKJTqNaWXxspUveW25LksvBU7GGanBaPDIuj62UJ3WwJ1ZybZLWLuBlRgMwA8njQ9b5jctXlfr2evZQpIWAwH_axQAt0Y5kY3FdfyvUT8-_5Fbl8byGLS-kCtkIiXZ8Gzs"/>
+</div>
+</nav>
+<!-- Side Navigation Bar -->
+<aside class="fixed left-0 top-0 h-full w-64 z-50 bg-slate-100 dark:bg-slate-900 flex flex-col p-4 gap-2 hidden lg:flex">
+<div class="flex items-center gap-3 px-2 py-6 mb-4">
+<div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">school</span>
+</div>
+<div>
+<h2 class="font-['Public_Sans'] font-bold text-blue-900 dark:text-blue-50 leading-tight">Vidya Admin</h2>
+<p class="text-xs text-slate-500">Central Campus</p>
+</div>
+</div>
+<nav class="flex flex-col gap-1">
+<a class="flex items-center gap-3 p-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg hover:translate-x-1 transition-transform duration-200 font-['Public_Sans'] text-sm font-medium" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                Overview
+            </a>
+<a class="flex items-center gap-3 p-3 bg-white dark:bg-slate-800 text-blue-900 dark:text-blue-400 rounded-lg shadow-sm font-['Public_Sans'] text-sm font-bold" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">insights</span>
+                Student Performance
+            </a>
+<a class="flex items-center gap-3 p-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg hover:translate-x-1 transition-transform duration-200 font-['Public_Sans'] text-sm font-medium" href="#">
+<span class="material-symbols-outlined">group</span>
+                Staff Attendance
+            </a>
+<a class="flex items-center gap-3 p-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg hover:translate-x-1 transition-transform duration-200 font-['Public_Sans'] text-sm font-medium" href="#">
+<span class="material-symbols-outlined">payments</span>
+                Financials
+            </a>
+<a class="flex items-center gap-3 p-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg hover:translate-x-1 transition-transform duration-200 font-['Public_Sans'] text-sm font-medium" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+                Inventory
+            </a>
+<a class="flex items-center gap-3 p-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg hover:translate-x-1 transition-transform duration-200 font-['Public_Sans'] text-sm font-medium" href="#">
+<span class="material-symbols-outlined">menu_book</span>
+                Library
+            </a>
+</nav>
+<div class="mt-auto pt-6">
+<button class="w-full bg-secondary text-on-secondary py-3 rounded-md font-semibold text-sm shadow-md active:opacity-80 transition-opacity">Generate Report</button>
+<div class="mt-6 flex flex-col gap-1">
+<a class="flex items-center gap-3 p-3 text-slate-500 font-['Public_Sans'] text-sm" href="#">
+<span class="material-symbols-outlined">contact_support</span>
+                    Support
+                </a>
+<a class="flex items-center gap-3 p-3 text-slate-500 font-['Public_Sans'] text-sm" href="#">
+<span class="material-symbols-outlined text-error">logout</span>
+                    Sign Out
+                </a>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="lg:pl-64 pt-16 min-h-screen">
+<div class="p-8 max-w-7xl mx-auto space-y-8">
+<!-- Page Header & Global Actions -->
+<header class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+<div>
+<h1 class="text-3xl font-extrabold text-primary tracking-tight">Class Performance Report</h1>
+<p class="text-on-surface-variant font-body">Academic Session 2023-24 • Term 2 Analysis</p>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center gap-2 px-4 py-2 border border-outline-variant/20 rounded-md text-primary font-semibold text-sm hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-lg">share</span>
+                        Share with Teachers
+                    </button>
+<button class="flex items-center gap-2 px-4 py-2 bg-secondary text-on-secondary rounded-md font-semibold text-sm shadow-sm active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-lg">event_available</span>
+                        Schedule Review Meeting
+                    </button>
+</div>
+</header>
+<!-- Summary Bento Grid -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Syllabus Completion -->
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm relative overflow-hidden group">
+<div class="flex justify-between items-start mb-4">
+<h3 class="text-on-surface-variant font-label font-semibold text-sm uppercase tracking-wider">Syllabus Completion</h3>
+<span class="material-symbols-outlined text-secondary">history_edu</span>
+</div>
+<div class="flex items-end gap-3">
+<span class="text-4xl font-extrabold text-primary">78%</span>
+<span class="text-green-600 font-semibold text-sm mb-1 flex items-center">
+<span class="material-symbols-outlined text-xs">trending_up</span>
+                            +5.2%
+                        </span>
+</div>
+<div class="mt-4 h-2 bg-surface-container-low rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-[78%] rounded-full"></div>
+</div>
+</div>
+<!-- Average Grade -->
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm relative overflow-hidden">
+<div class="flex justify-between items-start mb-4">
+<h3 class="text-on-surface-variant font-label font-semibold text-sm uppercase tracking-wider">Average Grade</h3>
+<span class="material-symbols-outlined text-primary">grade</span>
+</div>
+<div class="flex items-end gap-3">
+<span class="text-4xl font-extrabold text-primary">B+</span>
+<span class="text-on-surface-variant font-medium text-sm mb-1">Target: A-</span>
+</div>
+<p class="mt-4 text-xs text-on-surface-variant leading-relaxed">Top performing class: Grade 10-A (A)</p>
+</div>
+<!-- Student Progress Index -->
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm relative overflow-hidden">
+<div class="flex justify-between items-start mb-4">
+<h3 class="text-on-surface-variant font-label font-semibold text-sm uppercase tracking-wider">Progress Index</h3>
+<span class="material-symbols-outlined text-tertiary">speed</span>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative w-16 h-16 flex items-center justify-center">
+<svg class="w-full h-full transform -rotate-90">
+<circle class="text-secondary/10" cx="32" cy="32" fill="transparent" r="28" stroke="currentColor" stroke-width="6"></circle>
+<circle class="text-secondary" cx="32" cy="32" fill="transparent" r="28" stroke="currentColor" stroke-dasharray="175.9" stroke-dashoffset="44" stroke-width="6"></circle>
+</svg>
+<span class="absolute text-sm font-bold text-primary">8.4</span>
+</div>
+<div>
+<p class="text-sm font-semibold text-on-surface">Growth trajectory</p>
+<p class="text-xs text-on-surface-variant">Consistent improvement across 12 departments</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Main Report Analysis Section -->
+<section class="grid grid-cols-1 xl:grid-cols-3 gap-8">
+<!-- Detailed Grade Breakdown -->
+<div class="xl:col-span-2 space-y-6">
+<div class="bg-surface-container-lowest p-8 rounded-xl shadow-sm">
+<div class="flex justify-between items-center mb-8">
+<h2 class="text-xl font-bold text-primary">Grade-wise Performance</h2>
+<button class="text-primary font-semibold text-sm flex items-center gap-1">
+                                View Details <span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+</div>
+<div class="space-y-6">
+<!-- Row Grade 12 -->
+<div class="grid grid-cols-12 items-center gap-4 py-2 border-b border-surface-container-low">
+<div class="col-span-2 font-bold text-primary">Grade 12</div>
+<div class="col-span-6 px-4">
+<div class="flex justify-between text-[10px] font-label font-semibold mb-1 uppercase text-on-surface-variant">
+<span>Syllabus</span>
+<span>92%</span>
+</div>
+<div class="h-1.5 bg-surface-container-low rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[92%] rounded-full"></div>
+</div>
+</div>
+<div class="col-span-2 text-center">
+<span class="bg-primary/10 text-primary px-3 py-1 rounded-full font-bold text-sm">88.5%</span>
+</div>
+<div class="col-span-2 text-right">
+<span class="material-symbols-outlined text-green-500">trending_up</span>
+</div>
+</div>
+<!-- Row Grade 11 -->
+<div class="grid grid-cols-12 items-center gap-4 py-2 border-b border-surface-container-low">
+<div class="col-span-2 font-bold text-primary">Grade 11</div>
+<div class="col-span-6 px-4">
+<div class="flex justify-between text-[10px] font-label font-semibold mb-1 uppercase text-on-surface-variant">
+<span>Syllabus</span>
+<span>64%</span>
+</div>
+<div class="h-1.5 bg-surface-container-low rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-[64%] rounded-full"></div>
+</div>
+</div>
+<div class="col-span-2 text-center">
+<span class="bg-secondary/10 text-secondary px-3 py-1 rounded-full font-bold text-sm">74.2%</span>
+</div>
+<div class="col-span-2 text-right">
+<span class="material-symbols-outlined text-amber-500">trending_flat</span>
+</div>
+</div>
+<!-- Row Grade 10 -->
+<div class="grid grid-cols-12 items-center gap-4 py-2 border-b border-surface-container-low">
+<div class="col-span-2 font-bold text-primary">Grade 10</div>
+<div class="col-span-6 px-4">
+<div class="flex justify-between text-[10px] font-label font-semibold mb-1 uppercase text-on-surface-variant">
+<span>Syllabus</span>
+<span>88%</span>
+</div>
+<div class="h-1.5 bg-surface-container-low rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[88%] rounded-full"></div>
+</div>
+</div>
+<div class="col-span-2 text-center">
+<span class="bg-primary/10 text-primary px-3 py-1 rounded-full font-bold text-sm">91.0%</span>
+</div>
+<div class="col-span-2 text-right">
+<span class="material-symbols-outlined text-green-500">trending_up</span>
+</div>
+</div>
+<!-- Row Grade 9 -->
+<div class="grid grid-cols-12 items-center gap-4 py-2 border-b border-surface-container-low">
+<div class="col-span-2 font-bold text-primary">Grade 9</div>
+<div class="col-span-6 px-4">
+<div class="flex justify-between text-[10px] font-label font-semibold mb-1 uppercase text-on-surface-variant">
+<span>Syllabus</span>
+<span>75%</span>
+</div>
+<div class="h-1.5 bg-surface-container-low rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[75%] rounded-full"></div>
+</div>
+</div>
+<div class="col-span-2 text-center">
+<span class="bg-primary/10 text-primary px-3 py-1 rounded-full font-bold text-sm">82.4%</span>
+</div>
+<div class="col-span-2 text-right">
+<span class="material-symbols-outlined text-green-500">trending_up</span>
+</div>
+</div>
+<!-- Row Grade 8 -->
+<div class="grid grid-cols-12 items-center gap-4 py-2">
+<div class="col-span-2 font-bold text-primary">Grade 8</div>
+<div class="col-span-6 px-4">
+<div class="flex justify-between text-[10px] font-label font-semibold mb-1 uppercase text-on-surface-variant">
+<span>Syllabus</span>
+<span>72%</span>
+</div>
+<div class="h-1.5 bg-surface-container-low rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[72%] rounded-full"></div>
+</div>
+</div>
+<div class="col-span-2 text-center">
+<span class="bg-primary/10 text-primary px-3 py-1 rounded-full font-bold text-sm">79.8%</span>
+</div>
+<div class="col-span-2 text-right">
+<span class="material-symbols-outlined text-error">trending_down</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Comparative Analytics -->
+<div class="bg-surface-container-lowest p-8 rounded-xl shadow-sm">
+<div class="flex justify-between items-center mb-6">
+<h2 class="text-xl font-bold text-primary">Comparative Performance Trends</h2>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-primary"></span>
+<span class="text-xs font-medium">This Term</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-outline-variant"></span>
+<span class="text-xs font-medium">Previous Term</span>
+</div>
+</div>
+</div>
+<!-- Mockup Graph Canvas -->
+<div class="h-64 relative flex items-end justify-between px-2 pt-10">
+<!-- Background Grid -->
+<div class="absolute inset-0 flex flex-col justify-between py-10 pointer-events-none opacity-20 border-b border-surface-container-high">
+<div class="w-full border-t border-surface-container-high"></div>
+<div class="w-full border-t border-surface-container-high"></div>
+<div class="w-full border-t border-surface-container-high"></div>
+</div>
+<!-- Line Graph Visualization Overlay -->
+<svg class="absolute inset-0 w-full h-full p-10 overflow-visible" preserveaspectratio="none" viewbox="0 0 800 200">
+<path d="M0,150 L160,130 L320,100 L480,120 L640,60 L800,40" fill="none" stroke="#C4C6D0" stroke-dasharray="5,5" stroke-width="2"></path>
+<path d="M0,160 L160,110 L320,80 L480,95 L640,40 L800,20" fill="none" stroke="#002452" stroke-width="4"></path>
+<circle cx="160" cy="110" fill="#002452" r="5"></circle>
+<circle cx="320" cy="80" fill="#002452" r="5"></circle>
+<circle cx="640" cy="40" fill="#002452" r="5"></circle>
+</svg>
+<span class="text-[10px] text-on-surface-variant font-label uppercase">Week 1</span>
+<span class="text-[10px] text-on-surface-variant font-label uppercase">Week 4</span>
+<span class="text-[10px] text-on-surface-variant font-label uppercase">Week 8</span>
+<span class="text-[10px] text-on-surface-variant font-label uppercase">Week 12</span>
+<span class="text-[10px] text-on-surface-variant font-label uppercase">Week 16</span>
+</div>
+</div>
+</div>
+<!-- Right Column: Subject Analysis & AI Insights -->
+<div class="space-y-6">
+<!-- Subject Mastery -->
+<div class="bg-surface-container-lowest p-8 rounded-xl shadow-sm">
+<h2 class="text-xl font-bold text-primary mb-6">Subject Mastery Analysis</h2>
+<div class="space-y-4">
+<div>
+<div class="flex justify-between mb-2">
+<span class="text-sm font-semibold">Mathematics</span>
+<span class="text-sm font-bold text-primary">82%</span>
+</div>
+<div class="h-2 bg-surface-container-low rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[82%]"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between mb-2">
+<span class="text-sm font-semibold">Science</span>
+<span class="text-sm font-bold text-primary">76%</span>
+</div>
+<div class="h-2 bg-surface-container-low rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[76%]"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between mb-2">
+<span class="text-sm font-semibold">Marathi</span>
+<span class="text-sm font-bold text-primary">91%</span>
+</div>
+<div class="h-2 bg-surface-container-low rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-[91%]"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between mb-2">
+<span class="text-sm font-semibold">English</span>
+<span class="text-sm font-bold text-primary">85%</span>
+</div>
+<div class="h-2 bg-surface-container-low rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[85%]"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between mb-2">
+<span class="text-sm font-semibold">Social Studies</span>
+<span class="text-sm font-bold text-primary">70%</span>
+</div>
+<div class="h-2 bg-surface-container-low rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[70%]"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- VidyaBot AI Insights -->
+<div class="bg-primary text-on-primary p-8 rounded-xl shadow-lg relative overflow-hidden group">
+<div class="absolute -top-10 -right-10 w-40 h-40 bg-secondary/20 rounded-full blur-3xl"></div>
+<div class="flex items-center gap-3 mb-6">
+<div class="bg-secondary p-2 rounded-lg">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</div>
+<h2 class="text-lg font-bold">VidyaBot Pedagogical Insights</h2>
+</div>
+<div class="space-y-6">
+<div class="bg-white/10 p-4 rounded-lg border border-white/5 backdrop-blur-sm">
+<p class="text-xs font-bold text-secondary mb-1 uppercase tracking-tighter">Strength Identified</p>
+<p class="text-sm leading-relaxed">Grade 10-A is excelling in <span class="text-secondary font-bold">Geometry</span>, showing a 15% higher retention rate than last year's cohort.</p>
+</div>
+<div class="bg-white/10 p-4 rounded-lg border border-white/5 backdrop-blur-sm">
+<p class="text-xs font-bold text-error-container mb-1 uppercase tracking-tighter">Intervention Required</p>
+<p class="text-sm leading-relaxed">Grade 11-B needs intervention in <span class="text-secondary-fixed-variant font-bold">Organic Chemistry</span>. Test scores suggest concept gaps in Carbon bonding.</p>
+</div>
+<button class="w-full py-3 border border-white/20 rounded-md font-semibold text-xs uppercase tracking-widest hover:bg-white/10 transition-colors">Generate Personalized Action Plan</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Bottom Action Footer -->
+<footer class="bg-surface-container-low p-6 rounded-xl flex flex-wrap gap-4 items-center justify-between">
+<div class="flex items-center gap-4">
+<img alt="Featured Teacher" class="w-12 h-12 rounded-full object-cover border-2 border-white shadow-sm" data-alt="close-up of a smiling experienced teacher holding a digital tablet in a modern library" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCkR1az56co-rknRZxspQbLLDoogrN_ably5GQhIJg8yJm1j5VVwSbtKZ9iUIx4rB8btvCrNm7z6sbAOMOk2nR4h-yCPSjOL8k42oHopJyAWQxtHs0IWZNUvdHJ0O4UfrlmCT4vybbOG2XRMuilaY_QiQjeCDZxXBCPBau41SheWyrZxjOh8ffbikXsN06btX1BZTOWdywRwsUfEIjXOJ6NvLel4aY6KaddcP3f1o72bZkae3v5V994FapxCEjNoCbkfIcMT_sCkyk"/>
+<div>
+<p class="text-sm font-bold text-primary">Ready to publish?</p>
+<p class="text-xs text-on-surface-variant">Last saved: Today at 09:42 AM</p>
+</div>
+</div>
+<div class="flex gap-4">
+<button class="px-6 py-2.5 bg-white border border-outline-variant/30 rounded-md text-primary font-bold text-sm shadow-sm hover:shadow-md transition-shadow">Download PDF</button>
+<button class="px-8 py-2.5 bg-secondary text-on-secondary rounded-md font-bold text-sm shadow-md active:scale-95 transition-transform">Finalize Report</button>
+</div>
+</footer>
+</div>
+</main>
+</body></html>

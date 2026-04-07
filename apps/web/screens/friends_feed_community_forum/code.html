@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EduVidya Pro Community - Friends Feed</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700;800&amp;family=Work+Sans:wght@400;500;600&amp;family=Inter:wght@400;500;600&amp;family=Noto+Sans+Devanagari:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "secondary-container": "#fe932c",
+                "on-background": "#191c1d",
+                "on-tertiary-fixed-variant": "#693c0a",
+                "outline": "#747780",
+                "on-surface": "#191c1d",
+                "surface-tint": "#425e91",
+                "surface-container": "#edeeef",
+                "on-primary-container": "#89a5dd",
+                "on-secondary-fixed": "#2f1500",
+                "inverse-on-surface": "#f0f1f2",
+                "on-secondary-container": "#663500",
+                "surface-container-low": "#f3f4f5",
+                "tertiary-fixed": "#ffdcc1",
+                "surface-container-highest": "#e1e3e4",
+                "on-secondary-fixed-variant": "#6e3900",
+                "on-primary-fixed-variant": "#294678",
+                "surface-container-lowest": "#ffffff",
+                "on-primary-fixed": "#001a40",
+                "on-surface-variant": "#44474f",
+                "inverse-primary": "#acc7ff",
+                "on-tertiary": "#ffffff",
+                "tertiary-fixed-dim": "#fcb87d",
+                "surface-bright": "#f8f9fa",
+                "secondary-fixed-dim": "#ffb77d",
+                "error-container": "#ffdad6",
+                "tertiary": "#3c1e00",
+                "primary-container": "#1b3a6b",
+                "surface-container-high": "#e7e8e9",
+                "surface": "#f8f9fa",
+                "on-error-container": "#93000a",
+                "primary-fixed": "#d7e2ff",
+                "tertiary-container": "#5b3000",
+                "primary": "#002452",
+                "on-secondary": "#ffffff",
+                "error": "#ba1a1a",
+                "background": "#f8f9fa",
+                "surface-variant": "#e1e3e4",
+                "surface-dim": "#d9dadb",
+                "secondary-fixed": "#ffdcc3",
+                "outline-variant": "#c4c6d0",
+                "inverse-surface": "#2e3132",
+                "on-tertiary-fixed": "#2e1500",
+                "primary-fixed-dim": "#acc7ff",
+                "on-error": "#ffffff",
+                "secondary": "#904d00",
+                "on-primary": "#ffffff",
+                "on-tertiary-container": "#d7985f"
+              },
+              fontFamily: {
+                "headline": ["Public Sans", "Noto Sans Devanagari"],
+                "body": ["Work Sans", "Noto Sans Devanagari"],
+                "label": ["Inter"]
+              },
+              borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+            },
+          },
+        }
+      </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-nav {
+            background: rgba(248, 249, 250, 0.85);
+            backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface">
+<!-- Top Navigation Bar -->
+<nav class="fixed top-0 w-full z-50 bg-[#F8F9FA]/85 backdrop-blur-xl shadow-[0px_8px_24px_rgba(25,28,29,0.06)]">
+<div class="flex justify-between items-center px-6 py-3 w-full max-w-screen-2xl mx-auto">
+<div class="flex items-center gap-4">
+<span class="text-xl font-bold tracking-tight text-[#1B3A6B] font-headline">Digital Gurukul</span>
+</div>
+<div class="hidden md:flex flex-1 max-w-xl mx-12">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full bg-surface-container-low border-none rounded-xl py-2 pl-10 focus:ring-2 focus:ring-primary/20 text-sm" placeholder="Search discussions, notes, or friends..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="p-2 text-slate-600 hover:bg-white/50 transition-colors rounded-full relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-secondary rounded-full"></span>
+</button>
+<button class="p-2 text-slate-600 hover:bg-white/50 transition-colors rounded-full">
+<span class="material-symbols-outlined">help</span>
+</button>
+<div class="h-8 w-8 rounded-full overflow-hidden border-2 border-primary/10">
+<img alt="User profile" data-alt="Professional portrait of a young male student wearing glasses, soft academic library background, natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC7ZiSbR25W5du8wcAw1UX957oQ7mXixIclJuvgCJdjDfw3O-Xl9VmCA1gVBnRkyLb6d-FniiACP2ldHzKDOhr0UZF8-lWkJW3qAmq8Ma00qzrmoBFxDZWerU7iKaceBY3QYn5s0LKZpbj73KH4R0Di7MXYk05O9gNRLksoP1BwXiWpUPWOBMS6muBC6bJr-oLZkP6OfS-t0t_WhTHxveXehb_PHp26y_G49YXTdb3IfipKob-RaiWRHSAAxdieYXexazE1hiREDAs"/>
+</div>
+</div>
+</div>
+</nav>
+<div class="flex pt-16 min-h-screen">
+<!-- Side Navigation Bar -->
+<aside class="h-screen w-64 fixed left-0 top-0 pt-20 bg-[#F3F4F5] flex flex-col gap-2 pr-4 z-40">
+<div class="px-6 mb-6">
+<div class="flex items-center gap-3 mb-2">
+<div class="w-10 h-10 rounded-xl bg-primary-container flex items-center justify-center text-on-primary-container">
+<span class="material-symbols-outlined">school</span>
+</div>
+<div>
+<h2 class="text-sm font-bold text-[#1B3A6B] font-headline">Forum Hub</h2>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-wider">Educational Platform</p>
+</div>
+</div>
+</div>
+<nav class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-6 py-3 text-slate-600 hover:bg-[#F8F9FA] transition-all font-label text-sm font-medium group" href="#">
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">public</span>
+<span>Global Feed</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 bg-white text-[#904D00] rounded-r-full shadow-sm font-label text-sm font-semibold" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">group</span>
+<span>Friends Feed</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-slate-600 hover:bg-[#F8F9FA] transition-all font-label text-sm font-medium group" href="#">
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">post_add</span>
+<span>My Posts</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-slate-600 hover:bg-[#F8F9FA] transition-all font-label text-sm font-medium group" href="#">
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">bookmark</span>
+<span>Saved Discussions</span>
+</a>
+</nav>
+<div class="mt-auto px-6 pb-10">
+<button class="w-full bg-secondary text-on-secondary py-3 rounded-md font-semibold text-sm flex items-center justify-center gap-2 active:scale-95 duration-200 shadow-md">
+<span class="material-symbols-outlined text-sm">add_comment</span>
+                    Start Discussion
+                </button>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-64 flex-1 p-8 grid grid-cols-12 gap-8">
+<!-- Central Feed -->
+<div class="col-span-12 lg:col-span-8 space-y-8">
+<!-- Header with Marathi Translation -->
+<header class="mb-8">
+<h1 class="text-3xl font-extrabold text-primary font-headline tracking-tight">Friends Feed</h1>
+<p class="text-secondary font-headline font-semibold mt-1">मित्रांचा फीड (Mitran̄cā Phīḍa)</p>
+</header>
+<!-- Status Update / Post Box -->
+<div class="bg-white rounded-xl p-6 shadow-sm border border-outline-variant/20">
+<div class="flex gap-4">
+<img alt="Profile" class="w-10 h-10 rounded-full" data-alt="Close-up avatar of a student looking directly at the camera" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6C3QBJoGp6XiaZGNqhH_Bn2xRNi2yVFOsYnuJNg2owx0iXOsh4O5ckgbWa1Zr_a271DgKlnOv6FCDYYvH7c2D4wstc38bqp9wyGjQzhuHi830FdB7mCorep2D2h4IKRMI9RzXRtkzWZagN6pGkhWM8dhTC9ewwpCOAs8FzLo_JMa7UGqfYFK1gK-x4BHh7ePcg5cOa9nXm_nr_2-pVlX9II2_mMBefc8XLOzUQqY2wyx64S_as89yrG8TcFypZC9oz-NY7wQtH80"/>
+<div class="flex-1">
+<textarea class="w-full bg-surface-container-low border-none rounded-xl p-4 text-sm focus:ring-2 focus:ring-primary/10 min-h-[100px] resize-none" placeholder="Share an update or study resource..."></textarea>
+<div class="flex justify-between mt-4">
+<div class="flex gap-2">
+<button class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container transition-colors text-xs font-medium">
+<span class="material-symbols-outlined text-lg">attach_file</span>
+                                        Notes
+                                    </button>
+<button class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container transition-colors text-xs font-medium">
+<span class="material-symbols-outlined text-lg">image</span>
+                                        Media
+                                    </button>
+</div>
+<button class="bg-primary text-white px-6 py-2 rounded-md font-semibold text-sm active:scale-95 duration-200">Post</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Feed Items -->
+<div class="space-y-6">
+<!-- Milestone Card -->
+<div class="bg-white rounded-xl shadow-sm overflow-hidden group border border-outline-variant/10">
+<div class="p-6">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-3">
+<div class="relative">
+<img alt="Sameer" class="w-12 h-12 rounded-full border-2 border-secondary/20" data-alt="Avatar of a cheerful male student, diverse background, high quality lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC3F--s_9Uxd9rAzNrv4lv3xAROvUEgfpRjjPA6AVEl58qRseRLga4i8wUaW8umSbl3LLEl4KFUg7FWo9VoR2UWhqeAe8_d7pGTsPl0pM0l929Pz5Fn_dDlttJt11SrWOjBzyJL5iF4tmaEjv9Fd9xOJwaUTo0gAn7ZpS54T98ibpiO-PBNhyke5nR1F4coDoDcN0YXxK9iuholpi6mKYyvH131cl7TlMWJ9ATfEt0-Njuo59OJeM-RQyttXlSnHvj8CBWRZBJaaf0"/>
+<div class="absolute -bottom-1 -right-1 bg-secondary text-white rounded-full p-0.5 border-2 border-white">
+<span class="material-symbols-outlined text-[10px]" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+</div>
+</div>
+<div>
+<h3 class="font-bold text-primary">Sameer Deshmukh</h3>
+<p class="text-[10px] text-on-surface-variant font-label">2 hours ago</p>
+</div>
+</div>
+<button class="text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</div>
+<div class="bg-surface-container-low rounded-xl p-8 text-center relative overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-br from-secondary/5 to-transparent"></div>
+<div class="relative z-10">
+<div class="w-20 h-20 mx-auto bg-white rounded-full flex items-center justify-center shadow-lg mb-4">
+<span class="material-symbols-outlined text-4xl text-secondary" style="font-variation-settings: 'FILL' 1;">military_tech</span>
+</div>
+<p class="text-lg font-bold text-primary mb-1">Sameer just unlocked the Community Catalyst badge!</p>
+<p class="text-sm text-on-surface-variant">समीरने नुकताच 'कम्युनिटी कॅटॅलिस्ट' बॅज मिळवला आहे!</p>
+</div>
+</div>
+<div class="flex items-center gap-6 mt-6 pt-4 border-t border-surface-container">
+<button class="flex items-center gap-2 text-on-surface-variant hover:text-secondary transition-colors text-sm font-medium">
+<span class="material-symbols-outlined text-xl">favorite</span> 124
+                                </button>
+<button class="flex items-center gap-2 text-on-surface-variant hover:text-primary transition-colors text-sm font-medium">
+<span class="material-symbols-outlined text-xl">chat_bubble</span> 18
+                                </button>
+<button class="flex items-center gap-2 text-on-surface-variant hover:text-primary transition-colors text-sm font-medium ml-auto">
+<span class="material-symbols-outlined text-xl">share</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Shared Resource Card -->
+<div class="bg-white rounded-xl shadow-sm border border-outline-variant/10 overflow-hidden">
+<div class="p-6">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-3">
+<img alt="Neha" class="w-12 h-12 rounded-full" data-alt="Avatar of a young female student with short dark hair, smiling, neutral professional background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCANgU1DUZMgRlKlYWQDLTNT8cbW3QC3X-9aWdm05qyQpqxqhX-yv08C5TlPcwMzBTy1pPdBLRlJzISv8ENTddrHRDWejC9w5_PIE4fjpv4vuwS-E6Quu6AQQpOSBOvNiulAh71_fEAOea3qWEWj4oW-flYq0s86CpAzZBroDxNr8Q6czR2np6G-HS9VxQpy-O-NtNOwpnHgq7ZAocyTRwWpaAKt2xFhlP8SS1EE6K_af71xuO4JmV_SIm72szAMhRdp_eEw_S5fZw"/>
+<div>
+<h3 class="font-bold text-primary">Neha Kulkarni</h3>
+<p class="text-[10px] text-on-surface-variant font-label">5 hours ago</p>
+</div>
+</div>
+<span class="bg-primary-container/10 text-primary-container text-[10px] px-2 py-1 rounded font-bold uppercase tracking-wider">Resource Shared</span>
+</div>
+<p class="text-on-surface-variant text-sm mb-4">Sharing my comprehensive notes on Organic Chemistry for the upcoming finals. Hope this helps!</p>
+<p class="text-secondary text-xs font-semibold mb-4 italic">नेहाने सेंद्रिय रसायनशास्त्राच्या नोट्स शेअर केल्या आहेत.</p>
+<div class="flex items-center p-4 bg-surface-container-low rounded-xl gap-4 border border-outline-variant/5">
+<div class="w-12 h-12 bg-white rounded-lg flex items-center justify-center text-error">
+<span class="material-symbols-outlined text-3xl">description</span>
+</div>
+<div class="flex-1 overflow-hidden">
+<h4 class="text-sm font-bold text-primary truncate">Organic_Chemistry_Summary_Finals.pdf</h4>
+<p class="text-[10px] text-on-surface-variant">4.2 MB • PDF Document</p>
+</div>
+<button class="w-10 h-10 rounded-full hover:bg-white transition-colors flex items-center justify-center text-primary active:scale-90">
+<span class="material-symbols-outlined">download</span>
+</button>
+</div>
+<div class="flex items-center gap-6 mt-6 pt-4 border-t border-surface-container">
+<button class="flex items-center gap-2 text-on-surface-variant hover:text-secondary transition-colors text-sm font-medium">
+<span class="material-symbols-outlined text-xl">favorite</span> 89
+                                </button>
+<button class="flex items-center gap-2 text-on-surface-variant hover:text-primary transition-colors text-sm font-medium">
+<span class="material-symbols-outlined text-xl">chat_bubble</span> 24
+                                </button>
+<button class="flex items-center gap-2 text-on-surface-variant hover:text-primary transition-colors text-sm font-medium ml-auto">
+<span class="material-symbols-outlined text-xl">bookmark</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Discussion Thread Card -->
+<div class="bg-white rounded-xl shadow-sm border border-outline-variant/10 overflow-hidden">
+<div class="p-6">
+<div class="flex items-center gap-3 mb-4">
+<img alt="Amit" class="w-12 h-12 rounded-full" data-alt="Portrait of a male student wearing a hoodie, blurred university campus background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCMXHhEVSbU2zhxd7-QwjF0YFXUPYfu2pWmEsqp2caombOohJXgVue0np_XiZQ_vZIMJ5cyvWxWlEgUmYyTWm6dWscTP-w7YeHf1KIvoKgwAt-4pTz9RnIhUUKTaM4XFe1u72PIjwvK9i0e-z6l3vFmwQqW1gJ91fiBoBT2kChb_QmZDo1YIwzvXQR78uFdUQPp7HMfZefxBjzrPaKmyMwSxGU0fIvUw7I2ACRtA5RHR4LNSuMknQcPD3VPq5u7bUu6oZONDX_qN1I"/>
+<div class="flex-1">
+<div class="flex items-center gap-2">
+<h3 class="font-bold text-primary">Amit Patil</h3>
+<span class="text-outline text-xs">•</span>
+<span class="text-on-surface-variant text-xs font-medium">in Physics Forum</span>
+</div>
+<p class="text-[10px] text-on-surface-variant font-label">Yesterday at 6:45 PM</p>
+</div>
+</div>
+<h4 class="text-lg font-bold text-primary mb-2 leading-tight">Does anyone have a better way to visualize Quantum Entanglement?</h4>
+<p class="text-on-surface-variant text-sm line-clamp-2">I've been struggling with the concept for a while now. The textbook examples feel a bit too abstract. Any animations or analogies would be great!</p>
+<div class="mt-4 flex -space-x-2 overflow-hidden items-center">
+<img alt="" class="inline-block h-6 w-6 rounded-full ring-2 ring-white" data-alt="Small avatar icon of a user" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZLiYqIIn__ezmWndjuv9BDBbD5RuTyEVvWfhHgAd0g98xcsvTh3IcdQdXfNjLtki6qR23IqMpD99LbQQt9unm0xYNsDZyy0UThxZoBvsmbnVpmmJLT-FyLmmT38P0fgea77YPlFSAQ-NdAYqr0Qlj3Fiy51Y_pPXDiQdR8l-ia383HR0kPpqVcZpqrDchvnbOfKJ90PZN5j7tCXT1UpN72Pftt4-V7DE77Lgn6hbVrCf_TR4rNaias0KZyatxJ97tqig5kIXpYmY"/>
+<img alt="" class="inline-block h-6 w-6 rounded-full ring-2 ring-white" data-alt="Small avatar icon of a user" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAfga47heC57Vd-leVYrvPqGE5x-ovsbQHKbWJfc6MKovcJydyGPSnhCjCe_dtB4AVvxJrFL5-M8UlnJkNAeqnlcNZRYAV5wM_pPGr8Kc6V5B6x35dj7tS7W-BddjZdTfBoaIBPx-qlgYxQv4e12aUN3vPdls3iSfO3FSfirdt9a530NLEFo05I-TRIo2XidIQGvwOBoZj-C0I_AfK3VALgM-HsiatJ8eOcGZXZ8cg2bofUb4wqyQPXP32S4vJnyR0MCMJ5vv8tZSw"/>
+<img alt="" class="inline-block h-6 w-6 rounded-full ring-2 ring-white" data-alt="Small avatar icon of a user" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA8Z6ATIBq3kRJGmblUdpXhsr3eG2ROF7dQBCorzh6l6gw5osh4PpFQ3knu2VS1Xj8Fgs8Y6jM0OTHPYJby6cFchvnC2B51nml72V93oYb71sm_ukdgPfBC8rqYaEzxcX1vwwAdQRywF160AGjRRscs1lQgQ2S8spCrb0t9seje2VwJehGqcmxb5oZxF65ol0VTmKEGnUjidi7OlPG9BVdcmZu47jdDjq26Z7s1ysVbME-jk9KvWm8N6us_DWCSNXZyeaP1HpRX9S0"/>
+<span class="text-[10px] text-on-surface-variant ml-4 font-medium">+15 others discussing this</span>
+</div>
+<div class="flex items-center gap-6 mt-6 pt-4 border-t border-surface-container">
+<button class="flex items-center gap-2 text-on-surface-variant hover:text-secondary transition-colors text-sm font-medium">
+<span class="material-symbols-outlined text-xl">favorite</span> 42
+                                </button>
+<button class="flex items-center gap-2 text-primary font-bold transition-colors text-sm">
+<span class="material-symbols-outlined text-xl">forum</span> Join Discussion
+                                </button>
+<button class="flex items-center gap-2 text-on-surface-variant hover:text-primary transition-colors text-sm font-medium ml-auto">
+<span class="material-symbols-outlined text-xl">share</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Sidebar -->
+<aside class="hidden lg:block lg:col-span-4 space-y-8">
+<!-- Trending Topics Section -->
+<section class="bg-surface-container-low rounded-xl p-6">
+<div class="flex items-center justify-between mb-6">
+<h2 class="font-bold text-primary font-headline">Trending Topics</h2>
+<span class="text-secondary font-headline font-bold text-xs">लोकप्रिय विषय</span>
+</div>
+<div class="space-y-4">
+<div class="group cursor-pointer">
+<p class="text-[10px] text-on-surface-variant font-bold uppercase tracking-wider">#ExamPrep2024</p>
+<h4 class="text-sm font-semibold text-primary group-hover:text-secondary transition-colors">Preparation strategy for Entrance Exams</h4>
+<p class="text-[10px] text-outline">1.2k participants</p>
+</div>
+<div class="group cursor-pointer">
+<p class="text-[10px] text-on-surface-variant font-bold uppercase tracking-wider">#TechTrends</p>
+<h4 class="text-sm font-semibold text-primary group-hover:text-secondary transition-colors">Future of AI in Higher Education</h4>
+<p class="text-[10px] text-outline">856 participants</p>
+</div>
+<div class="group cursor-pointer">
+<p class="text-[10px] text-on-surface-variant font-bold uppercase tracking-wider">#CampusHacks</p>
+<h4 class="text-sm font-semibold text-primary group-hover:text-secondary transition-colors">Best study spots on central campus</h4>
+<p class="text-[10px] text-outline">432 participants</p>
+</div>
+</div>
+<button class="w-full mt-6 text-primary text-xs font-bold py-2 border border-primary/20 rounded-md hover:bg-primary/5 transition-colors">
+                        View All Topics
+                    </button>
+</section>
+<!-- Active Friends Section -->
+<section class="bg-white rounded-xl p-6 shadow-sm border border-outline-variant/10">
+<div class="flex items-center justify-between mb-6">
+<h2 class="font-bold text-primary font-headline">Active Friends</h2>
+<span class="text-secondary font-headline font-bold text-xs">सक्रिय मित्र</span>
+</div>
+<div class="space-y-5">
+<div class="flex items-center gap-3">
+<div class="relative">
+<img alt="Friend" class="w-10 h-10 rounded-full" data-alt="Avatar of a male student" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDbUnCdFYG4ka3reYWQY3MzPirfbXcuUVP2Wq4fPLdmVNf0q_VcgX85h3ZVaCXvNCfwE8GBf8RyXXTROriHACU8FNU_4xVLELXFdoNaTjS5dTlYh7N3SJgUN8LezUEl16WaKdypKll4YYuhrqTsAEcwFRtydrUv0VYo-FnC_IlbE8u7O2TWDAnrXopgUVFhGB3Tk-hnMpmO5ELoMbPI2A6y2S9JQ8Z_yxTBU-wToIrLQJa9zilxKPn5a8BTeB1oPm2On7pxEXs2JZw"/>
+<span class="absolute bottom-0 right-0 w-3 h-3 bg-green-500 border-2 border-white rounded-full"></span>
+</div>
+<div class="flex-1">
+<h4 class="text-sm font-semibold text-primary">Rohan Joshi</h4>
+<p class="text-[10px] text-on-surface-variant">Studying Mathematics</p>
+</div>
+<button class="p-1.5 rounded-full hover:bg-surface-container-low transition-colors text-primary">
+<span class="material-symbols-outlined text-lg">chat</span>
+</button>
+</div>
+<div class="flex items-center gap-3">
+<div class="relative">
+<img alt="Friend" class="w-10 h-10 rounded-full" data-alt="Avatar of a female student" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDu1dnK5vNJakS61iYkeQPngNX5FLrIpdlu-8G6d7qD1mU4rlWcHHAU_KYpmPIn0qkzH7-CKuhDYSDBSF0rf6v1ZRNfTdEvvik5RQNtITYk60BKKx8eNbQ3G1IA0W62Hf8cUirmE5B_50xI6_MktDfYzsKDwphcjABT24E6w3xn8iiY5wuNbxJT8yAu1401QXv6FWNTvI5Qaq4XHEfx6rwV_8lT-P9RVH3jKbHz_vbqh0JFVIeCKI8dnsedXuMH00Rd7bXS2ZoZ9pI"/>
+<span class="absolute bottom-0 right-0 w-3 h-3 bg-green-500 border-2 border-white rounded-full"></span>
+</div>
+<div class="flex-1">
+<h4 class="text-sm font-semibold text-primary">Priya Sharma</h4>
+<p class="text-[10px] text-on-surface-variant">Online 5m ago</p>
+</div>
+<button class="p-1.5 rounded-full hover:bg-surface-container-low transition-colors text-primary">
+<span class="material-symbols-outlined text-lg">chat</span>
+</button>
+</div>
+<div class="flex items-center gap-3">
+<div class="relative">
+<img alt="Friend" class="w-10 h-10 rounded-full" data-alt="Avatar of a male student" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBmdzUwshxEyijpuir6VDhYg3AHX7iZisXbCK0whwuMDBzhbrzguhho39kCzBRInEl7vWgfZZj7tuGaxJwAiuB5N32ouJwJc_wfCORe4KRruw1-x-Cu12XbZmrjccdscfV5eHZQSsUmcjX3pPlYsk6puhW7WoiH_8HSRpOt_S9gVaTOFnxXO6GdVQCXz-s02Yi8EnzzYC6JaMJ0dHzd_4EVpJ3QKqY-Gy-esrTdny-quzv-fcxV3kOl3jSuNR3TAKM8TbvXI-qWq3o"/>
+<span class="absolute bottom-0 right-0 w-3 h-3 bg-green-500 border-2 border-white rounded-full"></span>
+</div>
+<div class="flex-1">
+<h4 class="text-sm font-semibold text-primary">Arjun Mehta</h4>
+<p class="text-[10px] text-on-surface-variant">Writing a post...</p>
+</div>
+<button class="p-1.5 rounded-full hover:bg-surface-container-low transition-colors text-primary">
+<span class="material-symbols-outlined text-lg">chat</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Gamification Card -->
+<div class="bg-gradient-to-br from-primary to-primary-container rounded-xl p-6 text-white relative overflow-hidden">
+<div class="relative z-10">
+<h3 class="font-bold text-lg mb-2">Weekly Goal</h3>
+<p class="text-xs text-on-primary-container mb-4">You've participated in 4/5 discussions this week!</p>
+<div class="w-full h-2 bg-white/20 rounded-full overflow-hidden mb-4">
+<div class="w-[80%] h-full bg-secondary"></div>
+</div>
+<button class="w-full bg-white text-primary py-2 rounded-md font-bold text-xs active:scale-95 transition-transform">Complete Streak</button>
+</div>
+<span class="material-symbols-outlined absolute -bottom-4 -right-4 text-7xl text-white/10 rotate-12" style="font-variation-settings: 'FILL' 1;">bolt</span>
+</div>
+</aside>
+</main>
+</div>
+<!-- Mobile Bottom Navigation Bar (Hidden on Desktop) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full bg-white shadow-[0px_-8px_24px_rgba(25,28,29,0.06)] z-50 px-6 py-2 flex justify-between items-center">
+<button class="flex flex-col items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined">public</span>
+<span class="text-[10px] font-medium">Global</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-secondary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">group</span>
+<span class="text-[10px] font-bold">Friends</span>
+</button>
+<div class="relative -top-6">
+<button class="w-14 h-14 bg-secondary text-white rounded-full shadow-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-3xl">add</span>
+</button>
+</div>
+<button class="flex flex-col items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined">post_add</span>
+<span class="text-[10px] font-medium">Posts</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-medium">Profile</span>
+</button>
+</nav>
+</body></html>

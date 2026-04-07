@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Vidya Enterprise | Student Community Forum</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700;800;900&amp;family=Work+Sans:wght@300;400;500;600&amp;family=Inter:wght@400;500;600&amp;family=Noto+Sans+Devanagari:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-secondary": "#ffffff",
+              "error": "#ba1a1a",
+              "primary": "#002452",
+              "tertiary-container": "#5b3000",
+              "primary-fixed": "#d7e2ff",
+              "surface-container-high": "#e7e8e9",
+              "surface": "#f8f9fa",
+              "on-error-container": "#93000a",
+              "primary-container": "#1b3a6b",
+              "on-tertiary-container": "#d7985f",
+              "on-primary": "#ffffff",
+              "secondary": "#904d00",
+              "primary-fixed-dim": "#acc7ff",
+              "on-error": "#ffffff",
+              "on-tertiary-fixed": "#2e1500",
+              "secondary-fixed": "#ffdcc3",
+              "outline-variant": "#c4c6d0",
+              "inverse-surface": "#2e3132",
+              "surface-variant": "#e1e3e4",
+              "surface-dim": "#d9dadb",
+              "background": "#f8f9fa",
+              "on-secondary-container": "#663500",
+              "on-secondary-fixed": "#2f1500",
+              "inverse-on-surface": "#f0f1f2",
+              "on-primary-container": "#89a5dd",
+              "surface-tint": "#425e91",
+              "surface-container": "#edeeef",
+              "outline": "#747780",
+              "on-surface": "#191c1d",
+              "on-tertiary-fixed-variant": "#693c0a",
+              "secondary-container": "#fe932c",
+              "on-background": "#191c1d",
+              "tertiary": "#3c1e00",
+              "error-container": "#ffdad6",
+              "tertiary-fixed-dim": "#fcb87d",
+              "surface-bright": "#f8f9fa",
+              "secondary-fixed-dim": "#ffb77d",
+              "on-tertiary": "#ffffff",
+              "inverse-primary": "#acc7ff",
+              "on-surface-variant": "#44474f",
+              "surface-container-lowest": "#ffffff",
+              "on-primary-fixed": "#001a40",
+              "on-primary-fixed-variant": "#294678",
+              "tertiary-fixed": "#ffdcc1",
+              "surface-container-highest": "#e1e3e4",
+              "on-secondary-fixed-variant": "#6e3900",
+              "surface-container-low": "#f3f4f5"
+            },
+            fontFamily: {
+              "headline": ["Public Sans"],
+              "body": ["Work Sans"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        body { font-family: 'Work Sans', sans-serif; }
+        .glass-nav { backdrop-filter: blur(12px); }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface antialiased">
+<!-- Top Navigation Bar -->
+<header class="bg-white/85 dark:bg-slate-950/85 backdrop-blur-xl font-['Public_Sans'] antialiased docked full-width top-0 sticky z-50 shadow-[0px_8px_24px_rgba(25,28,29,0.06)]">
+<div class="flex items-center justify-between px-6 h-16 w-full max-w-screen-2xl mx-auto">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold text-[#1B3A6B] dark:text-white">Vidya Enterprise</span>
+<nav class="hidden lg:flex items-center gap-6">
+<a class="text-slate-600 dark:text-slate-400 hover:text-[#1B3A6B] hover:bg-slate-50 transition-colors" href="#">Dashboard</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-[#1B3A6B] hover:bg-slate-50 transition-colors" href="#">VidyaBot</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-[#1B3A6B] hover:bg-slate-50 transition-colors" href="#">Moderation</a>
+<a class="text-[#D97706] border-b-2 border-[#D97706] pb-1 font-semibold" href="#">Community</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden md:flex bg-surface-container-low rounded-full px-4 py-1.5 items-center gap-2">
+<span class="material-symbols-outlined text-outline" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-48 font-label" placeholder="Search discussions..." type="text"/>
+</div>
+<button class="material-symbols-outlined text-outline p-2 hover:bg-slate-50 rounded-full transition-colors" data-icon="notifications">notifications</button>
+<button class="hidden md:flex items-center gap-2 bg-secondary text-on-secondary px-5 py-2 rounded-md font-semibold text-sm active:scale-95 duration-200 shadow-sm">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+                    Create Content
+                </button>
+<div class="h-8 w-8 rounded-full overflow-hidden bg-primary-container">
+<img alt="User Profile Avatar" data-alt="close-up portrait of a friendly young professional educator with a warm smile and approachable look" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAS4U7dNuT4lBXvsslBPtlggAzrmZxkX43r58c_s34QLusu-oKU1YJcBYbODb9gu1_fWhwB1vu_BRH8V94f1A1PHeKgQWCu3IxDcl3MLcxUmNpcU-F1hbcya3EfvuVUkNRyNSK0fx8WB7aupeJXUePSsmli97HCKYvwxPcaj83CIjnB9MpB_vA7FAjhBc1LJJjYfEYREuXEmwUh1GBmTuojEP_zT6-HupEWLXWXTOELm9ZX58i9KM8dZFSdWOfD0Sw0CVy4lqfY0Ok"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Layout Grid -->
+<main class="max-w-screen-2xl mx-auto flex flex-col md:flex-row min-h-[calc(100vh-64px)]">
+<!-- Sidebar Navigation (Desktop) -->
+<aside class="h-screen w-64 fixed left-0 top-16 hidden md:flex flex-col bg-[#F8F9FA] dark:bg-slate-900 p-4 space-y-2 border-r border-outline-variant/10">
+<div class="mb-6 px-2">
+<h2 class="text-lg font-black tracking-tight text-[#1B3A6B]">Admin Panel</h2>
+<p class="text-[10px] uppercase tracking-widest text-outline font-bold">Enterprise Control</p>
+</div>
+<a class="flex items-center gap-3 p-3 text-slate-500 dark:text-slate-400 hover:bg-slate-200/50 hover:translate-x-1 transition-transform rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-['Public_Sans'] text-sm">Home</span>
+</a>
+<a class="flex items-center gap-3 p-3 bg-white dark:bg-slate-800 text-[#D97706] rounded-lg shadow-sm font-bold" href="#">
+<span class="material-symbols-outlined" data-icon="forum">forum</span>
+<span class="font-['Public_Sans'] text-sm">Community</span>
+</a>
+<a class="flex items-center gap-3 p-3 text-slate-500 dark:text-slate-400 hover:bg-slate-200/50 hover:translate-x-1 transition-transform rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="verified_user">verified_user</span>
+<span class="font-['Public_Sans'] text-sm">Tutor Verification</span>
+</a>
+<a class="flex items-center gap-3 p-3 text-slate-500 dark:text-slate-400 hover:bg-slate-200/50 hover:translate-x-1 transition-transform rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+<span class="font-['Public_Sans'] text-sm">Resources</span>
+</a>
+<a class="flex items-center gap-3 p-3 text-slate-500 dark:text-slate-400 hover:bg-slate-200/50 hover:translate-x-1 transition-transform rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="monitoring">monitoring</span>
+<span class="font-['Public_Sans'] text-sm">Analytics</span>
+</a>
+<div class="mt-auto pt-4 space-y-2 border-t border-outline-variant/10">
+<button class="w-full flex items-center justify-center gap-2 py-3 bg-primary-container text-on-primary-container rounded-xl font-bold text-xs hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined" data-icon="smart_toy">smart_toy</span>
+                    VidyaBot AI
+                </button>
+<a class="flex items-center gap-3 p-3 text-slate-500 dark:text-slate-400 hover:bg-slate-200/50 transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="contact_support">contact_support</span>
+<span class="font-['Public_Sans'] text-sm">Support</span>
+</a>
+</div>
+</aside>
+<!-- Content Canvas -->
+<div class="flex-1 md:ml-64 p-6 lg:p-10 space-y-8 bg-surface">
+<!-- Hero / Category Section -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
+<div class="lg:col-span-8 space-y-2">
+<h1 class="text-4xl lg:text-5xl font-black text-primary font-headline tracking-tight leading-none">
+                        Student Community <span class="text-secondary">Forum</span>
+</h1>
+<p class="text-on-surface-variant max-w-xl font-body">Share knowledge, solve doubts, and excel together in a peer-to-peer learning ecosystem designed for scholarly growth.</p>
+</div>
+<div class="lg:col-span-4 flex justify-end">
+<button class="bg-secondary text-on-secondary px-8 py-4 rounded-md font-bold text-lg shadow-lg hover:shadow-secondary/20 active:scale-95 transition-all flex items-center gap-3">
+<span class="material-symbols-outlined" data-icon="edit_square">edit_square</span>
+                        Ask a Question
+                    </button>
+</div>
+</section>
+<!-- Categories Bento Grid -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm border border-outline-variant/10 flex flex-col justify-between group cursor-pointer hover:bg-primary transition-colors duration-300">
+<div>
+<span class="material-symbols-outlined text-secondary text-3xl group-hover:text-white transition-colors" data-icon="school">school</span>
+<h3 class="mt-4 text-xl font-bold text-primary group-hover:text-white transition-colors font-headline">Board Exams</h3>
+<p class="text-sm text-on-surface-variant group-hover:text-white/80 transition-colors mt-2 font-body">CBSE, ICSE, and State Board strategies and resources.</p>
+</div>
+<div class="mt-6 flex items-center justify-between">
+<span class="text-xs font-label font-bold text-outline group-hover:text-white/60">1.2k Threads</span>
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform group-hover:text-white" data-icon="arrow_forward">arrow_forward</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm border border-outline-variant/10 flex flex-col justify-between group cursor-pointer hover:bg-primary transition-colors duration-300">
+<div>
+<span class="material-symbols-outlined text-secondary text-3xl group-hover:text-white transition-colors" data-icon="rocket_launch">rocket_launch</span>
+<h3 class="mt-4 text-xl font-bold text-primary group-hover:text-white transition-colors font-headline">JEE / NEET</h3>
+<p class="text-sm text-on-surface-variant group-hover:text-white/80 transition-colors mt-2 font-body">High-intensity competitive exam prep and mock test discussions.</p>
+</div>
+<div class="mt-6 flex items-center justify-between">
+<span class="text-xs font-label font-bold text-outline group-hover:text-white/60">2.8k Threads</span>
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform group-hover:text-white" data-icon="arrow_forward">arrow_forward</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm border border-outline-variant/10 flex flex-col justify-between group cursor-pointer hover:bg-primary transition-colors duration-300">
+<div>
+<span class="material-symbols-outlined text-secondary text-3xl group-hover:text-white transition-colors" data-icon="help_center">help_center</span>
+<h3 class="mt-4 text-xl font-bold text-primary group-hover:text-white transition-colors font-headline">General Doubts</h3>
+<p class="text-sm text-on-surface-variant group-hover:text-white/80 transition-colors mt-2 font-body">Everyday questions from math logic to study habit advice.</p>
+</div>
+<div class="mt-6 flex items-center justify-between">
+<span class="text-xs font-label font-bold text-outline group-hover:text-white/60">840 Threads</span>
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform group-hover:text-white" data-icon="arrow_forward">arrow_forward</span>
+</div>
+</div>
+</section>
+<!-- Discussions & Sidebar -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Threaded Discussions -->
+<div class="lg:col-span-8 space-y-4">
+<div class="flex items-center justify-between mb-4">
+<h2 class="text-lg font-bold text-primary flex items-center gap-2">
+<span class="material-symbols-outlined" data-icon="trending_up">trending_up</span>
+                            Active Discussions
+                        </h2>
+<div class="flex gap-2">
+<button class="bg-surface-container-high px-3 py-1 rounded-full text-xs font-bold text-primary">Newest</button>
+<button class="bg-transparent px-3 py-1 rounded-full text-xs font-bold text-outline">Top</button>
+</div>
+</div>
+<!-- Discussion Card 1 -->
+<article class="bg-surface-container-lowest p-5 rounded-xl border border-outline-variant/10 hover:shadow-md transition-shadow">
+<div class="flex gap-4">
+<img alt="Student Avatar" class="h-10 w-10 rounded-full" data-alt="portrait of a focused student with glasses looking at a screen in a bright library setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCG85M974wBARpGMTjq5A3RxyNVqjPHreOc23T-yeoNk375VT-f9ce13umJkbpeTBIPpPXcYs6Y_Nl0hChCy3iPmd9k7d1DoZUiuVtY4f8wFDYI9IVOAFPkB1ItbiKqBU7YJeDnZ6PTtHpvuW6kx9WUj4JMDzSx2YAjqphIWcbED9XqX0-mjrJHmwAwsfC5tlkpJSmFrD9cEC0RmiHQbIqjj9bVOTCs4FlRd_t7fCZ5WH_5OA17Bdp3is8aWuJfu3a71sC8Ex5m-QA"/>
+<div class="flex-1 space-y-2">
+<div class="flex items-center gap-2 flex-wrap">
+<span class="font-bold text-sm text-primary">Arjun Mehta</span>
+<div class="flex items-center gap-1 bg-surface-container-highest px-2 py-0.5 rounded-full">
+<span class="material-symbols-outlined text-[14px] text-secondary" data-icon="verified" data-weight="fill">verified</span>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-wider">Verified Student</span>
+</div>
+<span class="text-xs text-outline font-label">• 2 hours ago</span>
+<span class="ml-auto bg-primary/10 text-primary text-[10px] px-2 py-0.5 rounded-full font-bold">JEE MAIN</span>
+</div>
+<h3 class="text-lg font-bold text-on-surface leading-tight hover:text-secondary cursor-pointer transition-colors">How to tackle Organic Chemistry conversions in the last 30 days?</h3>
+<p class="text-sm text-on-surface-variant line-clamp-2 font-body">I'm struggling with remembering the reagents for multi-step conversions. Is there a concise flowchart or a visual map that someone can share?</p>
+<div class="flex items-center gap-6 pt-4 border-t border-outline-variant/5">
+<div class="flex items-center gap-1.5 text-outline hover:text-primary cursor-pointer transition-colors">
+<span class="material-symbols-outlined text-lg" data-icon="thumb_up">thumb_up</span>
+<span class="text-xs font-bold">42</span>
+</div>
+<div class="flex items-center gap-1.5 text-outline hover:text-primary cursor-pointer transition-colors">
+<span class="material-symbols-outlined text-lg" data-icon="forum">forum</span>
+<span class="text-xs font-bold">18 Answers</span>
+</div>
+<div class="flex items-center gap-1.5 text-outline hover:text-primary cursor-pointer transition-colors">
+<span class="material-symbols-outlined text-lg" data-icon="visibility">visibility</span>
+<span class="text-xs font-bold">1.5k Views</span>
+</div>
+</div>
+</div>
+</div>
+</article>
+<!-- Discussion Card 2 (Tutor Responded) -->
+<article class="bg-surface-container-lowest p-5 rounded-xl border border-outline-variant/10 hover:shadow-md transition-shadow relative overflow-hidden">
+<div class="absolute right-0 top-0 bg-secondary/10 px-4 py-1 rounded-bl-xl">
+<span class="text-[10px] font-black text-secondary uppercase tracking-widest">Expert Responded</span>
+</div>
+<div class="flex gap-4">
+<img alt="Student Avatar" class="h-10 w-10 rounded-full" data-alt="professional academic tutor in a clean workspace with books and soft lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCSX2BB4kpmBEgWmvQnIfPjUhAuHEKuA7qFIobdRdKqd3Fb-0NyCyQ6AZRU7S_JoFeNDQ7UHMWXrD74vPnx4-abcL2SrkjJ_gG4IsgdBgUSbS5Srf1MVFiAm5Yi1sutxgGOhUrjIdG2Dv1vr2tMPkoqlGnXNJZeWt2Xs7ozeJ10TJ5cOFm7b3I567UjWaygDGl-CflECN2qXUOrL1Mq2rIZuo1WVk30beV0WngCr8rFDCD6ewlA4myBv9GxjUhuQXnM54gFEmvyLsg"/>
+<div class="flex-1 space-y-2">
+<div class="flex items-center gap-2 flex-wrap">
+<span class="font-bold text-sm text-primary">Dr. S. Kulkarni</span>
+<div class="flex items-center gap-1 bg-primary text-white px-2 py-0.5 rounded-full">
+<span class="material-symbols-outlined text-[14px]" data-icon="school" data-weight="fill">school</span>
+<span class="text-[10px] font-bold uppercase tracking-wider">Tutor</span>
+</div>
+<span class="text-xs text-outline font-label">• 5 hours ago</span>
+<span class="ml-auto bg-primary/10 text-primary text-[10px] px-2 py-0.5 rounded-full font-bold">BOARDS</span>
+</div>
+<h3 class="text-lg font-bold text-on-surface leading-tight hover:text-secondary cursor-pointer transition-colors">Important derivations for Physics Class 12 Boards 2024</h3>
+<p class="text-sm text-on-surface-variant line-clamp-2 font-body">I've compiled a list of the top 15 most frequent derivations based on the last 10 years of question papers. Feel free to ask specifics on any of them.</p>
+<div class="flex items-center gap-6 pt-4 border-t border-outline-variant/5">
+<div class="flex items-center gap-1.5 text-outline hover:text-primary cursor-pointer transition-colors">
+<span class="material-symbols-outlined text-lg" data-icon="thumb_up">thumb_up</span>
+<span class="text-xs font-bold">128</span>
+</div>
+<div class="flex items-center gap-1.5 text-outline hover:text-primary cursor-pointer transition-colors">
+<span class="material-symbols-outlined text-lg" data-icon="forum">forum</span>
+<span class="text-xs font-bold">54 Answers</span>
+</div>
+<div class="flex items-center gap-1.5 text-outline hover:text-primary cursor-pointer transition-colors">
+<span class="material-symbols-outlined text-lg" data-icon="share">share</span>
+<span class="text-xs font-bold">22 Shares</span>
+</div>
+</div>
+</div>
+</div>
+</article>
+</div>
+<!-- Leaderboard Sidebar -->
+<aside class="lg:col-span-4 space-y-6">
+<div class="bg-primary-container text-on-primary-container p-6 rounded-2xl shadow-lg relative overflow-hidden">
+<div class="relative z-10">
+<h3 class="text-xl font-black font-headline">Top Contributors</h3>
+<p class="text-xs opacity-70 mb-6 font-label">Leading the knowledge movement this week</p>
+<div class="space-y-4">
+<div class="flex items-center gap-3">
+<span class="text-lg font-black text-secondary italic w-4">1</span>
+<img alt="Leader" class="h-8 w-8 rounded-full border-2 border-secondary" data-alt="smart young man with a confident expression in a bright study environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDSyL00LxiKznSUsQwOgN9LaotLNyrN1YuL-6UjNsMHgEv-NyCxVy-ZXdxtFDiO26QVx5rJSfbNE2V93-14IJmCO1CscnPXihWDY9UhtxJUg_57V0Tu3Mesjdu8e7yIdMfTwm_Sv4TS2_2duU_KkKUXI02NYZRuVWGzkQ8KqsoVBxPaAmf5oUa3NglewawL7qBBJ40Be9fvFtatGe87sIcS0_TJm1qbqRV3gK194a7xiLAfVpwy2FMyTu04DC1BiNrDO-av8emagZo"/>
+<div class="flex-1">
+<p class="text-sm font-bold leading-none">Priya Sharma</p>
+<p class="text-[10px] opacity-60">1,240 XP</p>
+</div>
+<span class="material-symbols-outlined text-secondary" data-icon="military_tech">military_tech</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="text-lg font-black opacity-30 italic w-4">2</span>
+<img alt="Leader" class="h-8 w-8 rounded-full border-2 border-transparent" data-alt="portrait of a focused student writing in a notebook in a modern classroom" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWloNKF6oeVGvcMA03dBuKc91hkkgPJdOZWCm6LOuBOhwLeGCw61eShhbA1VflX_keK82MQEL0Cz_9qPU4HhJidwYvh8flgqXoQg3eBQole-VZ7g_ptv4knzS_nMVZJqSe7khcLnc9F4p_F4sw82wQ9Pg2jk4a6E2y8xrHmB-Ltw2T5RhnVYDdBBLydN_jIOBgB6HehK3iLQKwU0QITpbocTcBziJcsaMsUzuxBSWrUNvVy7n_iIXnKNpcZDuq5h-8P29mUEkHrjw"/>
+<div class="flex-1">
+<p class="text-sm font-bold leading-none">Rohan Das</p>
+<p class="text-[10px] opacity-60">980 XP</p>
+</div>
+<span class="material-symbols-outlined opacity-30" data-icon="military_tech">military_tech</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="text-lg font-black opacity-30 italic w-4">3</span>
+<img alt="Leader" class="h-8 w-8 rounded-full border-2 border-transparent" data-alt="smiling student with headphones around neck in a tech-filled study space" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBaVuf4xIh72dEs8C5JBNoTD8nrRzDzoCuA5Z3WELw0f0WZ5t_cfeJqomMmWeLOUY-9AKiAr2QlP7sn71TEfSwysZi_HSca8oOtXpbUCLsF3zzObFWPiELNq2LdQSiCV5b6swnAvWMBJJ1N74xD51sKDZ1MXF4byduYpddRsQ3KgWZzzdNmpdJbJF6SjTX7P4iVmeHwEr3ByDt2P5m2jO837yYcBaOFViRumpoCOOR9vYdVNVlNbGbvRpRrq5OdsAg5yvE8kLFhANE"/>
+<div class="flex-1">
+<p class="text-sm font-bold leading-none">Isha Gupta</p>
+<p class="text-[10px] opacity-60">850 XP</p>
+</div>
+<span class="material-symbols-outlined opacity-30" data-icon="military_tech">military_tech</span>
+</div>
+</div>
+<button class="w-full mt-6 py-2 border border-white/20 rounded-lg text-xs font-bold hover:bg-white/10 transition-colors uppercase tracking-widest">View Leaderboard</button>
+</div>
+<div class="absolute -right-8 -bottom-8 opacity-10">
+<span class="material-symbols-outlined text-[120px]" data-icon="workspace_premium" data-weight="fill">workspace_premium</span>
+</div>
+</div>
+<div class="bg-surface-container-low p-6 rounded-2xl border border-outline-variant/10">
+<h3 class="text-sm font-black text-primary uppercase tracking-widest mb-4">Study Resources</h3>
+<div class="space-y-3">
+<a class="flex items-center justify-between group" href="#">
+<span class="text-sm font-medium text-on-surface-variant group-hover:text-primary">Mathematics Formulas PDF</span>
+<span class="material-symbols-outlined text-outline text-lg group-hover:text-secondary" data-icon="download">download</span>
+</a>
+<a class="flex items-center justify-between group" href="#">
+<span class="text-sm font-medium text-on-surface-variant group-hover:text-primary">Previous Year Papers</span>
+<span class="material-symbols-outlined text-outline text-lg group-hover:text-secondary" data-icon="folder_zip">folder_zip</span>
+</a>
+<a class="flex items-center justify-between group" href="#">
+<span class="text-sm font-medium text-on-surface-variant group-hover:text-primary">Chemistry Lab Guide</span>
+<span class="material-symbols-outlined text-outline text-lg group-hover:text-secondary" data-icon="picture_as_pdf">picture_as_pdf</span>
+</a>
+</div>
+</div>
+</aside>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation (Mobile Only) -->
+<nav class="fixed bottom-0 w-full z-50 md:hidden border-t border-slate-200/20 bg-white/90 dark:bg-slate-950/90 backdrop-blur-md h-16 px-2 pb-safe flex justify-around items-center shadow-[0_-4px_12px_rgba(0,0,0,0.05)]">
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 tap-highlight-transparent transition-all active:bg-slate-100 px-4 py-1" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="text-[11px] font-medium font-['Public_Sans']">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 tap-highlight-transparent transition-all active:bg-slate-100 px-4 py-1" href="#">
+<span class="material-symbols-outlined" data-icon="smart_toy">smart_toy</span>
+<span class="text-[11px] font-medium font-['Public_Sans']">VidyaBot</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#D97706] bg-[#D97706]/10 rounded-xl px-4 py-1 tap-highlight-transparent transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="forum">forum</span>
+<span class="text-[11px] font-medium font-['Public_Sans']">Forum</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 tap-highlight-transparent transition-all active:bg-slate-100 px-4 py-1" href="#">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+<span class="text-[11px] font-medium font-['Public_Sans']">Profile</span>
+</a>
+</nav>
+<!-- FAB (Contextual for Mobile) -->
+<button class="fixed bottom-20 right-6 md:hidden bg-secondary text-on-secondary w-14 h-14 rounded-full shadow-2xl flex items-center justify-center active:scale-90 transition-transform z-40">
+<span class="material-symbols-outlined text-3xl" data-icon="add_comment">add_comment</span>
+</button>
+</body></html>

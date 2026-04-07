@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Practice Quiz | Digital Gurukul</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700;800&amp;family=Work+Sans:wght@300;400;500;600&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary-fixed": "#d7e2ff",
+              "on-primary-container": "#89a5dd",
+              "error": "#ba1a1a",
+              "on-secondary-fixed": "#2f1500",
+              "tertiary": "#3c1e00",
+              "secondary": "#904d00",
+              "tertiary-fixed": "#ffdcc1",
+              "on-surface": "#191c1d",
+              "inverse-surface": "#2e3132",
+              "surface-container-lowest": "#ffffff",
+              "tertiary-fixed-dim": "#fcb87d",
+              "background": "#f8f9fa",
+              "inverse-primary": "#acc7ff",
+              "on-tertiary": "#ffffff",
+              "on-secondary-container": "#663500",
+              "inverse-on-surface": "#f0f1f2",
+              "surface-container-highest": "#e1e3e4",
+              "on-primary-fixed-variant": "#294678",
+              "surface-variant": "#e1e3e4",
+              "on-error-container": "#93000a",
+              "surface-bright": "#f8f9fa",
+              "on-secondary-fixed-variant": "#6e3900",
+              "primary-fixed-dim": "#acc7ff",
+              "on-secondary": "#ffffff",
+              "on-surface-variant": "#44474f",
+              "surface-tint": "#425e91",
+              "on-primary-fixed": "#001a40",
+              "on-primary": "#ffffff",
+              "surface-dim": "#d9dadb",
+              "outline-variant": "#c4c6d0",
+              "surface": "#f8f9fa",
+              "secondary-fixed-dim": "#ffb77d",
+              "primary-container": "#1b3a6b",
+              "tertiary-container": "#5b3000",
+              "surface-container-high": "#e7e8e9",
+              "primary": "#002452",
+              "error-container": "#ffdad6",
+              "surface-container": "#edeeef",
+              "on-tertiary-fixed-variant": "#693c0a",
+              "surface-container-low": "#f3f4f5",
+              "on-tertiary-fixed": "#2e1500",
+              "outline": "#747780",
+              "on-error": "#ffffff",
+              "secondary-fixed": "#ffdcc3",
+              "on-background": "#191c1d",
+              "secondary-container": "#fe932c",
+              "on-tertiary-container": "#d7985f"
+            },
+            fontFamily: {
+              "headline": ["Public Sans"],
+              "body": ["Work Sans"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .math-font {
+        font-family: 'Public Sans', serif;
+        font-style: italic;
+      }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface overflow-hidden">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 bg-[#F8F9FA] dark:bg-slate-950 shadow-sm dark:shadow-none">
+<div class="flex justify-between items-center px-6 h-16 w-full max-w-full mx-auto">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold text-[#1B3A6B] dark:text-white font-headline">Digital Gurukul</span>
+<nav class="hidden md:flex gap-6 items-center">
+<a class="font-headline font-semibold text-sm tracking-tight text-[#904D00] border-b-2 border-[#904D00] pb-1" href="#">Progress</a>
+<a class="font-headline font-semibold text-sm tracking-tight text-slate-600 dark:text-slate-400 hover:text-[#1B3A6B] hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="#">Resources</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 px-3 py-1.5 bg-surface-container-low rounded-xl">
+<span class="material-symbols-outlined text-secondary text-sm">timer</span>
+<span class="text-sm font-label font-semibold text-primary">12:45</span>
+</div>
+<div class="h-6 w-px bg-outline-variant/20"></div>
+<button class="material-symbols-outlined text-slate-600 dark:text-slate-400 p-2 hover:bg-slate-100 rounded-full transition-colors">help_outline</button>
+<button class="material-symbols-outlined text-slate-600 dark:text-slate-400 p-2 hover:bg-slate-100 rounded-full transition-colors">settings</button>
+<button class="px-4 py-1.5 bg-primary text-on-primary text-sm font-headline font-semibold rounded-lg hover:opacity-90 transition-all">Exit Session</button>
+</div>
+</div>
+</header>
+<main class="pt-16 flex h-screen">
+<!-- Main Content Area (Central Question) -->
+<section class="flex-1 overflow-y-auto p-8 bg-surface">
+<div class="max-w-3xl mx-auto">
+<!-- Question Meta -->
+<div class="flex items-center justify-between mb-8">
+<div>
+<h2 class="text-xs font-label uppercase tracking-widest text-on-surface-variant font-semibold">Trigonometry Mastery</h2>
+<h1 class="text-2xl font-headline font-bold text-primary mt-1">Trigonometric Identities</h1>
+</div>
+<div class="text-right">
+<span class="text-sm font-label text-on-surface-variant">Question <span class="text-primary font-bold text-lg">5</span> of 15</span>
+<div class="w-32 h-1.5 bg-surface-container-high rounded-full mt-2 overflow-hidden">
+<div class="w-1/3 h-full bg-secondary"></div>
+</div>
+</div>
+</div>
+<!-- Question Card -->
+<div class="bg-surface-container-lowest rounded-xl p-10 shadow-[-4px_4px_20px_rgba(0,0,0,0.02)] border border-outline-variant/10">
+<div class="mb-10">
+<p class="text-xl text-on-surface leading-relaxed mb-6">
+                            Simplify the following expression using the fundamental trigonometric identities:
+                        </p>
+<div class="bg-surface-container-low p-8 rounded-xl flex justify-center items-center">
+<span class="text-3xl math-font font-bold text-primary">sin²θ + cos²θ</span>
+</div>
+</div>
+<!-- Multiple Choice Options -->
+<div class="space-y-4">
+<button class="w-full flex items-center p-5 rounded-xl border border-outline-variant/20 hover:border-secondary hover:bg-surface-container-low transition-all group text-left">
+<span class="w-10 h-10 flex items-center justify-center rounded-lg bg-surface-container-high group-hover:bg-secondary group-hover:text-white transition-colors font-bold text-primary mr-4">A</span>
+<span class="text-lg font-medium text-on-surface">tan²θ</span>
+</button>
+<button class="w-full flex items-center p-5 rounded-xl border-2 border-secondary bg-surface-container-low transition-all group text-left">
+<span class="w-10 h-10 flex items-center justify-center rounded-lg bg-secondary text-white font-bold mr-4 shadow-md">B</span>
+<span class="text-lg font-bold text-primary">1</span>
+<span class="ml-auto material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</button>
+<button class="w-full flex items-center p-5 rounded-xl border border-outline-variant/20 hover:border-secondary hover:bg-surface-container-low transition-all group text-left">
+<span class="w-10 h-10 flex items-center justify-center rounded-lg bg-surface-container-high group-hover:bg-secondary group-hover:text-white transition-colors font-bold text-primary mr-4">C</span>
+<span class="text-lg font-medium text-on-surface">0</span>
+</button>
+<button class="w-full flex items-center p-5 rounded-xl border border-outline-variant/20 hover:border-secondary hover:bg-surface-container-low transition-all group text-left">
+<span class="w-10 h-10 flex items-center justify-center rounded-lg bg-surface-container-high group-hover:bg-secondary group-hover:text-white transition-colors font-bold text-primary mr-4">D</span>
+<span class="text-lg font-medium text-on-surface">2 sin θ</span>
+</button>
+</div>
+</div>
+<!-- Action Bar -->
+<div class="flex items-center justify-between mt-10">
+<button class="flex items-center gap-2 px-6 py-3 text-primary font-headline font-semibold hover:bg-surface-container-low rounded-lg transition-colors">
+<span class="material-symbols-outlined">arrow_back</span>
+                        Previous
+                    </button>
+<div class="flex gap-4">
+<button class="px-8 py-3 text-on-surface-variant font-headline font-semibold hover:bg-surface-container-low rounded-lg transition-colors">Skip</button>
+<button class="px-10 py-3 bg-secondary text-on-secondary font-headline font-bold rounded-lg shadow-lg hover:shadow-xl transition-all scale-100 active:scale-95">Next Question</button>
+</div>
+</div>
+</div>
+</section>
+<!-- SideNavBar (Right Side) -->
+<aside class="fixed right-0 top-16 h-full w-80 border-l border-slate-200/20 bg-[#F3F4F5] dark:bg-slate-900 shadow-[-8px_0px_24px_rgba(25,28,29,0.04)] flex flex-col p-4">
+<!-- VidyaBot AI Section -->
+<div class="mb-6 flex flex-col h-1/2">
+<div class="flex items-center gap-3 mb-4 px-2">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center overflow-hidden">
+<img alt="VidyaBot AI Assistant" class="w-full h-full object-cover" data-alt="Futuristic glowing AI robot head with soft blue light and digital circuitry patterns in the background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCaE1dZ-2sRWtLYX0diwJ487mLt47vSPyLbVvpKhztbFcoIvzY3pFU-enkezfab6zh0plkhN73nsa8XJI05pxY11M-4EmyvQRhvy2uxZECSc69IGBF2tp__57B0W3RtKiYHJ9l0RlMxwfP4QPsGR2BygKWMZKu-WPMZvjGkCpZEyw_TsvNPfTVHaOKOGk8RBVeUYKzfI2KN65e9WBaXH3pPG8HTUjgDp6KpU_wAAYHDGVcI3h6ZOEtbukeXk7N-jiiB1pr6x0VrtBg"/>
+</div>
+<div>
+<h3 class="font-headline font-bold text-primary text-base leading-none">VidyaBot</h3>
+<p class="text-xs text-on-surface-variant">Your Digital Guru</p>
+</div>
+<div class="ml-auto flex items-center gap-1 bg-secondary/10 px-2 py-0.5 rounded-full">
+<div class="w-1.5 h-1.5 bg-secondary rounded-full animate-pulse"></div>
+<span class="text-[10px] font-bold text-secondary uppercase tracking-tighter">Online</span>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-800 rounded-xl p-4 shadow-sm flex-1 flex flex-col gap-3 overflow-hidden">
+<div class="overflow-y-auto flex-1 space-y-3 pr-1">
+<div class="bg-surface-container-low p-3 rounded-xl rounded-tl-none">
+<p class="text-sm font-body leading-relaxed text-on-surface">Stuck on this one? Remember, some identities are the foundation of everything else in trigonometry.</p>
+</div>
+<div class="bg-secondary/10 p-3 rounded-xl rounded-tr-none ml-4 border-r-2 border-secondary">
+<p class="text-sm font-body italic text-secondary-container font-semibold">"Think about the Pythagorean identity we reviewed. How does it relate to the unit circle radius?"</p>
+</div>
+</div>
+<button class="w-full py-2.5 bg-primary text-white rounded-lg text-sm font-headline font-semibold flex items-center justify-center gap-2 hover:bg-primary-container transition-all">
+<span class="material-symbols-outlined text-sm">smart_toy</span>
+                        Ask for Hint
+                    </button>
+</div>
+</div>
+<!-- Question Map -->
+<div class="flex-1 flex flex-col">
+<div class="flex items-center justify-between mb-3 px-2">
+<h3 class="font-headline font-bold text-primary text-sm">Question Map</h3>
+<span class="text-[10px] font-label font-bold text-on-surface-variant bg-surface-container-high px-2 py-0.5 rounded-md uppercase">4/15 Complete</span>
+</div>
+<div class="bg-white/50 dark:bg-slate-800/50 rounded-xl p-4 flex-1">
+<div class="grid grid-cols-5 gap-2">
+<!-- Completed -->
+<button class="aspect-square flex items-center justify-center rounded-lg bg-primary text-white text-xs font-bold shadow-sm">1</button>
+<button class="aspect-square flex items-center justify-center rounded-lg bg-primary text-white text-xs font-bold shadow-sm">2</button>
+<button class="aspect-square flex items-center justify-center rounded-lg bg-primary text-white text-xs font-bold shadow-sm">3</button>
+<button class="aspect-square flex items-center justify-center rounded-lg bg-primary text-white text-xs font-bold shadow-sm">4</button>
+<!-- Active -->
+<button class="aspect-square flex items-center justify-center rounded-lg bg-white dark:bg-slate-800 text-[#904D00] border-2 border-[#904D00] text-xs font-bold shadow-sm">5</button>
+<!-- Pending -->
+<button class="aspect-square flex items-center justify-center rounded-lg bg-surface-container-high text-slate-400 text-xs font-bold hover:bg-white transition-all">6</button>
+<button class="aspect-square flex items-center justify-center rounded-lg bg-surface-container-high text-slate-400 text-xs font-bold hover:bg-white transition-all">7</button>
+<button class="aspect-square flex items-center justify-center rounded-lg bg-surface-container-high text-slate-400 text-xs font-bold hover:bg-white transition-all">8</button>
+<button class="aspect-square flex items-center justify-center rounded-lg bg-surface-container-high text-slate-400 text-xs font-bold hover:bg-white transition-all">9</button>
+<button class="aspect-square flex items-center justify-center rounded-lg bg-surface-container-high text-slate-400 text-xs font-bold hover:bg-white transition-all">10</button>
+<button class="aspect-square flex items-center justify-center rounded-lg bg-surface-container-high text-slate-400 text-xs font-bold hover:bg-white transition-all">11</button>
+<button class="aspect-square flex items-center justify-center rounded-lg bg-surface-container-high text-slate-400 text-xs font-bold hover:bg-white transition-all">12</button>
+<button class="aspect-square flex items-center justify-center rounded-lg bg-surface-container-high text-slate-400 text-xs font-bold hover:bg-white transition-all">13</button>
+<button class="aspect-square flex items-center justify-center rounded-lg bg-surface-container-high text-slate-400 text-xs font-bold hover:bg-white transition-all">14</button>
+<button class="aspect-square flex items-center justify-center rounded-lg bg-surface-container-high text-slate-400 text-xs font-bold hover:bg-white transition-all">15</button>
+</div>
+</div>
+</div>
+<!-- Footer Nav Tabs -->
+<div class="mt-4 pt-4 border-t border-outline-variant/20 flex gap-2">
+<button class="flex-1 flex flex-col items-center justify-center py-2 rounded-lg text-slate-500 hover:bg-white/50 transition-all">
+<span class="material-symbols-outlined text-lg">edit_note</span>
+<span class="text-[10px] font-bold uppercase mt-1">Notes</span>
+</button>
+<button class="flex-1 flex flex-col items-center justify-center py-2 rounded-lg text-slate-500 hover:bg-white/50 transition-all">
+<span class="material-symbols-outlined text-lg">functions</span>
+<span class="text-[10px] font-bold uppercase mt-1">Formulas</span>
+</button>
+<button class="flex-1 flex flex-col items-center justify-center py-2 rounded-lg text-slate-500 hover:bg-white/50 transition-all">
+<span class="material-symbols-outlined text-lg">chat_bubble_outline</span>
+<span class="text-[10px] font-bold uppercase mt-1">Feedback</span>
+</button>
+</div>
+</aside>
+</main>
+<!-- Visual Polish: Background Pattern Overlay (Subtle) -->
+<div class="fixed inset-0 pointer-events-none opacity-[0.03] z-[-1]" data-alt="subtle graph paper pattern texture with light grey lines on a white background" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDwLaqGsMq82XwXaV2A0UcnEn7EEHuOfUu9E_XOAEBIDVoSLYyBEft5PPCtGctse7c9yHDqaZC-Bq2MWMFAZi5ktTu99APuZ2IOIfjoWxwsLQdAyU6N_mJe0RfqYYKnzinFvbeJzCKwzkvjh3n12xytbqNKo3ASlYpv5KMs8zHbOGZaIxhAt0INGchk-N7Y4JOIGla_WURcIOhA5yW73vrRlHi5_GRzvf-ncqEIpyeya0BqKqvFK1TXVErn0RKgTgzhPeUguSt3GEU');"></div>
+</body></html>

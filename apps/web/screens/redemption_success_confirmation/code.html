@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700;800&amp;family=Work+Sans:wght@400;500;600&amp;family=Inter:wght@400;500;600&amp;family=Noto+Sans+Devanagari:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "on-tertiary-container": "#d7985f",
+                "surface-container-lowest": "#ffffff",
+                "on-secondary-fixed-variant": "#6e3900",
+                "on-secondary-fixed": "#2f1500",
+                "surface-container-highest": "#e1e3e4",
+                "on-surface": "#191c1d",
+                "secondary-container": "#fe932c",
+                "primary-container": "#1b3a6b",
+                "on-secondary-container": "#663500",
+                "primary-fixed": "#d7e2ff",
+                "on-tertiary-fixed-variant": "#693c0a",
+                "tertiary-fixed": "#ffdcc1",
+                "outline-variant": "#c4c6d0",
+                "on-background": "#191c1d",
+                "on-primary": "#ffffff",
+                "surface-tint": "#425e91",
+                "on-error-container": "#93000a",
+                "on-primary-fixed": "#001a40",
+                "on-primary-fixed-variant": "#294678",
+                "inverse-primary": "#acc7ff",
+                "secondary-fixed": "#ffdcc3",
+                "error": "#ba1a1a",
+                "on-secondary": "#ffffff",
+                "surface-container-high": "#e7e8e9",
+                "surface-container-low": "#f3f4f5",
+                "on-surface-variant": "#44474f",
+                "on-tertiary": "#ffffff",
+                "tertiary": "#3c1e00",
+                "primary-fixed-dim": "#acc7ff",
+                "surface-container": "#edeeef",
+                "primary": "#002452",
+                "secondary-fixed-dim": "#ffb77d",
+                "on-tertiary-fixed": "#2e1500",
+                "on-error": "#ffffff",
+                "tertiary-fixed-dim": "#fcb87d",
+                "tertiary-container": "#5b3000",
+                "surface-dim": "#d9dadb",
+                "surface-bright": "#f8f9fa",
+                "error-container": "#ffdad6",
+                "background": "#f8f9fa",
+                "on-primary-container": "#89a5dd",
+                "inverse-surface": "#2e3132",
+                "surface-variant": "#e1e3e4",
+                "surface": "#f8f9fa",
+                "secondary": "#904d00",
+                "outline": "#747780",
+                "inverse-on-surface": "#f0f1f2"
+              },
+              fontFamily: {
+                "headline": ["Public Sans"],
+                "body": ["Work Sans"],
+                "label": ["Inter"],
+                "devanagari": ["Noto Sans Devanagari"]
+              },
+              borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+            },
+          },
+        }
+      </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .bg-celebration-gradient {
+            background: radial-gradient(circle at center, rgba(254, 147, 44, 0.15) 0%, rgba(255, 255, 255, 0) 70%);
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-[#F8F9FA]/85 backdrop-blur-md shadow-[0px_8px_24px_rgba(25,28,29,0.06)]">
+<div class="flex justify-between items-center px-6 h-16 w-full max-w-7xl mx-auto">
+<div class="text-xl font-bold text-[#1B3A6B] tracking-tight font-headline">Digital Gurukul</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="font-['Public_Sans'] font-semibold text-sm tracking-wide text-[#40484C] hover:text-[#1B3A6B] transition-colors active:scale-95 duration-200" href="#">My Rewards</a>
+<a class="font-['Public_Sans'] font-semibold text-sm tracking-wide text-[#40484C] hover:text-[#1B3A6B] transition-colors active:scale-95 duration-200" href="#">Leaderboard</a>
+<a class="font-['Public_Sans'] font-semibold text-sm tracking-wide text-[#904D00] border-b-2 border-[#904D00] pb-1 transition-colors active:scale-95 duration-200" href="#">Store</a>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 bg-primary-container/10 px-4 py-1.5 rounded-full">
+<span class="material-symbols-outlined text-[#1B3A6B] text-sm" data-weight="fill" style="font-variation-settings: 'FILL' 1;">stars</span>
+<span class="font-['Public_Sans'] font-semibold text-sm tracking-wide text-[#1B3A6B]">2,450 XP</span>
+</div>
+<div class="flex items-center gap-3">
+<button class="material-symbols-outlined text-[#40484C] hover:text-[#1B3A6B] transition-colors">notifications</button>
+<button class="material-symbols-outlined text-[#40484C] hover:text-[#1B3A6B] transition-colors">account_circle</button>
+</div>
+</div>
+</div>
+</nav>
+<!-- Main Content: Redemption Success -->
+<main class="flex-grow pt-24 pb-12 px-6 flex flex-col items-center justify-center bg-celebration-gradient">
+<div class="max-w-2xl w-full text-center space-y-8">
+<!-- Success Icon Animation Frame -->
+<div class="relative inline-block">
+<div class="absolute inset-0 bg-secondary-container/20 rounded-full blur-3xl scale-150"></div>
+<div class="relative flex items-center justify-center w-32 h-32 md:w-40 md:h-40 bg-surface-container-lowest rounded-full shadow-[0px_8px_24px_rgba(25,28,29,0.06)] mx-auto">
+<span class="material-symbols-outlined text-7xl md:text-8xl text-secondary" style="font-variation-settings: 'FILL' 1;">card_giftcard</span>
+<!-- Decorative Confetti Elements -->
+<span class="absolute -top-4 -left-4 material-symbols-outlined text-secondary-container transform -rotate-12">celebration</span>
+<span class="absolute -bottom-2 -right-6 material-symbols-outlined text-primary-container transform rotate-12">auto_awesome</span>
+</div>
+</div>
+<!-- Headlines -->
+<div class="space-y-3">
+<h1 class="text-3xl md:text-5xl font-extrabold font-headline text-primary tracking-tight">Redemption Successful!</h1>
+<h2 class="text-xl md:text-2xl font-devanagari font-bold text-secondary">यशस्वी रीडीम झाले!</h2>
+<p class="text-on-surface-variant font-body max-w-md mx-auto">Your hard work has paid off. Your rewards are ready for use in your scholar portal.</p>
+</div>
+<!-- Reward Summary Card -->
+<div class="bg-surface-container-lowest rounded-xl p-6 md:p-8 shadow-[0px_8px_24px_rgba(25,28,29,0.06)] border border-outline-variant/10 max-w-lg mx-auto flex items-center gap-6">
+<div class="w-24 h-24 rounded-lg overflow-hidden bg-surface-container-low flex-shrink-0">
+<img alt="Premium Scholar Kit" class="w-full h-full object-cover" data-alt="Premium scholar stationery set with elegant notebook, fountain pen and gold details on a minimalist desk background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0cqcpCCNjxtLEsHKIxEz_RpwjvIv1vJ_p3Qmp7xV8j4Q9gnjEF6HAg6694coT4b73Ci7WAr-vFqtOpxxa6mwlFL5SyisWdLG6gKXhy_AAZJvZHniQtVpufVDGBAy_zVOXPM-lG46pQubuA4QxVQDDd3Ggp0yh1MOZzHy1MgmZvWyNmLzDlSUYqLfyT0hainfxoFJ88GrRbuSjU7kE4YwYYbAMOrN5-FuRDo8hjpb1O-3o-EpR9C9w8D5vFOeQn3-UrBRTujpgaq4"/>
+</div>
+<div class="text-left flex-grow">
+<span class="text-[10px] uppercase tracking-widest font-bold text-on-surface-variant/60 font-label">Item Redeemed</span>
+<h3 class="text-xl font-bold font-headline text-primary">Premium Scholar Kit</h3>
+<div class="mt-2 flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-sm">verified</span>
+<span class="text-xs font-semibold text-on-surface-variant font-label">Digital Gurukul Certified</span>
+</div>
+</div>
+</div>
+<!-- XP Deduction Balance -->
+<div class="inline-flex items-center gap-4 bg-surface-container-low px-6 py-3 rounded-full border border-outline-variant/20">
+<div class="flex flex-col text-right">
+<span class="text-[10px] uppercase font-bold text-on-surface-variant font-label">Previous: 12,400 XP</span>
+<span class="text-sm font-semibold text-error font-body">- 2,450 XP</span>
+</div>
+<div class="w-px h-8 bg-outline-variant/30"></div>
+<div class="text-left">
+<span class="text-lg font-bold font-headline text-primary">9,950 XP Remaining</span>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-md mx-auto">
+<button class="bg-secondary text-on-secondary px-8 py-4 rounded-md font-semibold text-sm font-headline shadow-lg hover:brightness-110 active:scale-95 transition-all flex items-center justify-center gap-2">
+                    Go to My Rewards
+                    <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+<button class="bg-transparent border border-outline-variant/20 text-primary px-8 py-4 rounded-md font-semibold text-sm font-headline hover:bg-surface-container-low active:scale-95 transition-all">
+                    Back to Store
+                </button>
+</div>
+<!-- Social Sharing -->
+<div class="pt-4">
+<button class="inline-flex items-center gap-2 text-primary hover:text-secondary transition-colors font-semibold text-sm font-headline group">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">share</span>
+                    Share Achievement
+                </button>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full py-8 mt-auto bg-[#F3F4F5] border-t border-[#C4C6D0]/20">
+<div class="flex flex-col md:flex-row justify-between items-center px-8 gap-4 w-full">
+<div class="font-['Inter'] text-xs font-medium text-[#40484C]">© 2024 Digital Gurukul Education. All rights reserved.</div>
+<div class="flex gap-6">
+<a class="font-['Inter'] text-xs font-medium text-[#40484C] hover:text-[#1B3A6B] transition-all opacity-80 hover:opacity-100" href="#">Support Center</a>
+<a class="font-['Inter'] text-xs font-medium text-[#40484C] hover:text-[#1B3A6B] transition-all opacity-80 hover:opacity-100" href="#">Terms of Service</a>
+<a class="font-['Inter'] text-xs font-medium text-[#40484C] hover:text-[#1B3A6B] transition-all opacity-80 hover:opacity-100" href="#">Privacy Policy</a>
+<a class="font-['Inter'] text-xs font-medium text-[#40484C] hover:text-[#1B3A6B] transition-all opacity-80 hover:opacity-100" href="#">Contact Us</a>
+</div>
+</div>
+</footer>
+</body></html>

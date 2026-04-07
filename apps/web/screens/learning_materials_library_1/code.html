@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Digital Gurukul | Library Explorer</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700;800&amp;family=Work+Sans:wght@400;500;600&amp;family=Inter:wght@400;500;600&amp;family=Noto+Sans+Devanagari:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "secondary-container": "#fe932c",
+              "surface-container-highest": "#e1e3e4",
+              "on-secondary-fixed": "#2f1500",
+              "on-secondary-container": "#663500",
+              "surface-bright": "#f8f9fa",
+              "inverse-on-surface": "#f0f1f2",
+              "surface-dim": "#d9dadb",
+              "surface-container-low": "#f3f4f5",
+              "surface-tint": "#425e91",
+              "on-tertiary-fixed": "#2e1500",
+              "on-error-container": "#93000a",
+              "on-background": "#191c1d",
+              "on-secondary": "#ffffff",
+              "tertiary-fixed-dim": "#fcb87d",
+              "tertiary": "#3c1e00",
+              "background": "#f8f9fa",
+              "on-tertiary-fixed-variant": "#693c0a",
+              "tertiary-fixed": "#ffdcc1",
+              "surface-variant": "#e1e3e4",
+              "on-tertiary": "#ffffff",
+              "on-surface": "#191c1d",
+              "on-tertiary-container": "#d7985f",
+              "on-secondary-fixed-variant": "#6e3900",
+              "surface-container-high": "#e7e8e9",
+              "primary": "#002452",
+              "on-primary": "#ffffff",
+              "error-container": "#ffdad6",
+              "outline-variant": "#c4c6d0",
+              "primary-fixed": "#d7e2ff",
+              "error": "#ba1a1a",
+              "primary-container": "#1b3a6b",
+              "on-error": "#ffffff",
+              "secondary": "#904d00",
+              "on-primary-fixed": "#001a40",
+              "inverse-primary": "#acc7ff",
+              "secondary-fixed-dim": "#ffb77d",
+              "inverse-surface": "#2e3132",
+              "outline": "#747780",
+              "on-surface-variant": "#44474f",
+              "primary-fixed-dim": "#acc7ff",
+              "secondary-fixed": "#ffdcc3",
+              "tertiary-container": "#5b3000",
+              "surface-container-lowest": "#ffffff",
+              "on-primary-fixed-variant": "#294678",
+              "surface": "#f8f9fa",
+              "surface-container": "#edeeef",
+              "on-primary-container": "#89a5dd"
+            },
+            fontFamily: {
+              "headline": ["Public Sans"],
+              "body": ["Work Sans"],
+              "label": ["Inter"],
+              "devanagari": ["Noto Sans Devanagari"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .glass-panel {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        body {
+            font-family: 'Work Sans', sans-serif;
+            background-color: #f8f9fa;
+        }
+    </style>
+</head>
+<body class="text-on-surface">
+<!-- TopNavBar -->
+<nav class="bg-slate-50/85 dark:bg-slate-950/85 backdrop-blur-md text-blue-900 dark:text-blue-200 font-['Public_Sans'] antialiased docked full-width top-0 z-50 shadow-sm dark:shadow-none fixed flex justify-between items-center w-full px-6 py-3 max-w-full">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold tracking-tight text-blue-900 dark:text-blue-100">Digital Gurukul</span>
+<div class="hidden md:flex gap-6 items-center">
+<a class="text-slate-600 dark:text-slate-400 hover:text-blue-900 dark:hover:text-blue-100 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-colors duration-200 ease-in-out px-3 py-1 rounded-md" href="#">Home</a>
+<a class="text-orange-600 dark:text-orange-400 font-semibold border-b-2 border-orange-600 px-3 py-1" href="#">Library</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-blue-900 dark:hover:text-blue-100 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-colors duration-200 ease-in-out px-3 py-1 rounded-md" href="#">Courses</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-blue-900 dark:hover:text-blue-100 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-colors duration-200 ease-in-out px-3 py-1 rounded-md" href="#">Schedule</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden lg:flex items-center bg-surface-container-low px-4 py-1.5 rounded-full border border-outline-variant/20">
+<span class="material-symbols-outlined text-outline mr-2">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-64" placeholder="Search resources..." type="text"/>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant p-2 hover:bg-slate-200/50 rounded-full transition-colors">notifications</button>
+<button class="material-symbols-outlined text-on-surface-variant p-2 hover:bg-slate-200/50 rounded-full transition-colors">settings</button>
+<div class="h-8 w-8 rounded-full overflow-hidden border border-primary-container">
+<img alt="User profile photo" class="w-full h-full object-cover" data-alt="close-up portrait of a friendly young indian male student with glasses and a warm smile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDlikYkukOvSn6xuLp1fW_J3fRWKDpxJCqOabDH3ipqW4Bv80Ahmk0-MoDMTN7I3GdX0JtPsDKLpQQe1TflTOAHjSvgIZwnrpc80LgYelqy2uM06F1LZ1oYGjDwliWaW0Vw4Ai5L34_EwNUNYX8HtXJ0XNKWvZOqoKvkEEnt6rpQMGKV7lps4OZZZN5KXQhDLG9Lovn2Ve66HVAwf945jLComyMBpVU0mXPU0NXcUDRdwPJy5DvtjHwVAS3WwwC_ahODs0lXKogh-8"/>
+</div>
+</div>
+</nav>
+<div class="flex min-h-screen pt-16">
+<!-- SideNavBar -->
+<aside class="bg-slate-100 dark:bg-slate-900 text-blue-900 dark:text-blue-200 font-['Public_Sans'] text-sm h-screen w-64 fixed left-0 top-0 pt-20 border-r border-slate-200/20 dark:border-slate-800/20 flex flex-col gap-2 py-4">
+<div class="px-6 mb-6">
+<div class="flex items-center gap-3 mb-1">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">auto_stories</span>
+<span class="font-bold text-primary">Library Explorer</span>
+</div>
+<p class="text-xs text-on-surface-variant font-label">Filter by Category</p>
+</div>
+<nav class="flex-grow space-y-1">
+<a class="bg-white dark:bg-slate-800 text-orange-700 dark:text-orange-400 font-bold rounded-l-full ml-4 pl-4 shadow-sm py-3 flex items-center gap-3 transition-all duration-300" href="#">
+<span class="material-symbols-outlined">menu_book</span>
+<span>Textbooks</span>
+</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-blue-800 dark:hover:text-blue-200 pl-8 py-3 flex items-center gap-3 transition-all duration-300 hover:bg-slate-200/30 dark:hover:bg-slate-800/30" href="#">
+<span class="material-symbols-outlined">description</span>
+<span>Notes</span>
+</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-blue-800 dark:hover:text-blue-200 pl-8 py-3 flex items-center gap-3 transition-all duration-300 hover:bg-slate-200/30 dark:hover:bg-slate-800/30" href="#">
+<span class="material-symbols-outlined">quiz</span>
+<span>Question Banks</span>
+</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-blue-800 dark:hover:text-blue-200 pl-8 py-3 flex items-center gap-3 transition-all duration-300 hover:bg-slate-200/30 dark:hover:bg-slate-800/30" href="#">
+<span class="material-symbols-outlined">functions</span>
+<span>Mathematics</span>
+</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-blue-800 dark:hover:text-blue-200 pl-8 py-3 flex items-center gap-3 transition-all duration-300 hover:bg-slate-200/30 dark:hover:bg-slate-800/30" href="#">
+<span class="material-symbols-outlined">biotech</span>
+<span>Science</span>
+</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-blue-800 dark:hover:text-blue-200 pl-8 py-3 flex items-center gap-3 transition-all duration-300 hover:bg-slate-200/30 dark:hover:bg-slate-800/30" href="#">
+<span class="material-symbols-outlined">history_edu</span>
+<span>History</span>
+</a>
+</nav>
+<div class="px-4 mt-auto mb-8">
+<div class="bg-primary-container rounded-xl p-4 text-white">
+<p class="text-xs font-label opacity-80 mb-2">Upgrade for Premium Material</p>
+<button class="w-full bg-secondary text-white py-2 rounded-md font-bold text-xs hover:bg-secondary/90 transition-colors">Upgrade Plan</button>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 flex-grow p-8">
+<div class="max-w-7xl mx-auto">
+<!-- Hero Section: VidyaBot Recommendation (Asymmetric Bento) -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-12">
+<div class="lg:col-span-2 relative overflow-hidden bg-primary-container rounded-full rounded-tr-none p-8 flex flex-col justify-center min-h-[280px]">
+<div class="absolute top-0 right-0 w-64 h-64 bg-secondary-container/10 rounded-full -mr-20 -mt-20"></div>
+<div class="relative z-10">
+<div class="flex items-center gap-2 mb-4">
+<span class="bg-secondary text-white text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-widest">VidyaBot Recommends</span>
+<span class="material-symbols-outlined text-secondary-container" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+</div>
+<h1 class="text-3xl font-headline font-extrabold text-white mb-4 leading-tight">Mastering Rotational Mechanics</h1>
+<p class="text-on-primary-container font-body max-w-lg mb-6 leading-relaxed">Based on your recent Physics quiz results, we recommend diving into these advanced concepts to strengthen your understanding of torque and angular momentum.</p>
+<div class="flex gap-4">
+<button class="bg-secondary text-on-secondary px-6 py-2.5 rounded-md font-bold text-sm flex items-center gap-2 hover:shadow-lg transition-all">
+<span class="material-symbols-outlined text-sm">play_circle</span>
+                                    Start Learning
+                                </button>
+<button class="bg-white/10 hover:bg-white/20 text-white px-6 py-2.5 rounded-md font-bold text-sm transition-all">View Notes</button>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant/10 rounded-xl p-6 shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start mb-4">
+<h3 class="font-headline font-bold text-primary">Your Learning Goal</h3>
+<span class="material-symbols-outlined text-on-surface-variant">target</span>
+</div>
+<div class="space-y-4">
+<div class="flex items-center justify-between">
+<span class="text-xs font-label text-on-surface-variant">JEE Mains Prep</span>
+<span class="text-xs font-bold text-secondary">65%</span>
+</div>
+<div class="w-full h-2 bg-secondary-container/20 rounded-full overflow-hidden">
+<div class="bg-secondary h-full rounded-full w-[65%]"></div>
+</div>
+<p class="text-xs text-on-surface-variant leading-normal">You're 12 topics away from completing the Physics syllabus for the upcoming board exams.</p>
+</div>
+</div>
+<div class="mt-6 pt-6 border-t border-outline-variant/10">
+<p class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest mb-2">Next Milestone</p>
+<p class="text-sm font-semibold text-primary">Maharashtra SSC Board Mock Exam</p>
+</div>
+</div>
+</div>
+<!-- Filters and Search -->
+<div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+<div class="flex flex-wrap gap-2">
+<button class="bg-primary text-white px-4 py-2 rounded-full text-xs font-bold transition-all">All Resources</button>
+<button class="bg-surface-container-high text-on-surface-variant px-4 py-2 rounded-full text-xs font-semibold hover:bg-surface-container-highest transition-all">Mathematics</button>
+<button class="bg-surface-container-high text-on-surface-variant px-4 py-2 rounded-full text-xs font-semibold hover:bg-surface-container-highest transition-all">Science</button>
+<button class="bg-surface-container-high text-on-surface-variant px-4 py-2 rounded-full text-xs font-semibold hover:bg-surface-container-highest transition-all">History</button>
+<button class="bg-surface-container-high text-on-surface-variant px-4 py-2 rounded-full text-xs font-semibold hover:bg-surface-container-highest transition-all">Language Arts</button>
+<button class="bg-surface-container-high text-on-surface-variant px-4 py-2 rounded-full text-xs font-semibold hover:bg-surface-container-highest transition-all flex items-center gap-1">
+                            Board: MSBSHSE
+                            <span class="material-symbols-outlined text-xs">expand_more</span>
+</button>
+</div>
+<div class="flex items-center gap-4">
+<span class="text-xs font-label text-on-surface-variant">Sorted by: <span class="text-primary font-bold">Recently Added</span></span>
+<button class="material-symbols-outlined p-2 bg-surface-container-lowest rounded-md border border-outline-variant/20">grid_view</button>
+<button class="material-symbols-outlined p-2 text-on-surface-variant">view_list</button>
+</div>
+</div>
+<!-- Resources Grid -->
+<section class="mb-12">
+<div class="flex items-center justify-between mb-6">
+<h2 class="text-xl font-headline font-extrabold text-primary flex items-center gap-2">
+                            Latest Textbooks
+                            <span class="h-1.5 w-1.5 rounded-full bg-secondary"></span>
+</h2>
+<a class="text-xs font-bold text-secondary flex items-center gap-1 hover:underline" href="#">View All <span class="material-symbols-outlined text-sm">arrow_forward</span></a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Resource Card 1 -->
+<div class="bg-surface-container-lowest rounded-xl p-4 shadow-sm border border-transparent hover:border-secondary-container/30 transition-all group">
+<div class="aspect-[3/4] rounded-lg mb-4 bg-surface-container overflow-hidden relative">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="close-up of a high-school physics textbook cover with abstract circular diagrams and geometric patterns in primary colors" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzV45eaInSXOVaW-mx0kcNEf1vgrkRLJdk_Lz24bCdFvFji5Ir2tEL7Q73Qlv65FpRN-G7DlpDIYyHGpXk03DfwpKa4xisEaJ4HAxwjrjjnn3w5MWw2ksDQHEW-N6MiDtOk1yNVvr899Uzds7tfQCDbpjPe3y-Wq0cLA4r7-4GYKUB1qYGvMU7vUnQxXIuAwfssXNv7BPLGRxz8IFGSp0NUxGB96CHSqAQDRi-JDoaBuf_RSUg4PrNpeP8sGzQGzV4RpBuyQsOSTw"/>
+<div class="absolute top-2 right-2 flex gap-1">
+<span class="bg-white/90 glass-panel p-1.5 rounded-md shadow-sm">
+<span class="material-symbols-outlined text-sm text-secondary" style="font-variation-settings: 'FILL' 1;">star</span>
+</span>
+</div>
+<div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-3">
+<button class="bg-white p-2 rounded-full text-primary hover:bg-secondary hover:text-white transition-colors">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+<button class="bg-white p-2 rounded-full text-primary hover:bg-secondary hover:text-white transition-colors">
+<span class="material-symbols-outlined">download</span>
+</button>
+</div>
+</div>
+<div class="mb-3">
+<div class="flex justify-between items-start">
+<span class="text-[10px] font-bold text-secondary uppercase tracking-widest mb-1">Physics</span>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-xs text-secondary-container" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="text-[10px] text-on-surface-variant font-label">SSC Board</span>
+</div>
+</div>
+<h4 class="font-headline font-bold text-on-surface line-clamp-2 leading-snug">Concepts of Physics Vol. 1</h4>
+<p class="text-xs text-on-surface-variant font-body mt-1">Dr. H.C. Verma</p>
+</div>
+<div class="flex items-center justify-between pt-3 border-t border-outline-variant/10">
+<div class="flex items-center gap-1.5">
+<div class="w-1.5 h-1.5 rounded-full bg-green-500"></div>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase">Completed</span>
+</div>
+<button class="text-primary font-bold text-[11px] hover:text-secondary transition-colors uppercase tracking-wider">Review</button>
+</div>
+</div>
+<!-- Resource Card 2 -->
+<div class="bg-surface-container-lowest rounded-xl p-4 shadow-sm border border-transparent hover:border-secondary-container/30 transition-all group">
+<div class="aspect-[3/4] rounded-lg mb-4 bg-surface-container overflow-hidden relative">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="scientific illustration of chemical bonds and molecular structures on a dark blackboard background with blue and orange highlights" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA7iUBsVZmASenUtV50rePOVh72_eZ7cJvYU0HoDdSSeAJQHSmP1IPwsdR0yILNuGkbSS58O16YMZWRRfgiYkp3Su8NeQIbYRNpKcxD6z73NXX7KIYyl0GJIObqcmMPUm9qwxjqP7-NbRTR9Kbt6BDSU-5V_KTtynvMoO0ZVzaOpdaM53_VVen-al7L_Y_7nVSnQGDI5L73sUkUIpj4oz0zHr-v0NMPovEE12MjRSWwu63ldjZ--MeCINQhbr-YO1Ybmc6jLj7Mn8E"/>
+<div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-3">
+<button class="bg-white p-2 rounded-full text-primary">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+<button class="bg-white p-2 rounded-full text-primary">
+<span class="material-symbols-outlined">download</span>
+</button>
+</div>
+</div>
+<div class="mb-3">
+<div class="flex justify-between items-start">
+<span class="text-[10px] font-bold text-secondary uppercase tracking-widest mb-1">Chemistry</span>
+<span class="text-[10px] text-on-surface-variant font-label">MSBSHSE</span>
+</div>
+<h4 class="font-headline font-bold text-on-surface line-clamp-2 leading-snug">Modern Inorganic Chemistry</h4>
+<p class="text-xs text-on-surface-variant font-body mt-1">Prof. Amit Shah</p>
+</div>
+<div class="flex flex-col gap-2 pt-3 border-t border-outline-variant/10">
+<div class="flex justify-between items-center text-[10px] font-bold text-on-surface-variant uppercase">
+<span>In Progress</span>
+<span>40%</span>
+</div>
+<div class="w-full h-1 bg-surface-container rounded-full">
+<div class="w-[40%] h-full bg-secondary rounded-full"></div>
+</div>
+</div>
+</div>
+<!-- Resource Card 3 -->
+<div class="bg-surface-container-lowest rounded-xl p-4 shadow-sm border border-transparent hover:border-secondary-container/30 transition-all group">
+<div class="aspect-[3/4] rounded-lg mb-4 bg-surface-container overflow-hidden relative">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="vibrant educational scene with stack of books and a chalkboard with mathematics equations in soft bokeh background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBo2KKPMGxrIrtc3mnJC3VRsJepp3eU8r-JhsHW2KfML7wvapiVtzxdSB9ctH-sYqSrvITbNoTnTDFdc_lgkgfcFj4Ux2sMx2bT96TIuGuyFC1GKuSGENJuUOJr27NLkADPLvlTg7femgOAMQm_-O3x7KmoFVBwK_a7W0u5RsxqOoaFKk0PCCW5NPZ0RNFfYp-cKil40Ge6dQdHLXDqtd1xyCKxm8Mz165G84hGb7SLnDuahqSf71vKu2DAR8pbZjs1jsobBBrhtzs"/>
+<div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-3">
+<button class="bg-white p-2 rounded-full text-primary">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+<button class="bg-white p-2 rounded-full text-primary">
+<span class="material-symbols-outlined">download</span>
+</button>
+</div>
+</div>
+<div class="mb-3">
+<div class="flex justify-between items-start">
+<span class="text-[10px] font-bold text-secondary uppercase tracking-widest mb-1">Mathematics</span>
+<span class="text-[10px] text-on-surface-variant font-label">CBSE</span>
+</div>
+<h4 class="font-headline font-bold text-on-surface line-clamp-2 leading-snug">Advanced Calculus for Boards</h4>
+<p class="text-xs text-on-surface-variant font-body mt-1">R.S. Aggarwal</p>
+</div>
+<div class="flex items-center justify-between pt-3 border-t border-outline-variant/10">
+<div class="flex items-center gap-1.5">
+<div class="w-1.5 h-1.5 rounded-full bg-slate-300"></div>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase">Not Started</span>
+</div>
+<button class="text-primary font-bold text-[11px] hover:text-secondary transition-colors uppercase tracking-wider">Start</button>
+</div>
+</div>
+<!-- Resource Card 4 -->
+<div class="bg-surface-container-lowest rounded-xl p-4 shadow-sm border border-transparent hover:border-secondary-container/30 transition-all group">
+<div class="aspect-[3/4] rounded-lg mb-4 bg-surface-container overflow-hidden relative">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="overhead view of open old books with calligraphy on a rustic wooden table with warm ambient lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAWPN3sT6FQy9GPMyJEu9Kp0Qrm0nFYfFJYEsrA97Zm37QJzgD_1RhDor7XNjRD0nXmTqv2qQubwwaTy0WcbmMXzGUnVwRzIewH0bclcW8iyQXAK1nm1HsKehjrZzlOe0lbLj0M_Yej3q85MdzaR1B-YWIIrrQ0oU7Bil9OS0We2qUVPJikDa5S8H8EOZz-5gxNzl7VCdRq0ZC2n-CctzELR6d-G2TxeW_W6oCywGGelcSuujyqvmH2f_ul6nX5J7hkdcKNUTCiivw"/>
+<div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-3">
+<button class="bg-white p-2 rounded-full text-primary">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+<button class="bg-white p-2 rounded-full text-primary">
+<span class="material-symbols-outlined">download</span>
+</button>
+</div>
+</div>
+<div class="mb-3">
+<div class="flex justify-between items-start">
+<span class="text-[10px] font-bold text-secondary uppercase tracking-widest mb-1">Marathi History</span>
+<span class="text-[10px] text-on-surface-variant font-label">SSC Board</span>
+</div>
+<h4 class="font-headline font-bold text-on-surface line-clamp-2 leading-snug font-devanagari">मराठी इतिहासाचा वारसा (Legacy of Marathi History)</h4>
+<p class="text-xs text-on-surface-variant font-body mt-1">Govt. Publications</p>
+</div>
+<div class="flex items-center justify-between pt-3 border-t border-outline-variant/10">
+<div class="flex items-center gap-1.5">
+<div class="w-1.5 h-1.5 rounded-full bg-slate-300"></div>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase">Not Started</span>
+</div>
+<button class="text-primary font-bold text-[11px] hover:text-secondary transition-colors uppercase tracking-wider">Start</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Section: Expert Notes & Papers (Horizontal Bento) -->
+<section class="mb-12">
+<div class="flex items-center justify-between mb-6">
+<h2 class="text-xl font-headline font-extrabold text-primary flex items-center gap-2">
+                            Expert Notes &amp; Papers
+                            <span class="h-1.5 w-1.5 rounded-full bg-secondary"></span>
+</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Expert Notes -->
+<div class="md:col-span-2 bg-white rounded-xl overflow-hidden shadow-sm border border-outline-variant/10 flex flex-col md:flex-row">
+<div class="md:w-1/3 bg-surface-container-low p-6 flex flex-col justify-center items-center text-center">
+<span class="material-symbols-outlined text-4xl text-secondary mb-3">auto_awesome</span>
+<h3 class="font-headline font-extrabold text-primary mb-2">Tutor Curated Notes</h3>
+<p class="text-xs text-on-surface-variant leading-relaxed">Handwritten and digital summaries from top Maharashtra educators.</p>
+</div>
+<div class="flex-grow p-6">
+<div class="space-y-4">
+<div class="flex items-center justify-between p-3 rounded-lg hover:bg-surface-container transition-colors cursor-pointer group">
+<div class="flex items-center gap-4">
+<div class="h-10 w-10 rounded bg-secondary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary">description</span>
+</div>
+<div>
+<p class="text-sm font-bold text-primary">Integration Tricks 2024</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-wide">Mathematics • Dr. Deshpande</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-primary transition-colors">download</span>
+</div>
+<div class="flex items-center justify-between p-3 rounded-lg hover:bg-surface-container transition-colors cursor-pointer group">
+<div class="flex items-center gap-4">
+<div class="h-10 w-10 rounded bg-secondary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary">description</span>
+</div>
+<div>
+<p class="text-sm font-bold text-primary">Modern World History Maps</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-wide">History • Prof. Kulkarni</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-primary transition-colors">download</span>
+</div>
+<div class="flex items-center justify-between p-3 rounded-lg hover:bg-surface-container transition-colors cursor-pointer group">
+<div class="flex items-center gap-4">
+<div class="h-10 w-10 rounded bg-secondary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary">description</span>
+</div>
+<div>
+<p class="text-sm font-bold text-primary">Cell Structure Mnemonics</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-wide">Biology • Dr. Patil</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-primary transition-colors">download</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Previous Year Papers -->
+<div class="bg-primary-container rounded-xl p-6 text-white relative overflow-hidden group">
+<div class="absolute -bottom-10 -right-10 opacity-10 transition-transform duration-700 group-hover:scale-125">
+<span class="material-symbols-outlined text-[160px]">history</span>
+</div>
+<div class="relative z-10 h-full flex flex-col">
+<h3 class="font-headline font-extrabold text-xl mb-4">PYQ Archive</h3>
+<p class="text-sm text-on-primary-container mb-6 leading-relaxed">Access the last 10 years of Maharashtra State Board and CBSE question papers with model answers.</p>
+<div class="mt-auto flex flex-col gap-2">
+<button class="w-full py-2.5 bg-secondary text-white rounded-md text-xs font-bold hover:bg-secondary/90 transition-all flex items-center justify-center gap-2">
+                                        Browse Archive
+                                        <span class="material-symbols-outlined text-sm">open_in_new</span>
+</button>
+<p class="text-[10px] text-center opacity-60 font-label">2,400+ papers available</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Multilingual Support Footer -->
+<footer class="border-t border-outline-variant/20 pt-8 pb-12 flex flex-col md:flex-row justify-between items-center gap-6">
+<div class="flex items-center gap-6">
+<span class="text-xs font-bold text-on-surface-variant">Prefer another language?</span>
+<div class="flex gap-4">
+<button class="text-xs font-bold text-primary underline-offset-4 hover:underline">English</button>
+<button class="text-xs font-bold text-on-surface-variant hover:text-primary transition-colors font-devanagari">मराठी</button>
+<button class="text-xs font-bold text-on-surface-variant hover:text-primary transition-colors font-devanagari">हिन्दी</button>
+</div>
+</div>
+<div class="text-[10px] text-on-surface-variant font-label uppercase tracking-widest">
+                        © 2024 EduVidya Pro • A Vidya Enterprise Digital Gurukul Platform
+                    </div>
+</footer>
+</div>
+</main>
+</div>
+<!-- Floating Action Button - Supressed as per Task instructions for Detail/Library views but keeping navigation logic in mind, only if context requires -->
+</body></html>

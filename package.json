@@ -1,0 +1,67 @@
+{
+  "name": "eduvidya-pro",
+  "version": "0.0.1",
+  "description": "EduVidya Pro - Enterprise Multilingual Online Tutoring Platform",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*",
+    "services/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspaces --if-present",
+    "dev:web": "npm run dev -w @eduvidya/web",
+    "dev:mobile": "npm run dev -w @eduvidya/mobile",
+    "dev:services": "npm run dev --workspaces --if-present -w @eduvidya/services-*",
+    
+    "build": "npm run build --workspaces --if-present",
+    "build:web": "npm run build -w @eduvidya/web",
+    "build:mobile": "npm run build -w @eduvidya/mobile",
+    
+    "lint": "npm run lint --workspaces --if-present",
+    "lint:fix": "npm run lint:fix --workspaces --if-present",
+    "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md}\"",
+    
+    "test": "npm run test --workspaces --if-present",
+    "test:watch": "npm run test:watch --workspaces --if-present",
+    "test:coverage": "npm run test:coverage --workspaces --if-present",
+    
+    "db:generate": "npm run generate -w @eduvidya/db",
+    "db:migrate": "npm run migrate -w @eduvidya/db",
+    "db:seed": "npm run seed -w @eduvidya/db",
+    "db:studio": "npm run studio -w @eduvidya/db",
+    "db:reset": "npm run migrate:reset -w @eduvidya/db",
+    
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "docker:restart": "docker-compose restart",
+    
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    
+    "prepare": "husky install"
+  },
+  "devDependencies": {
+    "@typescript-eslint/eslint-plugin": "^6.18.0",
+    "@typescript-eslint/parser": "^6.18.0",
+    "eslint": "^8.54.0",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-prettier": "^5.1.2",
+    "husky": "^8.0.3",
+    "lint-staged": "^15.2.0",
+    "prettier": "^3.1.1",
+    "typescript": "^5.3.3"
+  },
+  "lint-staged": {
+    "*.{ts,tsx,js,jsx}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{json,md}": [
+      "prettier --write"
+    ]
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  }
+}

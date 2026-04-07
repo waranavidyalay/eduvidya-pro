@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700;900&amp;family=Work+Sans:wght@400;500&amp;family=Inter:wght@400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-secondary": "#ffffff",
+              "inverse-on-surface": "#f0f1f2",
+              "error": "#ba1a1a",
+              "on-tertiary-container": "#d7985f",
+              "primary": "#002452",
+              "on-secondary-fixed": "#2f1500",
+              "tertiary-fixed": "#ffdcc1",
+              "inverse-primary": "#acc7ff",
+              "on-error": "#ffffff",
+              "on-tertiary": "#ffffff",
+              "secondary-fixed-dim": "#ffb77d",
+              "on-surface": "#191c1d",
+              "tertiary": "#3c1e00",
+              "surface-variant": "#e1e3e4",
+              "surface-container-low": "#f3f4f5",
+              "secondary-fixed": "#ffdcc3",
+              "on-secondary-fixed-variant": "#6e3900",
+              "background": "#f8f9fa",
+              "surface-container-highest": "#e1e3e4",
+              "error-container": "#ffdad6",
+              "on-error-container": "#93000a",
+              "primary-container": "#1b3a6b",
+              "surface-container-high": "#e7e8e9",
+              "secondary": "#904d00",
+              "primary-fixed": "#d7e2ff",
+              "primary-fixed-dim": "#acc7ff",
+              "outline": "#747780",
+              "on-primary-fixed": "#001a40",
+              "surface-tint": "#425e91",
+              "outline-variant": "#c4c6d0",
+              "on-tertiary-fixed": "#2e1500",
+              "tertiary-container": "#5b3000",
+              "surface-dim": "#d9dadb",
+              "surface-bright": "#f8f9fa",
+              "on-secondary-container": "#663500",
+              "on-primary-container": "#89a5dd",
+              "on-tertiary-fixed-variant": "#693c0a",
+              "on-surface-variant": "#44474f",
+              "on-primary-fixed-variant": "#294678",
+              "surface": "#f8f9fa",
+              "inverse-surface": "#2e3132",
+              "surface-container-lowest": "#ffffff",
+              "surface-container": "#edeeef",
+              "on-primary": "#ffffff",
+              "secondary-container": "#fe932c",
+              "tertiary-fixed-dim": "#fcb87d",
+              "on-background": "#191c1d"
+            },
+            fontFamily: {
+              "headline": ["Public Sans"],
+              "body": ["Work Sans"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      body { font-family: 'Work Sans', sans-serif; }
+      h1, h2, h3 { font-family: 'Public Sans', sans-serif; }
+      .label-text { font-family: 'Inter', sans-serif; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex items-center justify-between px-6 py-4 bg-[#F8F9FA] dark:bg-[#121314]">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-surface-container-high border-2 border-primary-container">
+<img alt="Teacher profile picture" class="w-full h-full object-cover" data-alt="professional portrait of a smiling female educator with warm lighting and a soft bokeh academic background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuACeYDFB5svesxctfEaOPVAgQ4HqP5wedHfWf16t95UtXirnThLfmjRQ4t4SamW1RLsChk07zRAAuohs_cqJ6MwAkauWQT8tppVXOFYOF8iHqVB3nx0hdo0_Af1OSYLSBWwGYZnTWPo6oD3MrLNuN7XWqTlvFYYmqgtvqt3LG7Q3PvCaV9WNWYhttOuCa2TAnSE8LALd5r-CGqjQ-q-Vh2ivBzyteb_AtsNX2WofXYIajUX9TDIviYTfloK3t_UvG2uMNPU8Q8ieXw"/>
+</div>
+<h1 class="font-['Public_Sans'] font-bold text-lg tracking-tight text-[#1B3A6B] dark:text-[#D0E4FF]">Student Progress</h1>
+</div>
+<button class="p-2 hover:bg-[#F3F4F5] dark:hover:bg-[#2A2C2E] rounded-full transition-colors active:scale-95 duration-200">
+<span class="material-symbols-outlined text-[#44474E] dark:text-[#C4C6D0]" data-icon="search">search</span>
+</button>
+</header>
+<main class="mt-20 px-4 space-y-6">
+<!-- Class Selector -->
+<section class="flex gap-3 overflow-x-auto pb-2 scrollbar-hide">
+<button class="whitespace-nowrap px-6 py-2 rounded-full bg-primary text-on-primary font-semibold text-sm shadow-sm">10-A</button>
+<button class="whitespace-nowrap px-6 py-2 rounded-full bg-surface-container-low text-on-surface-variant font-medium text-sm hover:bg-surface-container transition-colors">11-B</button>
+<button class="whitespace-nowrap px-6 py-2 rounded-full bg-surface-container-low text-on-surface-variant font-medium text-sm hover:bg-surface-container transition-colors">10-C</button>
+<button class="whitespace-nowrap px-6 py-2 rounded-full bg-surface-container-low text-on-surface-variant font-medium text-sm hover:bg-surface-container transition-colors">9-D</button>
+</section>
+<!-- Class Health Overview -->
+<section class="bg-surface-container-lowest rounded-xl p-6 shadow-sm border-l-4 border-secondary">
+<h2 class="text-primary font-bold text-lg mb-4">Class Health Overview</h2>
+<div class="grid grid-cols-3 gap-4">
+<div class="text-center">
+<p class="text-[10px] label-text uppercase tracking-wider text-on-surface-variant mb-1">Attendance</p>
+<p class="text-2xl font-black text-secondary">92%</p>
+</div>
+<div class="text-center border-x border-outline-variant/20">
+<p class="text-[10px] label-text uppercase tracking-wider text-on-surface-variant mb-1">Syllabus</p>
+<p class="text-2xl font-black text-secondary">68%</p>
+</div>
+<div class="text-center">
+<p class="text-[10px] label-text uppercase tracking-wider text-on-surface-variant mb-1">Avg. Score</p>
+<p class="text-2xl font-black text-secondary">74</p>
+</div>
+</div>
+</section>
+<!-- VidyaBot Insights -->
+<section class="bg-primary-container text-white rounded-xl p-5 relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4 opacity-10">
+<span class="material-symbols-outlined text-6xl" data-icon="auto_awesome">auto_awesome</span>
+</div>
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-secondary-container" data-icon="psychology">psychology</span>
+<h3 class="font-bold tracking-wide">VidyaBot AI Insights</h3>
+</div>
+<div class="space-y-4">
+<div class="bg-white/10 backdrop-blur-md rounded-lg p-3">
+<p class="text-[11px] font-bold text-secondary-container uppercase mb-2">Attention Needed</p>
+<ul class="space-y-2">
+<li class="flex items-start gap-2 text-sm">
+<span class="material-symbols-outlined text-xs mt-1" data-icon="warning">warning</span>
+<span>Priya V. (10-A) missed 3 assignments</span>
+</li>
+<li class="flex items-start gap-2 text-sm">
+<span class="material-symbols-outlined text-xs mt-1" data-icon="trending_down">trending_down</span>
+<span>Rahul S. score dipped by 15%</span>
+</li>
+</ul>
+</div>
+<div class="bg-white/10 backdrop-blur-md rounded-lg p-3">
+<p class="text-[11px] font-bold text-green-400 uppercase mb-2">Top Improvers</p>
+<div class="flex gap-2">
+<div class="flex items-center gap-1 bg-green-500/20 px-2 py-1 rounded text-xs">
+<span class="material-symbols-outlined text-[14px]" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+                            Arjun K.
+                        </div>
+<div class="flex items-center gap-1 bg-green-500/20 px-2 py-1 rounded text-xs">
+<span class="material-symbols-outlined text-[14px]" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+                            Ananya M.
+                        </div>
+</div>
+</div>
+</div>
+</section>
+<!-- Student Performance List -->
+<section class="space-y-4 pb-12">
+<div class="flex justify-between items-end px-1">
+<h2 class="text-primary font-bold text-lg">Class Roster</h2>
+<p class="text-xs text-on-surface-variant font-medium">32 Students</p>
+</div>
+<div class="space-y-3">
+<!-- Student Card 1 -->
+<div class="bg-surface-container-lowest p-4 rounded-xl flex items-center gap-4 group active:scale-[0.98] transition-all">
+<div class="w-12 h-12 rounded-full overflow-hidden bg-surface-container">
+<img alt="Student profile" class="w-full h-full object-cover" data-alt="portrait of a young indian student boy in school uniform with a friendly smile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAbN0LKqQUDyoz1nJ-8hvdifwGXAz5ho0bieemrvm0hV-bg89UYTZiRFgX2QRlQiNi55_cKPdCPiksdadakMmzu5eF9JajNrcXdJmaH3qIN3AcoYreupomEd_B_fMpwexKUZ_9qbH3IVs81auh32R7vxoidgl_PC0Ir5NuLExLQFZewLstiw1yIBJujx7pQySxXh79XT07svD9E7NOPIqIkPKHVWb7WJOahocUuSZVvKtvIMXV-cp50JG40dxFF_Mh7sBrCMK6tbyA"/>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start mb-1">
+<h4 class="font-bold text-primary truncate">Arjun Kapadia</h4>
+<span class="text-secondary font-bold text-sm">88/100</span>
+</div>
+<div class="flex items-center gap-3 mb-2">
+<div class="flex items-center gap-1 text-[11px] font-medium text-on-surface-variant">
+<span class="material-symbols-outlined text-xs" data-icon="event_available">event_available</span>
+                                98%
+                            </div>
+<div class="flex-1 h-1.5 bg-surface-container-low rounded-full overflow-hidden">
+<div class="bg-secondary h-full w-[82%]"></div>
+</div>
+<span class="text-[10px] font-bold text-on-surface-variant">82%</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant" data-icon="chevron_right">chevron_right</span>
+</div>
+<!-- Student Card 2 -->
+<div class="bg-surface-container-lowest p-4 rounded-xl flex items-center gap-4 group active:scale-[0.98] transition-all">
+<div class="w-12 h-12 rounded-full overflow-hidden bg-surface-container">
+<img alt="Student profile" class="w-full h-full object-cover" data-alt="portrait of a young indian student girl with braided hair and smart professional expression" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAkRTjq1p_WAdlW4qSPIiLKJUMOryJqKg0Bw2-neW5Y065I_eFnlz-QCrlqlgGa7nC1J8RgrV5cXqaDISJaa0tYEdGCDVoYOJhKqXMMJL3mn2YKN7CWqzDnzS1QDnA9ij8Ea2xYOI2_LmUdYGzo7aKf1MjOdiVAe7qD9JtlwaPv5grr-9dVb96cG5_sAj0xLpn2gG5-4dwsxRR-xMj3u_SMKQ0ABjAb8-xSshO_BajoujKkrHZHqwsKC60EiKBsItcOPObKtMs9iwk"/>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start mb-1">
+<h4 class="font-bold text-primary truncate">Priya Verma</h4>
+<span class="text-error font-bold text-sm">42/100</span>
+</div>
+<div class="flex items-center gap-3 mb-2">
+<div class="flex items-center gap-1 text-[11px] font-medium text-on-surface-variant">
+<span class="material-symbols-outlined text-xs" data-icon="event_busy">event_busy</span>
+                                65%
+                            </div>
+<div class="flex-1 h-1.5 bg-surface-container-low rounded-full overflow-hidden">
+<div class="bg-secondary h-full w-[45%]"></div>
+</div>
+<span class="text-[10px] font-bold text-on-surface-variant">45%</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant" data-icon="chevron_right">chevron_right</span>
+</div>
+<!-- Student Card 3 -->
+<div class="bg-surface-container-lowest p-4 rounded-xl flex items-center gap-4 group active:scale-[0.98] transition-all">
+<div class="w-12 h-12 rounded-full overflow-hidden bg-surface-container">
+<img alt="Student profile" class="w-full h-full object-cover" data-alt="portrait of a teenager student boy with glasses in a library setting with soft natural light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDILFKFswRkbZdrQWrpV0_skUWtWvPCShz8cXRsQEMbiUB3uR3RzjMjXB4gcA9VNeQ2cNYL-uBq3WLujHA4nJH3KThLvMMKODUF4AC7uevNVTqR61zx4V_Em7vFqncFMtJHH2RecIDmGVXP_Xx3gzFvKZtuPoFMyECRNLeRn2z8n5TH7GIOS_3wndYBhycmsh89jiSg_5lkpIjjXzVZFu0ls0OHmCAEB86O47-srBDcfvKMPtxqTolFKvNCWeW3XOw-z78QXAwG8CM"/>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start mb-1">
+<h4 class="font-bold text-primary truncate">Ishaan Mehta</h4>
+<span class="text-secondary font-bold text-sm">76/100</span>
+</div>
+<div class="flex items-center gap-3 mb-2">
+<div class="flex items-center gap-1 text-[11px] font-medium text-on-surface-variant">
+<span class="material-symbols-outlined text-xs" data-icon="event_available">event_available</span>
+                                91%
+                            </div>
+<div class="flex-1 h-1.5 bg-surface-container-low rounded-full overflow-hidden">
+<div class="bg-secondary h-full w-[71%]"></div>
+</div>
+<span class="text-[10px] font-bold text-on-surface-variant">71%</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant" data-icon="chevron_right">chevron_right</span>
+</div>
+<!-- Student Card 4 -->
+<div class="bg-surface-container-lowest p-4 rounded-xl flex items-center gap-4 group active:scale-[0.98] transition-all">
+<div class="w-12 h-12 rounded-full overflow-hidden bg-surface-container">
+<img alt="Student profile" class="w-full h-full object-cover" data-alt="portrait of a focused young female student in a classroom setting with modern academic atmosphere" src="https://lh3.googleusercontent.com/aida-public/AB6AXuALJG_4P_z0ayzB6o5_qw4RSEtiurN-YnUioaDfgX6HyNJ3xHZqJy3BoLMBg_N4qAEmvTGurug8aesjka-Ly9J4jz-dF0TM8YSkVsa_h7AvsgKdbGCur3R-E5BwgWStbpeLICApulqOboKkC9FwFFcHj3e01c4BU1Z2OsnbCHkX161FqspOgYC0NHLXCiCppjEKw-y6XzBLhQBygukmpScr_rOhlPj-ChSDxtugdXLxxR3z64VaEhSca3dPVPsVMpcjhcd6Z-d8ngE"/>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start mb-1">
+<h4 class="font-bold text-primary truncate">Ananya Mishra</h4>
+<span class="text-secondary font-bold text-sm">94/100</span>
+</div>
+<div class="flex items-center gap-3 mb-2">
+<div class="flex items-center gap-1 text-[11px] font-medium text-on-surface-variant">
+<span class="material-symbols-outlined text-xs" data-icon="event_available">event_available</span>
+                                100%
+                            </div>
+<div class="flex-1 h-1.5 bg-surface-container-low rounded-full overflow-hidden">
+<div class="bg-secondary h-full w-[95%]"></div>
+</div>
+<span class="text-[10px] font-bold text-on-surface-variant">95%</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant" data-icon="chevron_right">chevron_right</span>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-3 bg-[#F8F9FA]/85 dark:bg-[#121314]/85 backdrop-blur-xl rounded-t-[2rem] shadow-[0px_-8px_24px_rgba(25,28,29,0.06)]">
+<div class="flex flex-col items-center justify-center text-[#44474E] dark:text-[#C4C6D0] px-5 py-2 hover:bg-[#F3F4F5] dark:hover:bg-[#2A2C2E] rounded-2xl transition-all active:scale-90 duration-150 transform">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-['Inter'] text-[11px] font-medium tracking-wide uppercase mt-1">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center text-[#44474E] dark:text-[#C4C6D0] px-5 py-2 hover:bg-[#F3F4F5] dark:hover:bg-[#2A2C2E] rounded-2xl transition-all active:scale-90 duration-150 transform">
+<span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+<span class="font-['Inter'] text-[11px] font-medium tracking-wide uppercase mt-1">Schedule</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-[#904D00] text-white rounded-2xl px-5 py-2 transition-all duration-300 active:scale-90 transform">
+<span class="material-symbols-outlined" data-icon="group" data-weight="fill" style="font-variation-settings: 'FILL' 1;">group</span>
+<span class="font-['Inter'] text-[11px] font-medium tracking-wide uppercase mt-1">Students</span>
+</div>
+<div class="flex flex-col items-center justify-center text-[#44474E] dark:text-[#C4C6D0] px-5 py-2 hover:bg-[#F3F4F5] dark:hover:bg-[#2A2C2E] rounded-2xl transition-all active:scale-90 duration-150 transform">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="font-['Inter'] text-[11px] font-medium tracking-wide uppercase mt-1">Earnings</span>
+</div>
+</nav>
+</body></html>

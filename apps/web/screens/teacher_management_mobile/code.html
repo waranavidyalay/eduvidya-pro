@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Teacher Management Dashboard | Scholarly Canvas</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700;800;900&amp;family=Work+Sans:wght@400;500;600&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "tertiary-fixed": "#ffdcc1",
+                        "surface-container-lowest": "#ffffff",
+                        "outline": "#747780",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-fixed-variant": "#294678",
+                        "surface-container-high": "#e7e8e9",
+                        "inverse-primary": "#acc7ff",
+                        "on-primary-container": "#89a5dd",
+                        "tertiary-container": "#5b3000",
+                        "surface-tint": "#425e91",
+                        "surface-container-highest": "#e1e3e4",
+                        "outline-variant": "#c4c6d0",
+                        "on-background": "#191c1d",
+                        "inverse-on-surface": "#f0f1f2",
+                        "primary": "#002452",
+                        "on-tertiary-fixed": "#2e1500",
+                        "surface-variant": "#e1e3e4",
+                        "on-secondary": "#ffffff",
+                        "secondary": "#904d00",
+                        "on-secondary-fixed-variant": "#6e3900",
+                        "tertiary-fixed-dim": "#fcb87d",
+                        "on-primary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "inverse-surface": "#2e3132",
+                        "secondary-fixed": "#ffdcc3",
+                        "on-surface": "#191c1d",
+                        "surface": "#f8f9fa",
+                        "tertiary": "#3c1e00",
+                        "surface-container-low": "#f3f4f5",
+                        "secondary-fixed-dim": "#ffb77d",
+                        "on-tertiary-container": "#d7985f",
+                        "secondary-container": "#fe932c",
+                        "on-secondary-fixed": "#2f1500",
+                        "surface-container": "#edeeef",
+                        "on-primary-fixed": "#001a40",
+                        "surface-dim": "#d9dadb",
+                        "on-error": "#ffffff",
+                        "error": "#ba1a1a",
+                        "surface-bright": "#f8f9fa",
+                        "on-tertiary-fixed-variant": "#693c0a",
+                        "primary-container": "#1b3a6b",
+                        "on-surface-variant": "#44474f",
+                        "error-container": "#ffdad6",
+                        "primary-fixed": "#d7e2ff",
+                        "background": "#f8f9fa",
+                        "on-secondary-container": "#663500",
+                        "primary-fixed-dim": "#acc7ff"
+                    },
+                    fontFamily: {
+                        "headline": ["Public Sans"],
+                        "body": ["Work Sans"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-nav {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface font-body text-on-surface antialiased pb-32">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-40 bg-[#F8F9FA] dark:bg-slate-950 flex justify-between items-center px-6 py-4 w-full">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-[#1B3A6B] dark:text-blue-400">menu</span>
+<h1 class="font-headline font-bold text-xl tracking-tight text-[#1B3A6B] dark:text-blue-200">Faculty Directory</h1>
+</div>
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary/10">
+<img alt="Admin Profile" class="w-full h-full object-cover" data-alt="Portrait of a professional Indian school administrator wearing formal attire with a confident smile, soft office lighting background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDi_K_bph1c4LewejG4ZdHopxNN6idNPdSZ0GhhD7FvMc-mgEEmOvhRARNxaPdpTnutPrptDvFEfA2SaL9PJYZ0DIdYewy165uqe9SyZBWVd8Bn1POcB2-gM-Ewjqxojo1T5tAhQfPw9oiARJjHC6yfz0RZ2XXyqFghVhDawsehTOSI_is2eK62-iN3y51I0gjXHkxeIAlV6lVgl_-QCcCa-xFYzn0Wq4aeur8_-WXSRtbUSwkGSo2oZJorgPWHaZkDqJw-lW76uBE"/>
+</div>
+</header>
+<main class="px-6 pt-4 space-y-6">
+<!-- VidyaBot Insight Card (High-end Bento Style) -->
+<section class="relative overflow-hidden rounded-full bg-primary-container p-6 text-white shadow-lg">
+<div class="absolute -right-8 -top-8 w-32 h-32 bg-secondary/20 rounded-full blur-3xl"></div>
+<div class="relative z-10 flex gap-4 items-start">
+<div class="bg-secondary-container/20 p-2 rounded-xl">
+<span class="material-symbols-outlined text-secondary-fixed" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+</div>
+<div class="space-y-1">
+<p class="font-label text-[10px] uppercase tracking-widest text-on-primary-container/80 font-bold">VidyaBot Insight</p>
+<p class="text-sm font-medium leading-relaxed">Science Department leads with <span class="text-secondary-fixed font-bold">90% syllabus completion</span> this month. Mathematics requires attention (65%).</p>
+</div>
+</div>
+</section>
+<!-- Metrics Overview (Asymmetric Tonal Grid) -->
+<section class="grid grid-cols-2 gap-4">
+<div class="bg-surface-container-low p-5 rounded-full flex flex-col justify-between h-32">
+<span class="material-symbols-outlined text-primary/60">group</span>
+<div>
+<h3 class="text-3xl font-headline font-black text-primary">124</h3>
+<p class="font-label text-[11px] text-on-surface-variant uppercase font-semibold">Total Teachers</p>
+</div>
+</div>
+<div class="space-y-4">
+<div class="bg-white p-4 rounded-full shadow-sm flex items-center justify-between">
+<div>
+<p class="text-2xl font-headline font-bold text-secondary">4.8</p>
+<p class="font-label text-[10px] text-on-surface-variant uppercase">Avg Rating</p>
+</div>
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<div class="bg-surface-container-high p-4 rounded-full flex items-center justify-between">
+<div>
+<p class="text-xl font-headline font-bold text-primary">8</p>
+<p class="font-label text-[10px] text-on-surface-variant uppercase">Onboarding</p>
+</div>
+<span class="material-symbols-outlined text-outline">pending_actions</span>
+</div>
+</div>
+</section>
+<!-- Search & Filter Controls -->
+<section class="space-y-4">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full bg-surface-container-low border-none rounded-full py-4 pl-12 pr-4 font-body text-sm focus:ring-2 focus:ring-primary/20 transition-all" placeholder="Search by name or department..." type="text"/>
+</div>
+<div class="flex gap-2 overflow-x-auto pb-2 scrollbar-hide">
+<button class="whitespace-nowrap bg-primary text-white px-5 py-2 rounded-full text-xs font-semibold">All</button>
+<button class="whitespace-nowrap bg-surface-container-high text-on-surface-variant px-5 py-2 rounded-full text-xs font-medium">Mathematics</button>
+<button class="whitespace-nowrap bg-surface-container-high text-on-surface-variant px-5 py-2 rounded-full text-xs font-medium">Science</button>
+<button class="whitespace-nowrap bg-surface-container-high text-on-surface-variant px-5 py-2 rounded-full text-xs font-medium">Active</button>
+<button class="whitespace-nowrap bg-surface-container-high text-on-surface-variant px-5 py-2 rounded-full text-xs font-medium">Leave</button>
+</div>
+</section>
+<!-- Teacher List -->
+<section class="space-y-4">
+<h2 class="font-headline font-bold text-primary flex items-center gap-2">
+                Faculty Members
+                <span class="text-[10px] bg-secondary-container/20 text-secondary px-2 py-0.5 rounded-full">LIVE</span>
+</h2>
+<!-- Teacher Card 1 -->
+<div class="bg-surface-container-lowest p-5 rounded-full flex items-center gap-4 group active:scale-[0.98] transition-transform">
+<div class="relative">
+<img alt="Rajesh Kumar" class="w-14 h-14 rounded-full object-cover" data-alt="Close up portrait of a male Indian teacher in his 40s with glasses, friendly expression, wearing a polo shirt, soft natural light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCjJ_0dMYpzxmQ5pbmu9YWHNslClQnZsbnBpkiM5UTPL55XeThM-iktGA1UWWxfsH0w0z-sBtpgkFLbWsGM034_HdzbtdEZCg3uWuIR06Qf1V5oXGTgtSfvPBKRw6VGJwDGgonWGqTdTQrGtdGPVsjq9t8vQcnlkFQ1ddnplUsvOS1jkVzeY6d2fsGZRiateR8dKGdqQFffHVTvJ6DoiFhm4csBiXr5c4W_4glh6AIecUjP3Fz-UQJ-lmyE0kGje1g6Bh3szTx6Nio"/>
+<div class="absolute bottom-0 right-0 w-4 h-4 bg-emerald-500 border-2 border-white rounded-full"></div>
+</div>
+<div class="flex-1">
+<h4 class="font-bold text-primary">Rajesh Kumar</h4>
+<p class="text-xs text-on-surface-variant">Mathematics • <span class="text-emerald-600 font-semibold">Active</span></p>
+</div>
+<div class="flex flex-col items-end">
+<div class="flex items-center gap-1 text-secondary font-bold">
+<span>4.9</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<button class="text-primary/40"><span class="material-symbols-outlined">chevron_right</span></button>
+</div>
+</div>
+<!-- Teacher Card 2 -->
+<div class="bg-surface-container-lowest p-5 rounded-full flex items-center gap-4 group active:scale-[0.98] transition-transform">
+<div class="relative">
+<img alt="Ananya Singh" class="w-14 h-14 rounded-full object-cover" data-alt="Portrait of a young Indian female science teacher, wearing a white lab coat, smiling warmly, professional indoor school setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDEe6DFW-ST-iew2JbTZC9eEbGpAWm_Sevxs-2Rs993--SnnmGfRhk-SIIdtWJXQ4USkpQgl_E3Oq3ayQZNUbfwAq4MokQ7Lz1U_lV5QC9AdGtD6A_8t0H-B6TnFUn-aO44OWFyRhT_t1j_UE6AJsXM38dAFGX5MaKzeVqCLCyRdqDyNFMXL-a8Cle1TWmy4MU0qq8m3UwUEPf2WyF3ULOKXumQYIL6LdbE78hZs9vwuAErXWn8YOa01Q2O_gdj-ChjTKTJTjbmPHs"/>
+<div class="absolute bottom-0 right-0 w-4 h-4 bg-orange-400 border-2 border-white rounded-full"></div>
+</div>
+<div class="flex-1">
+<h4 class="font-bold text-primary">Ananya Singh</h4>
+<p class="text-xs text-on-surface-variant">Science • <span class="text-orange-600 font-semibold">On Leave</span></p>
+</div>
+<div class="flex flex-col items-end">
+<div class="flex items-center gap-1 text-secondary font-bold">
+<span>4.7</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<button class="text-primary/40"><span class="material-symbols-outlined">chevron_right</span></button>
+</div>
+</div>
+<!-- Teacher Card 3 -->
+<div class="bg-surface-container-lowest p-5 rounded-full flex items-center gap-4 group active:scale-[0.98] transition-transform">
+<div class="relative">
+<img alt="Vikram Seth" class="w-14 h-14 rounded-full object-cover" data-alt="Portrait of an experienced male Indian teacher with salt and pepper hair, formal shirt, academic office background with books" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDAytwxk1niwVEmrwMuThWHQkMmsT7MpvhCswbG9QPleldKT6SgZezK-WIz_fTYDJiNkOV9mQpRC8D1jeRcTmkGxxOuW-0RhQmSjXI3FgPioKX44aooRXmcOo6cOHOIry46baZBqIi5bjHZykU53QeMwUwe0ZFq-1WN8ZhwBjaWil7YohJIdfI__4_IPSQTYbJQ87bMHWprd15xdkhw7LhtSPX3YlJCTAQFvoxcnI96aFGAjnmDl0eja7UQdLLqe5gCWljbrgg_AcE"/>
+<div class="absolute bottom-0 right-0 w-4 h-4 bg-emerald-500 border-2 border-white rounded-full"></div>
+</div>
+<div class="flex-1">
+<h4 class="font-bold text-primary">Vikram Seth</h4>
+<p class="text-xs text-on-surface-variant">History • <span class="text-emerald-600 font-semibold">Active</span></p>
+</div>
+<div class="flex flex-col items-end">
+<div class="flex items-center gap-1 text-secondary font-bold">
+<span>4.8</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<button class="text-primary/40"><span class="material-symbols-outlined">chevron_right</span></button>
+</div>
+</div>
+</section>
+</main>
+<!-- Floating Action Button -->
+<button class="fixed bottom-28 right-6 w-16 h-16 bg-secondary text-white rounded-2xl shadow-2xl flex items-center justify-center active:scale-90 transition-transform z-50">
+<span class="material-symbols-outlined text-3xl">add</span>
+</button>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-3 bg-[#FFFFFF]/85 dark:bg-slate-900/85 backdrop-blur-md rounded-t-3xl shadow-[0px_-8px_24px_rgba(25,28,29,0.06)]">
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-4 py-1.5 transition-transform active:scale-90" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-inter text-[10px] font-medium uppercase tracking-wider mt-1">Overview</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-[#FE932C]/10 text-[#904D00] dark:text-orange-400 rounded-2xl px-4 py-1.5 transition-transform active:scale-90" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">group</span>
+<span class="font-inter text-[10px] font-medium uppercase tracking-wider mt-1">Teachers</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-4 py-1.5 transition-transform active:scale-90" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="font-inter text-[10px] font-medium uppercase tracking-wider mt-1">Schedule</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-4 py-1.5 transition-transform active:scale-90" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-inter text-[10px] font-medium uppercase tracking-wider mt-1">Reports</span>
+</a>
+</nav>
+</body></html>

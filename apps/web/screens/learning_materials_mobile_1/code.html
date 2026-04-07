@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EduVidya Pro - Learning Materials</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800&amp;family=Work+Sans:wght@300;400;500;600&amp;family=Inter:wght@400;500;600&amp;family=Noto+Sans+Devanagari:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<!-- Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "secondary-container": "#fe932c",
+              "tertiary": "#3c1e00",
+              "surface-container-highest": "#e1e3e4",
+              "outline": "#747780",
+              "secondary-fixed": "#ffdcc3",
+              "on-tertiary": "#ffffff",
+              "on-surface": "#191c1d",
+              "on-error": "#ffffff",
+              "on-error-container": "#93000a",
+              "surface": "#f8f9fa",
+              "surface-container-lowest": "#ffffff",
+              "on-primary-fixed-variant": "#294678",
+              "on-secondary-fixed": "#2f1500",
+              "on-tertiary-container": "#d7985f",
+              "on-background": "#191c1d",
+              "on-primary": "#ffffff",
+              "primary-fixed-dim": "#acc7ff",
+              "inverse-surface": "#2e3132",
+              "secondary-fixed-dim": "#ffb77d",
+              "primary-fixed": "#d7e2ff",
+              "on-secondary-fixed-variant": "#6e3900",
+              "surface-container-low": "#f3f4f5",
+              "inverse-on-surface": "#f0f1f2",
+              "secondary": "#904d00",
+              "on-secondary-container": "#663500",
+              "on-primary-container": "#89a5dd",
+              "primary": "#002452",
+              "on-primary-fixed": "#001a40",
+              "on-tertiary-fixed": "#2e1500",
+              "on-surface-variant": "#44474f",
+              "on-secondary": "#ffffff",
+              "outline-variant": "#c4c6d0",
+              "on-tertiary-fixed-variant": "#693c0a",
+              "tertiary-container": "#5b3000",
+              "background": "#f8f9fa",
+              "surface-variant": "#e1e3e4",
+              "surface-dim": "#d9dadb",
+              "error-container": "#ffdad6",
+              "error": "#ba1a1a",
+              "surface-tint": "#425e91",
+              "primary-container": "#1b3a6b",
+              "tertiary-fixed-dim": "#fcb87d",
+              "surface-container-high": "#e7e8e9",
+              "surface-container": "#edeeef",
+              "inverse-primary": "#acc7ff",
+              "surface-bright": "#f8f9fa",
+              "tertiary-fixed": "#ffdcc1"
+            },
+            fontFamily: {
+              "headline": ["Public Sans"],
+              "body": ["Work Sans"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .glass-effect {
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+      }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-surface font-body text-on-surface pb-24">
+<!-- TopAppBar -->
+<header class="bg-[#F8F9FA] dark:bg-slate-900 sticky top-0 z-50 transition-all duration-200 docked full-width">
+<div class="flex justify-between items-center w-full px-6 h-16">
+<div class="flex items-center gap-4">
+<button class="text-[#1B3A6B] dark:text-blue-400 transition-all duration-200 active:scale-95 hover:bg-slate-100 dark:hover:bg-slate-800 p-2 rounded-full">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h1 class="font-public-sans font-bold text-xl text-[#1B3A6B] dark:text-blue-300 tracking-tight">EduVidya Pro</h1>
+</div>
+<button class="text-[#1B3A6B] dark:text-blue-400 transition-all duration-200 active:scale-95 hover:bg-slate-100 dark:hover:bg-slate-800 p-2 rounded-full">
+<span class="material-symbols-outlined">search</span>
+</button>
+</div>
+</header>
+<main class="px-6 pt-4 space-y-8">
+<!-- Page Headline -->
+<div class="space-y-1">
+<h2 class="font-headline font-extrabold text-2xl text-primary leading-tight">Learning Materials</h2>
+<p class="font-label text-sm text-on-surface-variant">Explore your Digital Gurukul resources</p>
+</div>
+<!-- Quick Filters -->
+<div class="flex gap-3 overflow-x-auto pb-2 -mx-6 px-6 no-scrollbar">
+<button class="flex-none bg-secondary text-on-secondary px-5 py-2.5 rounded-xl font-headline font-semibold text-sm shadow-sm transition-all active:scale-95">All Materials</button>
+<button class="flex-none bg-surface-container-low text-primary border border-outline-variant/20 px-5 py-2.5 rounded-xl font-headline font-medium text-sm transition-all hover:bg-surface-container hover:border-outline-variant/40">Textbooks</button>
+<button class="flex-none bg-surface-container-low text-primary border border-outline-variant/20 px-5 py-2.5 rounded-xl font-headline font-medium text-sm transition-all hover:bg-surface-container hover:border-outline-variant/40">Notes</button>
+<button class="flex-none bg-surface-container-low text-primary border border-outline-variant/20 px-5 py-2.5 rounded-xl font-headline font-medium text-sm transition-all hover:bg-surface-container hover:border-outline-variant/40">Question Banks</button>
+</div>
+<!-- VidyaBot Recommends Featured Card -->
+<section>
+<div class="relative overflow-hidden rounded-full bg-gradient-to-br from-primary to-primary-container p-6 text-on-primary shadow-lg border-l-4 border-secondary">
+<div class="relative z-10 flex flex-col gap-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary-container" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<span class="font-label font-bold tracking-widest text-[10px] uppercase">VidyaBot Recommends</span>
+</div>
+<div>
+<h3 class="font-headline font-bold text-xl mb-1">Mastering Calculus Vol. 1</h3>
+<p class="font-body text-sm text-on-primary-container leading-relaxed">Based on your recent practice tests, this unit on Derivatives will help boost your score by 15%.</p>
+</div>
+<button class="w-fit bg-secondary text-on-secondary px-6 py-2 rounded-xl font-headline font-bold text-sm shadow-md active:scale-95 transition-transform self-start">
+                        Start Reading
+                    </button>
+</div>
+<!-- Decorative element -->
+<div class="absolute -right-10 -bottom-10 w-40 h-40 bg-secondary/10 rounded-full blur-3xl"></div>
+<div class="absolute -left-10 -top-10 w-32 h-32 bg-white/5 rounded-full blur-2xl"></div>
+</div>
+</section>
+<!-- Textbook Grid -->
+<section class="space-y-4">
+<div class="flex justify-between items-end">
+<h4 class="font-headline font-bold text-lg text-primary">Textbooks</h4>
+<a class="font-label font-semibold text-xs text-secondary hover:underline" href="#">View All</a>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<!-- Card 1 -->
+<div class="bg-surface-container-lowest rounded-2xl p-4 flex flex-col gap-3 shadow-[0px_2px_12px_rgba(0,0,0,0.04)] border border-outline-variant/10 active:bg-surface-container-low transition-colors">
+<div class="aspect-[3/4] rounded-xl overflow-hidden bg-surface-container-low relative shadow-sm">
+<img alt="" class="w-full h-full object-cover" data-alt="vibrant educational book cover for advanced mathematics with abstract geometric patterns in navy and orange" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA16T2TYE_JKCQFLCX3xATQP0R7f0fkv-8lsPfs9IbtrNDgV51nKuLHZ48xzTar7YKz5i5dHYhIU3dga52jlPZHRxHW8ySRrFyVJ600cBDboS_JXQrNZI1mA1sytmAtblrS9MtN-0p4sJ_0I-dr8DIDtxcLx0iYd8KweWSraFkQr9BnjgC_fQq3SemIGPpBt1ghsQfr76a_hFXhjVhVoOxgixtnhk34otoVk_iTj_qj-X99dmTFC7UVGoJDbzqgX5AQEAk2kU3F0Us"/>
+<div class="absolute top-2 right-2 bg-white/95 backdrop-blur-sm rounded-lg px-2 py-1.5 flex items-center gap-1.5 shadow-md border border-white/20">
+<span class="material-symbols-outlined text-[16px] text-secondary" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="text-[10px] font-bold text-secondary tracking-tight">OFFICIAL</span>
+</div>
+</div>
+<div class="space-y-1.5">
+<span class="font-label font-bold text-[10px] text-secondary uppercase tracking-wider">MSBSHSE</span>
+<h5 class="font-headline font-bold text-sm text-primary line-clamp-1">Mathematics II</h5>
+<div class="pt-1">
+<div class="w-full bg-surface-container-high h-2 rounded-full">
+<div class="bg-secondary h-full rounded-full" style="width: 65%"></div>
+</div>
+<span class="block font-label font-medium text-[10px] text-on-surface-variant mt-1.5">65% Completed</span>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-lowest rounded-2xl p-4 flex flex-col gap-3 shadow-[0px_2px_12px_rgba(0,0,0,0.04)] border border-outline-variant/10 active:bg-surface-container-low transition-colors">
+<div class="aspect-[3/4] rounded-xl overflow-hidden bg-surface-container-low relative shadow-sm">
+<img alt="" class="w-full h-full object-cover" data-alt="academic textbook cover for physics with scientific diagrams and atomic structures in a modern minimal style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZhR3WIN8bU1an2cPjWsvXNs_l-bnBeVTMmAINNdYMJrcQiwv9JqM2rwaf6-T5IwgTymDHFu_zerQLQrbVsbk31vbYDO0WY0G5CP4RNV1oq5iVJPp5zxiRqPu_AZcc0SvmvIbGQsLygpLChIx8xaXP961M6lJ-ZAqyn5A04sgH_sazUNksLmUhSzWntICUqDSPYFe0j17rlIzM_C_vzKWVgnL6a8Ts3Erxiy66F3Il-2v2Hf3O7VZtGvaGdcnFw9LlOOeOXC9pISM"/>
+</div>
+<div class="space-y-1.5">
+<span class="font-label font-bold text-[10px] text-secondary uppercase tracking-wider">CBSE</span>
+<h5 class="font-headline font-bold text-sm text-primary line-clamp-1">Physics: Part 1</h5>
+<div class="pt-1">
+<div class="w-full bg-surface-container-high h-2 rounded-full">
+<div class="bg-secondary h-full rounded-full" style="width: 20%"></div>
+</div>
+<span class="block font-label font-medium text-[10px] text-on-surface-variant mt-1.5">20% Completed</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Expert Notes -->
+<section class="space-y-4">
+<h4 class="font-headline font-bold text-lg text-primary">Expert Notes</h4>
+<div class="space-y-3">
+<!-- Note 1 -->
+<div class="flex items-center gap-4 bg-surface-container-low p-4 rounded-xl border-l-4 border-secondary/40">
+<div class="w-12 h-12 bg-white rounded-lg flex items-center justify-center text-primary shadow-sm flex-none">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">description</span>
+</div>
+<div class="flex-1 min-w-0">
+<h5 class="font-headline font-bold text-sm text-primary truncate">Organic Chemistry Shortcuts</h5>
+<p class="font-label text-xs text-on-surface-variant">By Dr. Amit Verma • 1.2 MB</p>
+</div>
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-secondary hover:bg-secondary/10 transition-colors">
+<span class="material-symbols-outlined">download</span>
+</button>
+</div>
+<!-- Note 2 -->
+<div class="flex items-center gap-4 bg-surface-container-low p-4 rounded-xl border-l-4 border-secondary/40">
+<div class="w-12 h-12 bg-white rounded-lg flex items-center justify-center text-primary shadow-sm flex-none">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">description</span>
+</div>
+<div class="flex-1 min-w-0">
+<h5 class="font-headline font-bold text-sm text-primary truncate">History: Freedom Movement</h5>
+<p class="font-label text-xs text-on-surface-variant">By Prof. Meera Nair • 2.5 MB</p>
+</div>
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-secondary hover:bg-secondary/10 transition-colors">
+<span class="material-symbols-outlined">download</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Previous Year Papers -->
+<section class="space-y-4 pb-8">
+<h4 class="font-headline font-bold text-lg text-primary">Previous Year Papers</h4>
+<div class="bg-primary-container rounded-full p-1 overflow-hidden">
+<div class="grid grid-cols-1 gap-[1px]">
+<div class="bg-surface-container-lowest p-5 flex justify-between items-center transition-all hover:bg-surface-container-low">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-secondary-container/20 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-lg">calendar_today</span>
+</div>
+<span class="font-headline font-medium text-sm text-primary">Board Exam 2023 - All Subjects</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+</div>
+<div class="bg-surface-container-lowest p-5 flex justify-between items-center transition-all hover:bg-surface-container-low">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-secondary-container/20 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-lg">calendar_today</span>
+</div>
+<span class="font-headline font-medium text-sm text-primary">Board Exam 2022 - All Subjects</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+</div>
+<div class="bg-surface-container-lowest p-5 flex justify-between items-center transition-all hover:bg-surface-container-low">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-secondary-container/20 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-lg">calendar_today</span>
+</div>
+<span class="font-headline font-medium text-sm text-primary">Board Exam 2021 - All Subjects</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="bg-white/85 dark:bg-slate-900/85 backdrop-blur-md fixed bottom-0 w-full z-50 rounded-t-2xl shadow-[0px_-8px_24px_rgba(25,28,29,0.06)] border-t border-slate-200/20 dark:border-slate-700/20">
+<div class="fixed bottom-0 left-0 w-full flex justify-around items-center pt-2 pb-safe px-4 h-16">
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-4 py-1 hover:text-[#1B3A6B] dark:hover:text-blue-300 transition-transform duration-300 active:scale-110" href="#">
+<span class="material-symbols-outlined text-2xl">home</span>
+<span class="font-public-sans text-[11px] font-medium mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-[#FE932C]/10 text-[#D97706] rounded-xl px-4 py-1 transition-transform duration-300 scale-110" href="#">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">assignment</span>
+<span class="font-public-sans text-[11px] font-medium mt-1">Tests</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-4 py-1 hover:text-[#1B3A6B] dark:hover:text-blue-300 transition-transform duration-300 active:scale-110" href="#">
+<span class="material-symbols-outlined text-2xl">leaderboard</span>
+<span class="font-public-sans text-[11px] font-medium mt-1">Analysis</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-4 py-1 hover:text-[#1B3A6B] dark:hover:text-blue-300 transition-transform duration-300 active:scale-110" href="#">
+<span class="material-symbols-outlined text-2xl">person</span>
+<span class="font-public-sans text-[11px] font-medium mt-1">Profile</span>
+</a>
+</div>
+</nav>
+</body></html>

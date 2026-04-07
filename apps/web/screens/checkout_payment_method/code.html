@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Gurukul Academy - Secure Payment</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700;800&amp;family=Work+Sans:wght@400;500;600&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "outline": "#747780",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-highest": "#e1e3e4",
+                        "on-secondary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "surface-container": "#edeeef",
+                        "tertiary": "#3c1e00",
+                        "surface-tint": "#425e91",
+                        "surface-bright": "#f8f9fa",
+                        "outline-variant": "#c4c6d0",
+                        "tertiary-fixed": "#ffdcc1",
+                        "primary": "#002452",
+                        "on-tertiary-fixed": "#2e1500",
+                        "primary-container": "#1b3a6b",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-fixed-variant": "#6e3900",
+                        "on-primary-fixed": "#001a40",
+                        "surface-variant": "#e1e3e4",
+                        "inverse-primary": "#acc7ff",
+                        "primary-fixed-dim": "#acc7ff",
+                        "secondary": "#904d00",
+                        "background": "#f8f9fa",
+                        "error-container": "#ffdad6",
+                        "tertiary-container": "#5b3000",
+                        "on-primary-container": "#89a5dd",
+                        "on-error-container": "#93000a",
+                        "primary-fixed": "#d7e2ff",
+                        "on-primary-fixed-variant": "#294678",
+                        "inverse-surface": "#2e3132",
+                        "tertiary-fixed-dim": "#fcb87d",
+                        "surface": "#f8f9fa",
+                        "on-background": "#191c1d",
+                        "on-surface": "#191c1d",
+                        "surface-dim": "#d9dadb",
+                        "secondary-container": "#fe932c",
+                        "secondary-fixed": "#ffdcc3",
+                        "on-error": "#ffffff",
+                        "surface-container-low": "#f3f4f5",
+                        "on-secondary-fixed": "#2f1500",
+                        "surface-container-high": "#e7e8e9",
+                        "on-secondary-container": "#663500",
+                        "on-surface-variant": "#44474f",
+                        "on-tertiary-container": "#d7985f",
+                        "on-tertiary-fixed-variant": "#693c0a",
+                        "inverse-on-surface": "#f0f1f2",
+                        "secondary-fixed-dim": "#ffb77d",
+                        "error": "#ba1a1a"
+                    },
+                    fontFamily: {
+                        "headline": ["Public Sans"],
+                        "body": ["Work Sans"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-ring {
+            box-shadow: 0 0 0 2px white, 0 0 0 4px #904D00;
+        }
+        .glass-nav {
+            backdrop-filter: blur(12px);
+            background-color: rgba(255, 255, 255, 0.85);
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface flex flex-col min-h-screen">
+<!-- TopAppBar -->
+<header class="docked full-width top-0 sticky z-50 bg-[#F8F9FA] dark:bg-slate-900">
+<div class="flex justify-between items-center w-full px-6 py-4 max-w-screen-2xl mx-auto font-['Public_Sans'] antialiased">
+<div class="text-xl font-bold tracking-tight text-[#1B3A6B] dark:text-blue-200">
+                Gurukul Academy
+            </div>
+<div class="hidden md:flex gap-8 items-center">
+<a class="text-slate-600 dark:text-slate-400 font-medium hover:text-[#904D00] dark:hover:text-orange-300 transition-all duration-300" href="#">Help</a>
+<a class="text-slate-600 dark:text-slate-400 font-medium hover:text-[#904D00] dark:hover:text-orange-300 transition-all duration-300" href="#">Support</a>
+<button class="bg-primary text-on-primary px-4 py-2 rounded-lg text-sm font-semibold Active: opacity-80 scale-[0.99] transition-transform">
+                    Exit Checkout
+                </button>
+</div>
+</div>
+<div class="bg-[#F3F4F5] dark:bg-slate-800 h-[1px] w-full"></div>
+</header>
+<main class="flex-grow">
+<!-- Progress Stepper -->
+<div class="w-full bg-surface-container-low py-8">
+<div class="max-w-3xl mx-auto px-6">
+<div class="flex items-center justify-between relative">
+<!-- Progress Line -->
+<div class="absolute top-1/2 left-0 w-full h-0.5 bg-surface-container-highest -translate-y-1/2 z-0"></div>
+<div class="absolute top-1/2 left-0 w-1/2 h-0.5 bg-secondary -translate-y-1/2 z-0 transition-all duration-500"></div>
+<!-- Step 1 -->
+<div class="relative z-10 flex flex-col items-center">
+<div class="w-10 h-10 rounded-full bg-secondary text-on-secondary flex items-center justify-center font-bold text-sm">
+<span class="material-symbols-outlined text-base" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<span class="mt-2 font-label text-xs font-semibold text-primary">1. Account</span>
+</div>
+<!-- Step 2 (Active) -->
+<div class="relative z-10 flex flex-col items-center">
+<div class="w-10 h-10 rounded-full bg-secondary text-on-secondary flex items-center justify-center font-bold text-sm active-ring">
+                            2
+                        </div>
+<span class="mt-2 font-label text-xs font-semibold text-secondary">2. Payment</span>
+</div>
+<!-- Step 3 -->
+<div class="relative z-10 flex flex-col items-center">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest text-on-surface-variant flex items-center justify-center font-bold text-sm">
+                            3
+                        </div>
+<span class="mt-2 font-label text-xs font-semibold text-on-surface-variant">3. Start Learning</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Sticky Total Header (Mobile/Small screens) -->
+<div class="sticky top-[73px] z-40 bg-surface-container-lowest shadow-sm md:hidden border-b border-outline-variant/10">
+<div class="px-6 py-3 flex justify-between items-center">
+<span class="font-label text-sm text-on-surface-variant">Total to Pay</span>
+<span class="font-headline font-bold text-lg text-primary">₹588.82</span>
+</div>
+</div>
+<div class="max-w-screen-2xl mx-auto px-6 py-12 grid grid-cols-1 lg:grid-cols-12 gap-12">
+<!-- Left Column: Payment Methods (8 cols) -->
+<div class="lg:col-span-8 space-y-8">
+<div class="space-y-2">
+<h1 class="font-headline text-3xl font-extrabold text-primary tracking-tight">Select Payment Method</h1>
+<p class="text-on-surface-variant font-body">All transactions are secure and encrypted.</p>
+</div>
+<div class="space-y-4">
+<!-- UPI Section (Recommended) -->
+<div class="bg-surface-container-lowest rounded-xl border-2 border-secondary overflow-hidden shadow-sm">
+<div class="p-6 bg-secondary/5 flex items-center justify-between">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">account_balance_wallet</span>
+<div>
+<h3 class="font-headline font-bold text-primary">UPI (Recommended)</h3>
+<p class="text-xs text-secondary font-semibold uppercase tracking-wider">Fastest &amp; Secure</p>
+</div>
+</div>
+<div class="flex gap-2">
+<div class="bg-white p-1 rounded border border-outline-variant/20 h-6 flex items-center">
+<img alt="UPI" class="h-3 object-contain" data-alt="Official UPI logo with blue and green branding elements" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDSkloEzV41bUbqEZ8Y2An1BPM8Bqu4zutzumjCuRoB62h-K5lrKyQvf8i2rAU6gcyqpz8xwNIk4xo5bgAEgUzrpL68dBdtnNly6q3yOhXKjf3Uchynq1-tkQKqthTJF8jEbxGC6zBYxErmx9ig3bt3b-9J6Sk4XdLCXNfgKAnPLxiEhDnxTMGBa5XMun9r5MxgdKfTjRoaaPu6IWqmUHMW_4OVVLtgASIaQoz8CcSjH5SvyhOQGWUFoxuQPNYVx7Zu4v3RDz-TIrA"/>
+</div>
+</div>
+</div>
+<div class="p-6 grid grid-cols-1 md:grid-cols-3 gap-4">
+<!-- GPay -->
+<button class="flex flex-col items-center justify-center p-4 rounded-xl border border-outline-variant/30 hover:border-secondary transition-colors group">
+<img alt="Google Pay" class="h-6 mb-3 group-hover:scale-110 transition-transform" data-alt="Google Pay logo with four standard colors" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBRFUIcflDK_RaEKuP89ctLZB_M6VLFpo1G60oFKJuNsAKa7SLDeFByonoYs30XZzciQeOiXdvWXQuFonRSxWsNRUgWxBdWkN6oIkxvwqh_S3M6be3qHiuU4G_IAzQg6_5yRLdGLo-1cewwd284Jolm1Ak4aC1x9U6WynQXa6oiXkScLhrsZi4IliPMibFcxehdWeRr37HcIHVhshVDnc1dkQIbCTMHxiHAGQ1aaxfHRwR5DEh4kSnJdLpukoOcYXN_6mJaFiIDCAg"/>
+<span class="font-label text-sm font-medium">Google Pay</span>
+</button>
+<!-- PhonePe -->
+<button class="flex flex-col items-center justify-center p-4 rounded-xl border border-outline-variant/30 hover:border-secondary transition-colors group">
+<img alt="PhonePe" class="h-6 mb-3 group-hover:scale-110 transition-transform" data-alt="PhonePe logo featuring purple and white colors" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDIGSTwi8XObVHQ2fk1Q0SXXzPsyIOzz9QfJATvR0zbeEkT5LFrsgUAFvbna3poAQ7Yqw2ZvYK1yyJX9e3XagqPE0ibV1osOwPNRU54m2fZrsR_11x8oNTuVJVDw0xql82r2UkyCopcY7MRUTwc2DchUcT7f53VAtv-BNdoHIvflmiRsA8oD7lkwRiAqjru3iCW_tKaUffCHXaCyB1MHnr-GZb80lffjCLfsw9i23NVDKA-2KZ9CEgkYMdXngt9SLNBRtzzKJ9TfJs"/>
+<span class="font-label text-sm font-medium">PhonePe</span>
+</button>
+<!-- VPA Entry -->
+<div class="md:col-span-3 mt-4">
+<label class="block text-xs font-bold text-primary uppercase mb-2 ml-1">Or Enter UPI ID / VPA</label>
+<div class="relative">
+<input class="w-full bg-surface-container-low rounded-lg py-3 px-4 focus:ring-2 focus:ring-secondary focus:border-transparent outline-none transition-all" placeholder="username@bank" type="text"/>
+<button class="absolute right-2 top-1/2 -translate-y-1/2 bg-primary text-on-primary px-4 py-1.5 rounded-md text-xs font-semibold">Verify</button>
+</div>
+<p class="mt-2 text-[10px] text-on-surface-variant italic">Enter your VPA (e.g., user@okhdfc) to pay via any UPI app.</p>
+</div>
+</div>
+</div>
+<!-- Credit / Debit Cards -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant/20 overflow-hidden shadow-sm">
+<div class="p-6 flex items-center justify-between border-b border-outline-variant/10">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary">credit_card</span>
+<h3 class="font-headline font-bold text-primary">Credit / Debit Cards</h3>
+</div>
+<div class="flex gap-2">
+<img alt="Visa" class="h-4 grayscale hover:grayscale-0 transition-all" data-alt="Blue and gold Visa credit card logo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmVIAnxy945d5LJRFwv8dAvVsgo4H5Sb7wV-M4rnBItaztHo8O81F_-2bYtQDjm3dCuR4a1XhrIv1pgwQdgwwjzSDF6-NCdQNV5vccf_9oM8Avk2HdvuOFtjv6wA1hZMrmYTxuhKyVh3lBq8gsm5WwoJEnEK79OQxx7SUBquJnH4RkBBQ9sJ5DhMKu0kVVpNMzPvKmjDTczL2S2enxZ0BMiDXdNmEAwdrFxZjOrUmOaVBj3xYkFGsdTWo7pJEWzkAsTYq9pQZV4Fk"/>
+<img alt="Mastercard" class="h-4 grayscale hover:grayscale-0 transition-all" data-alt="Red and yellow circles of the Mastercard logo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCQzZw5Vge138HbnI85girLVPmCkdYXbSqAgyN4NMLJmd62lIexShA1tHO5Hbip9aYJVyeAi9cvdSMjX1qdjhz_v9PW1VuCeCRLFaLuRLc6tVYHTP3idLzNZH2YZAA-darB7Su80GpjawLVyCSzvnMIOUapj-Z-rpmvweidLcphlautFWWmZhVF65hmyrXdWVH2vuyo56vPHoK5trmmZNrEEg1YoSFflLRGTArpCK06L8_ySpk5zc4wVJ5zPMmZjICVAvqB1wH078c"/>
+<img alt="RuPay" class="h-4 grayscale hover:grayscale-0 transition-all" data-alt="RuPay logo with dynamic forward leaning fonts" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAG_OSVANJulrlVWQvONASHYH8BYZWBgIfhGpGw0SqVO5_zwpSl3vab4lDu7X8r3qJOIxcCg32MG1EQEnkpEuMXUsTh8DKzyu7uQAAzIxjsP3FRLCF3BFYE0xTnuBBusIQQhcTGkLkTa75uuDQrd7pPEBkPe6IEiHZrgiyVQijZiuD0ZejQARa84HhKujio1Nv-QedhHO84VO_cH3EwqNSqrejdNdpVZOJMSDrXgeb8dAB5hUjHyipru0YKNiFkrhE9ePhwWKwtOpM"/>
+</div>
+</div>
+<div class="p-6 space-y-4">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="md:col-span-2">
+<label class="block text-xs font-bold text-primary uppercase mb-1 ml-1">Card Number</label>
+<div class="relative">
+<input class="w-full bg-surface-container-low rounded-lg py-3 px-4 focus:ring-2 focus:ring-secondary border-none outline-none" placeholder="0000 0000 0000 0000" type="text"/>
+<span class="absolute right-4 top-1/2 -translate-y-1/2 material-symbols-outlined text-on-surface-variant">lock</span>
+</div>
+</div>
+<div>
+<label class="block text-xs font-bold text-primary uppercase mb-1 ml-1">Expiry Date</label>
+<input class="w-full bg-surface-container-low rounded-lg py-3 px-4 focus:ring-2 focus:ring-secondary border-none outline-none" placeholder="MM / YY" type="text"/>
+</div>
+<div>
+<label class="block text-xs font-bold text-primary uppercase mb-1 ml-1">CVV</label>
+<input class="w-full bg-surface-container-low rounded-lg py-3 px-4 focus:ring-2 focus:ring-secondary border-none outline-none" placeholder="***" type="password"/>
+</div>
+</div>
+</div>
+</div>
+<!-- Net Banking -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant/20 overflow-hidden shadow-sm">
+<div class="p-6 flex items-center justify-between border-b border-outline-variant/10">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary">account_balance</span>
+<h3 class="font-headline font-bold text-primary">Net Banking</h3>
+</div>
+</div>
+<div class="p-6">
+<div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+<button class="p-2 border border-outline-variant/20 rounded-lg hover:bg-surface-container flex flex-col items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center font-bold text-blue-800 text-[10px]">HDFC</div>
+<span class="text-[10px] font-label font-medium">HDFC Bank</span>
+</button>
+<button class="p-2 border border-outline-variant/20 rounded-lg hover:bg-surface-container flex flex-col items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-blue-600 flex items-center justify-center font-bold text-white text-[10px]">SBI</div>
+<span class="text-[10px] font-label font-medium">State Bank</span>
+</button>
+<button class="p-2 border border-outline-variant/20 rounded-lg hover:bg-surface-container flex flex-col items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-orange-100 flex items-center justify-center font-bold text-orange-800 text-[10px]">ICICI</div>
+<span class="text-[10px] font-label font-medium">ICICI Bank</span>
+</button>
+<button class="p-2 border border-outline-variant/20 rounded-lg hover:bg-surface-container flex flex-col items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-red-100 flex items-center justify-center font-bold text-red-800 text-[10px]">AXIS</div>
+<span class="text-[10px] font-label font-medium">Axis Bank</span>
+</button>
+</div>
+<div class="mt-4">
+<select class="w-full bg-surface-container-low rounded-lg py-3 px-4 border-none outline-none text-sm appearance-none">
+<option>Search for other banks...</option>
+<option>Kotak Mahindra Bank</option>
+<option>IndusInd Bank</option>
+<option>Yes Bank</option>
+</select>
+</div>
+</div>
+</div>
+<!-- Wallets / Pay Later -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant/20 overflow-hidden shadow-sm">
+<div class="p-6 flex items-center justify-between border-b border-outline-variant/10">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary">payments</span>
+<h3 class="font-headline font-bold text-primary">Wallets &amp; Pay Later</h3>
+</div>
+</div>
+<div class="p-6 flex gap-4">
+<button class="flex-1 p-3 border border-outline-variant/20 rounded-lg hover:bg-surface-container flex items-center justify-center gap-3">
+<img alt="Paytm" class="h-4" data-alt="Light blue and dark blue Paytm wallet logo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAI0hX_FFXInROToi2RPkzZZqVFvDZh55g1LiQSxSy9iOGWbXKPurxfPWxZiYh_9IXxfMbtycDLoob9lg3shsrhfhaVRyJlbJrHQpoEEWeUfJK_YLHG_egunNRSboJ8wTcXnpDUtuiA7zrjyt3pwjF9BiHL-0x0b5qPSqdk7ntg02UEQ9ti8s2b01MG5vxtjup32AdDl177MMcsis_KQOnkjV0XY5bDjpn1OWf--qEk4R1nh7EzbiwXOGEV4xP3Twm5qzz-QQuDT3Q"/>
+<span class="text-sm font-label font-medium">Paytm</span>
+</button>
+<button class="flex-1 p-3 border border-outline-variant/20 rounded-lg hover:bg-surface-container flex items-center justify-center gap-3">
+<div class="w-6 h-6 bg-primary rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary text-sm" style="font-variation-settings: 'FILL' 1;">bolt</span>
+</div>
+<span class="text-sm font-label font-medium">Razorpay Later</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Summary (4 cols) -->
+<div class="lg:col-span-4">
+<div class="sticky top-24 space-y-6">
+<!-- Order Summary Card -->
+<div class="bg-surface-container-lowest rounded-xl shadow-lg border border-outline-variant/10 overflow-hidden">
+<div class="bg-primary p-6 text-on-primary">
+<h2 class="font-headline font-bold text-lg">Order Summary</h2>
+</div>
+<div class="p-6 space-y-4">
+<div class="flex justify-between items-start">
+<div class="space-y-1">
+<p class="font-headline font-bold text-primary">Executive Leadership Bundle</p>
+<p class="text-xs text-on-surface-variant">Certification &amp; Resources included</p>
+</div>
+<p class="font-bold text-primary">₹499.00</p>
+</div>
+<div class="h-px bg-surface-container-highest"></div>
+<div class="space-y-2 text-sm">
+<div class="flex justify-between text-on-surface-variant">
+<span>Course Subtotal</span>
+<span>₹499.00</span>
+</div>
+<div class="flex justify-between text-on-surface-variant">
+<span>Platform Fee</span>
+<span>₹0.00</span>
+</div>
+<div class="flex justify-between text-on-surface-variant">
+<span>GST (18%)</span>
+<span>₹89.82</span>
+</div>
+</div>
+<div class="h-px bg-surface-container-highest"></div>
+<div class="flex justify-between items-center pt-2">
+<span class="font-headline font-extrabold text-primary text-xl">Total to Pay</span>
+<span class="font-headline font-extrabold text-secondary text-2xl">₹588.82</span>
+</div>
+<button class="w-full bg-secondary text-on-secondary font-headline font-bold py-4 rounded-lg shadow-xl shadow-secondary/20 hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-2 group">
+                                Pay ₹588.82 Now
+                                <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+<p class="text-[10px] text-center text-on-surface-variant px-4">By clicking "Pay Now", you agree to our Terms of Enrollment and Refund Policy.</p>
+</div>
+</div>
+<!-- Trust Badges -->
+<div class="space-y-4">
+<div class="bg-surface-container rounded-xl p-4 flex items-center justify-center gap-4 opacity-75">
+<img alt="Razorpay" class="h-5" data-alt="Razorpay payment gateway logo in blue" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDt3twgotQgutzwigeG0PJO7vo4zNul7L5Bv5E_lTC5yeR79wY15y0ngL7XgszfIKQfdIHqL4nT26cX4EIzAcNn97pEusJnR-p5oaUDtSozQjTQ7TgMsoufM3-XyKrGGFchHgM85RNNJHGFZMdNEucM7Etfhocg-uyoQejERpai1IH4BqYMW6vYtWeXIMC83_Pf1MHBAV45gN5Cg53EKwROIx1pI5u3xp849a7qacgNV8INz1jHU-NYt7fO-uQffKkW_5YFKibJ-dk"/>
+<div class="h-4 w-px bg-outline-variant"></div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+<span class="text-[10px] font-bold text-primary uppercase tracking-tighter">Secure PCI-DSS Server</span>
+</div>
+</div>
+<!-- Testimonial / Social Proof -->
+<div class="flex items-center gap-4 px-2">
+<div class="w-12 h-12 rounded-full overflow-hidden bg-surface-container-highest">
+<img alt="User" class="w-full h-full object-cover" data-alt="Portrait of a smiling professional male graduate with clean lighting and neutral background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDK6KdQu-Ui_Mmxpuih4P0zo-M9hxO9zzIqVw-g7ArHlA6COFQN5k5xFpAF2F24unvzJ-20VQGipjI4g9h5E3QLLbsG4gYCxLTdmQXyVqlfYMAQ-fW2LkWw9J_CT3s7OY84H2aQYegTPMjJmDGv-foxBTVvJiyuewtn1INZ11iFRr9NMCqsojSMkatKWVkTp6NYdzlftBgISyLuADDfa5gG69rnbokJpVfB_inrwyd2v7lSIpnU35vjnbEZ3_N5KZ6UfGWGp6fSfjA"/>
+</div>
+<div class="flex-1">
+<p class="text-xs italic text-on-surface-variant">"The enrollment was seamless. I started learning within 2 minutes of payment."</p>
+<p class="text-[10px] font-bold text-primary mt-1">— Rahul Sharma, Senior Analyst</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="full-width py-8 mt-auto bg-[#F3F4F5] dark:bg-slate-950 font-['Inter'] text-sm">
+<div class="flex flex-col md:flex-row justify-between items-center px-8 gap-4 max-w-screen-2xl mx-auto">
+<div class="text-slate-500 dark:text-slate-500">
+                © 2024 Gurukul Academy. Secure Checkout Environment.
+            </div>
+<div class="flex gap-6">
+<a class="text-slate-500 dark:text-slate-500 hover:text-[#1B3A6B] dark:hover:text-blue-200 transition-colors" href="#">Privacy Policy</a>
+<a class="text-slate-500 dark:text-slate-500 hover:text-[#1B3A6B] dark:hover:text-blue-200 transition-colors" href="#">Terms of Service</a>
+<a class="text-slate-500 dark:text-slate-500 hover:text-[#1B3A6B] dark:hover:text-blue-200 transition-colors" href="#">Refund Policy</a>
+</div>
+</div>
+</footer>
+</body></html>

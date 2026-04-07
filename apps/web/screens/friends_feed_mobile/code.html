@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+
+<html lang="mr-IN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Friends Feed | मित्रांचा फीड</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@700;800&amp;family=Work+Sans:wght@400;500;600&amp;family=Inter:wght@400;500;600&amp;family=Noto+Sans+Devanagari:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-error": "#ffffff",
+              "on-tertiary-fixed": "#2e1500",
+              "tertiary-fixed-dim": "#fcb87d",
+              "tertiary-container": "#5b3000",
+              "surface-dim": "#d9dadb",
+              "on-tertiary": "#ffffff",
+              "surface-container": "#edeeef",
+              "tertiary": "#3c1e00",
+              "primary-fixed-dim": "#acc7ff",
+              "secondary-fixed-dim": "#ffb77d",
+              "primary": "#002452",
+              "background": "#f8f9fa",
+              "inverse-surface": "#2e3132",
+              "on-primary-container": "#89a5dd",
+              "surface-variant": "#e1e3e4",
+              "inverse-on-surface": "#f0f1f2",
+              "surface": "#f8f9fa",
+              "secondary": "#904d00",
+              "outline": "#747780",
+              "surface-bright": "#f8f9fa",
+              "error-container": "#ffdad6",
+              "secondary-container": "#fe932c",
+              "on-surface": "#191c1d",
+              "primary-container": "#1b3a6b",
+              "on-secondary-container": "#663500",
+              "primary-fixed": "#d7e2ff",
+              "on-tertiary-container": "#d7985f",
+              "surface-container-lowest": "#ffffff",
+              "on-secondary-fixed-variant": "#6e3900",
+              "on-secondary-fixed": "#2f1500",
+              "surface-container-highest": "#e1e3e4",
+              "secondary-fixed": "#ffdcc3",
+              "on-primary-fixed-variant": "#294678",
+              "inverse-primary": "#acc7ff",
+              "error": "#ba1a1a",
+              "on-secondary": "#ffffff",
+              "surface-container-low": "#f3f4f5",
+              "on-surface-variant": "#44474f",
+              "surface-container-high": "#e7e8e9",
+              "tertiary-fixed": "#ffdcc1",
+              "on-tertiary-fixed-variant": "#693c0a",
+              "on-primary": "#ffffff",
+              "outline-variant": "#c4c6d0",
+              "on-background": "#191c1d",
+              "on-primary-fixed": "#001a40",
+              "surface-tint": "#425e91",
+              "on-error-container": "#93000a"
+            },
+            fontFamily: {
+              "headline": ["Public Sans", "Noto Sans Devanagari"],
+              "body": ["Work Sans", "Noto Sans Devanagari"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Work Sans', 'Noto Sans Devanagari', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .glass-nav { backdrop-filter: blur(12px); }
+        .devanagari-tight { line-height: 1.5; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="bg-[#F8F9FA] sticky top-0 z-50 flex justify-between items-center px-6 py-4 w-full">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[#1B3A6B]">menu</span>
+<h1 class="font-['Public_Sans'] font-bold text-xl tracking-tight text-[#1B3A6B]">Friends Feed</h1>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-[#1B3A6B]">search</span>
+<span class="material-symbols-outlined text-[#1B3A6B]">notifications</span>
+</div>
+</header>
+<main class="px-4 py-6 space-y-6">
+<!-- Weekly Goal Tracker -->
+<section class="bg-surface-container-lowest rounded-xl p-6 shadow-[0px_8px_24px_rgba(25,28,29,0.06)] relative overflow-hidden border-l-4 border-secondary">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h2 class="font-headline font-bold text-lg text-primary">साप्ताहिक ध्येय <span class="text-on-surface-variant font-normal text-sm ml-2">Weekly Goal</span></h2>
+<p class="text-sm text-on-surface-variant mt-1">७५% पूर्ण झाले (75% Complete)</p>
+</div>
+<div class="relative flex items-center justify-center w-12 h-12">
+<svg class="w-full h-full transform -rotate-90">
+<circle class="text-secondary-container/20" cx="24" cy="24" fill="transparent" r="20" stroke="currentColor" stroke-width="4"></circle>
+<circle class="text-secondary" cx="24" cy="24" fill="transparent" r="20" stroke="currentColor" stroke-dasharray="125.6" stroke-dashoffset="31.4" stroke-width="4"></circle>
+</svg>
+<span class="absolute text-[10px] font-bold text-secondary">75%</span>
+</div>
+</div>
+<div class="space-y-3">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary text-sm" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<p class="text-xs font-medium text-on-surface">४ सराव परीक्षा पूर्ण करा (Complete 4 mock tests)</p>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-outline-variant text-sm">radio_button_unchecked</span>
+<p class="text-xs font-medium text-on-surface">क्वांटम नोट्स वाचा (Read Quantum notes)</p>
+</div>
+</div>
+</section>
+<!-- Post Area -->
+<section class="bg-surface-container-low rounded-xl p-4">
+<div class="flex gap-4 items-center">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-white font-bold overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="professional headshot of a young indian student wearing a light colored shirt in a brightly lit library" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCdwSKfyuu3HIoDFDXIZfc3_gxA-ZI-3kgmy6uZ9ffKO2lIMRV7FCrVrWiKDAwR1fg14AMR0_Tvf53W-0SEG7vPdVNKgSo6e4UcSx__wjfuGf6ECw4lfI-Ks1GZFb0iGn0ZqbabTDtrZH3a_YU7WDH50ZR13nhJrSfvDSd6CN8iUmFBsZFDOglDMYwNzS3ZlqqeGnC28IvRRL-ezNQLa3oWyruB0gdqDe7O9eLTDT-DGchY41gqj3UcFnSGnbdEUW9d3qNw-3Ok88g"/>
+</div>
+<div class="flex-1 bg-surface-container-lowest rounded-full px-4 py-2 border border-outline-variant/20">
+<p class="text-on-surface-variant text-sm">तुमचे विचार किंवा नोट्स शेअर करा...</p>
+</div>
+</div>
+<div class="flex justify-between mt-4 px-2">
+<button class="flex items-center gap-2 text-xs font-semibold text-primary">
+<span class="material-symbols-outlined text-sm">image</span> फोटो
+                </button>
+<button class="flex items-center gap-2 text-xs font-semibold text-primary">
+<span class="material-symbols-outlined text-sm">description</span> नोट्स
+                </button>
+<button class="flex items-center gap-2 text-xs font-semibold text-primary">
+<span class="material-symbols-outlined text-sm">event</span> पोल
+                </button>
+<button class="bg-secondary text-white px-4 py-1.5 rounded-md text-xs font-bold active:scale-95 duration-150">पोस्ट</button>
+</div>
+</section>
+<!-- Feed Content -->
+<div class="space-y-6">
+<!-- Post 1: Sameer Deshmukh Badge -->
+<article class="bg-surface-container-lowest rounded-xl p-0 overflow-hidden shadow-sm border border-outline-variant/10">
+<div class="p-4 flex items-center gap-3">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="portrait of a smiling young man in his early 20s with short dark hair in an academic setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBcbo5savmiiB2rRq1y8mvbCSR0w_k19Xgv7rEM5QfR5MT-H830AdUTSofeR2H8ePzcTHzOiIfMZb0qZmzgxID_aaT_Sh81hO_PMK47cWUUPPd89F--61S-7Fd7nJ0YO2DZBFsSo5HaxaskVoSFWlIwDe5VtVd7lEOywTatDuU2t7kTmb7MwTC9UDqIhHsaTxXux2TAeFf33W22CWTgp36j3-iYk1WL5KvzAYqPMB7KZi8sIZfCmBpNRft-_0AyRR29GWU7_gRKPWM"/>
+<div>
+<h3 class="font-bold text-sm text-primary flex items-center gap-1">Sameer Deshmukh 
+                            <span class="material-symbols-outlined text-secondary text-xs" style="font-variation-settings: 'FILL' 1;">verified</span>
+</h3>
+<p class="text-[10px] text-on-surface-variant">२ तासांपूर्वी • २ hours ago</p>
+</div>
+</div>
+<div class="px-4 pb-4">
+<p class="text-sm text-on-surface devanagari-tight mb-4">मित्रांनो, मला 'Community Catalyst' बॅज मिळाला आहे! उत्साही समुदायाचा भाग असल्याचा अभिमान वाटतो.</p>
+<div class="bg-gradient-to-br from-primary to-primary-container p-6 rounded-xl flex flex-col items-center text-center space-y-3">
+<div class="w-20 h-20 bg-secondary/20 rounded-full flex items-center justify-center border-2 border-secondary/50">
+<span class="material-symbols-outlined text-4xl text-secondary" style="font-variation-settings: 'FILL' 1;">military_tech</span>
+</div>
+<h4 class="text-white font-headline font-bold text-lg">Community Catalyst</h4>
+<p class="text-primary-fixed text-[10px] uppercase tracking-widest font-bold">New Achievement Unlocked</p>
+</div>
+</div>
+<div class="flex border-t border-outline-variant/10 p-2">
+<button class="flex-1 flex items-center justify-center gap-2 py-2 text-on-surface-variant hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-lg">favorite</span>
+<span class="text-xs font-medium">Like</span>
+</button>
+<button class="flex-1 flex items-center justify-center gap-2 py-2 text-on-surface-variant hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-lg">chat_bubble</span>
+<span class="text-xs font-medium">Comment</span>
+</button>
+<button class="flex-1 flex items-center justify-center gap-2 py-2 text-on-surface-variant hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-lg">share</span>
+<span class="text-xs font-medium">Share</span>
+</button>
+</div>
+</article>
+<!-- Post 2: Neha Kulkarni Notes -->
+<article class="bg-surface-container-lowest rounded-xl p-0 overflow-hidden shadow-sm border border-outline-variant/10">
+<div class="p-4 flex items-center gap-3">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="portrait of a young indian woman with glasses smiling confidently in a modern bright study space" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCB0X_b3uc6D6SeC6OsqYRvW_AKDb_LOfBZ1ICy-9OAmHkQq2bAr1P0CRtNVgkr5OYOqCG2XO0PVc_RdHC4G3ERfpQokFu5kMmUPGgtrphw57Q5WS6_2vqdmjbyZAj0kTVlUvS0Kyzkwas_lkbszu6HtYlEkqzyNfnPCWxXnay3Bw9Q3uOYB5ajWtDvfKEIfwraIz73CIXtPakrGdpZldYYNVI-ySSYir0jNnJG4YZHh164HK_SCxewc9wWRJ-WAS4cOO0FSqIoHZk"/>
+<div>
+<h3 class="font-bold text-sm text-primary">Neha Kulkarni</h3>
+<p class="text-[10px] text-on-surface-variant">५ तासांपूर्वी • ५ hours ago</p>
+</div>
+</div>
+<div class="px-4 pb-4">
+<p class="text-sm text-on-surface devanagari-tight mb-4">मी ऑरगॅनिक केमिस्ट्रीचा सारांश (Organic Chemistry Summary) तयार केला आहे. परीक्षेच्या तयारीसाठी हे उपयोगी ठरेल.</p>
+<div class="flex items-center gap-4 p-4 bg-surface-container-low rounded-xl border border-outline-variant/20">
+<div class="bg-error-container w-12 h-12 rounded-lg flex items-center justify-center text-error">
+<span class="material-symbols-outlined text-2xl">picture_as_pdf</span>
+</div>
+<div class="flex-1 min-w-0">
+<h5 class="text-sm font-bold text-primary truncate">Organic_Chem_Summary_Final.pdf</h5>
+<p class="text-[10px] text-on-surface-variant">२.४ MB • ५ पाने (5 pages)</p>
+</div>
+<button class="bg-primary text-white p-2 rounded-full active:scale-90 duration-150">
+<span class="material-symbols-outlined text-lg">download</span>
+</button>
+</div>
+</div>
+<div class="flex border-t border-outline-variant/10 p-2">
+<button class="flex-1 flex items-center justify-center gap-2 py-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-lg">favorite</span>
+<span class="text-xs font-medium">Like</span>
+</button>
+<button class="flex-1 flex items-center justify-center gap-2 py-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-lg">chat_bubble</span>
+<span class="text-xs font-medium">Comment</span>
+</button>
+<button class="flex-1 flex items-center justify-center gap-2 py-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-lg">share</span>
+<span class="text-xs font-medium">Share</span>
+</button>
+</div>
+</article>
+<!-- Post 3: Amit Patil Discussion -->
+<article class="bg-surface-container-lowest rounded-xl p-0 overflow-hidden shadow-sm border border-outline-variant/10">
+<div class="p-4 flex items-center gap-3">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="profile photo of a thoughtful looking young indian man in a casual navy blue sweater" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDgIUWjt-7Nn2yiiu7qXlepsH5I4YfeZTCgeiiFTvv6xRmGKor5TbVaDu9XHWIfZHvz3KqMp6LgZT3MaU34106oViMa7yknkMGz5hOPeFXxrhvzkHRqoSK3Vjk-vWVNHqpyTSvJr3JLNYTUs0AebdUlF3QfBhMTO6gOLwSIal2LdbV-EgQSaGw_MD2Suw_bKNplj4P_lYmE0MCAH-Aei16SbCXewnRjaEwUs5u3TxQUEJW5ea9w6eTKxRpphCMLYcHDEy0pQXNLcZ8"/>
+<div>
+<h3 class="font-bold text-sm text-primary">Amit Patil</h3>
+<p class="text-[10px] text-on-surface-variant">७ तासांपूर्वी • ७ hours ago</p>
+</div>
+</div>
+<div class="px-4 pb-4">
+<h4 class="font-headline font-bold text-primary text-base mb-2">Quantum Entanglement: वास्तव की कल्पनारम्य?</h4>
+<p class="text-sm text-on-surface devanagari-tight mb-4">क्वांटम एंटँगलमेंटबद्दल कोणाचे काय मत आहे? आईन्स्टाईनने याला "spooky action at a distance" म्हटले होते. चला यावर चर्चा करूया! (Let's discuss Quantum Entanglement!)</p>
+<div class="aspect-video rounded-xl bg-slate-900 relative overflow-hidden flex items-center justify-center">
+<div class="absolute inset-0 bg-gradient-to-tr from-primary to-transparent opacity-40"></div>
+<img class="w-full h-full object-cover opacity-60" data-alt="abstract artistic visualization of quantum entanglement with glowing blue and violet light paths connecting spheres" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDex-rakeoEkDju-40nhhodslOGRW5XOjPPTwjQKpk84oxDRTeZMfNlg-N0JGUFOPstzQTWKRd_7AvGDkkAzrELsdVU91ebpgHlhd_AYCkEZX2Pr91gT0iYaGo4ESpFxq1En1Ev1YnUkpVOQO3J6C0lxx_xByqkSDKIG0H6glXtgd_YTeB6no1sU_gmhnbOpnP47pdEFOX4wx7Ei4-3QZ9-tQxSdYKjymIkOMzI2khAB-Dc7kCSbi7OKMXvXC2i8r16_vEDhpG3rew"/>
+<span class="material-symbols-outlined text-white text-5xl absolute opacity-80">science</span>
+</div>
+</div>
+<div class="flex border-t border-outline-variant/10 p-2">
+<button class="flex-1 flex items-center justify-center gap-2 py-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-lg">favorite</span>
+<span class="text-xs font-medium">Like</span>
+</button>
+<button class="flex-1 flex items-center justify-center gap-2 py-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-lg">chat_bubble</span>
+<span class="text-xs font-medium">Comment</span>
+</button>
+<button class="flex-1 flex items-center justify-center gap-2 py-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-lg">share</span>
+<span class="text-xs font-medium">Share</span>
+</button>
+</div>
+</article>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-safe pt-2 bg-[#FFFFFF]/85 backdrop-blur-md z-50 rounded-t-xl border-t border-[#C4C6D0]/20 shadow-[0px_-8px_24px_rgba(25,28,29,0.06)]">
+<div class="flex flex-col items-center justify-center text-[#1B3A6B] opacity-70 hover:opacity-100 transition-opacity active:scale-90 duration-200">
+<span class="material-symbols-outlined">home</span>
+<span class="font-['Inter'] text-[10px] font-medium uppercase tracking-wider">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center text-[#1B3A6B] opacity-70 hover:opacity-100 transition-opacity active:scale-90 duration-200">
+<span class="material-symbols-outlined">school</span>
+<span class="font-['Inter'] text-[10px] font-medium uppercase tracking-wider">Learning</span>
+</div>
+<div class="flex flex-col items-center justify-center text-[#904D00] bg-[#FE932C]/10 rounded-xl px-3 py-1 active:scale-90 duration-200">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">group</span>
+<span class="font-['Inter'] text-[10px] font-medium uppercase tracking-wider">Community</span>
+</div>
+<div class="flex flex-col items-center justify-center text-[#1B3A6B] opacity-70 hover:opacity-100 transition-opacity active:scale-90 duration-200">
+<span class="material-symbols-outlined">person</span>
+<span class="font-['Inter'] text-[10px] font-medium uppercase tracking-wider">Profile</span>
+</div>
+</nav>
+</body></html>
